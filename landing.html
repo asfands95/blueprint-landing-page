@@ -72,9 +72,6 @@ tailwind.config = {
       <span class="inline-block w-1.5 h-1.5 rounded-full bg-lime animate-pulse-slow"></span>
       <span class="font-medium">Instant download · PDF · 26 pages</span>
     </div>
-    <button id="themeToggle" aria-label="Toggle dark mode" class="rounded-full border border-ink-950/15 dark:border-cream-50/15 px-3 py-1 hover:bg-ink-950/5 dark:hover:bg-cream-50/10 transition">
-      <span class="dark:hidden">Dark</span><span class="hidden dark:inline">Light</span>
-    </button>
   </div>
 </div>
 
@@ -492,19 +489,6 @@ STYLE: Conversational. No emojis. Peer-to-peer. No "Hope this finds you well."
 </div>
 
 <script>
-  // Theme toggle (with system preference + persistence)
-  (function(){
-    var root = document.documentElement;
-    var saved = null;
-    try { saved = localStorage.getItem('aib-theme'); } catch(e){}
-    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if (saved === 'dark' || (!saved && prefersDark)) root.classList.add('dark');
-    var btn = document.getElementById('themeToggle');
-    btn && btn.addEventListener('click', function(){
-      root.classList.toggle('dark');
-      try { localStorage.setItem('aib-theme', root.classList.contains('dark') ? 'dark' : 'light'); } catch(e){}
-    });
-  })();
 
   // Reveal on scroll
   (function(){

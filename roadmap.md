@@ -5,3 +5,9 @@
 - [x] Move Threads and X links to the footer and add YouTube.
 - [x] Validate the updated page on desktop and mobile.
 - [x] Preview, publish, and verify the Gumroad page.
+
+## Done: Move landing page to homepage (Oct 7, 2026)
+- Pushed landing.html to storefront homepage via `gumroad pages push profile`
+- Cleared custom HTML from product page uftmo (back to default Gumroad layout)
+- Added href to /l/blueprint on all 5 buy buttons (profile pages don't wire data-gumroad-action)
+- Verified live: homepage renders custom page (5 buys, 1 price field), buy click lands on product page

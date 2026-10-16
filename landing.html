@@ -23,7 +23,7 @@
 .who .shell.who-grid{max-width:980px;display:grid;grid-template-columns:200px 1fr;gap:56px;align-items:start}
 .founder{margin:8px 0 0}.founder img{display:block;width:180px;height:180px;object-fit:cover;border-radius:50%;border:1px solid rgba(201,163,92,.45);padding:5px;background:transparent}
 .founder figcaption{margin-top:14px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(247,246,241,.55);width:180px;text-align:center}
-@media(max-width:760px){.who .shell.who-grid{grid-template-columns:1fr;gap:28px}.founder img{width:132px;height:132px}.founder figcaption{width:132px}}
+@media(max-width:760px){.who .shell.who-grid{grid-template-columns:1fr;gap:28px}.founder img{width:132px;height:132px}.founder figcaption{width:160px;text-align:left}}
 .sticky-buy{display:none}
 @media(max-width:760px){.sticky-buy{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;gap:12px;align-items:center;justify-content:space-between;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--ink);color:var(--paper);border-top:1px solid rgba(255,255,255,.12);transform:translateY(110%);transition:transform .35s ease}.sticky-buy.show{transform:none}.sticky-buy span{font-size:12px;color:rgba(247,246,241,.7)}.sticky-buy .button{padding:12px 18px;font-size:14px}body.has-sticky #topButton{bottom:84px}}
 @media(prefers-reduced-motion:reduce){.sticky-buy{transition:none}}
@@ -93,7 +93,7 @@ Keep it under 60 words. Sound like a peer. Remove vague claims and unnecessary p
 <script>
 (function(){
   var header=document.getElementById('siteHeader'),topBtn=document.getElementById('topButton'),visual=document.getElementById('systemVisual');
-  var sb=document.getElementById('stickyBuy'),pr=document.getElementById('price'),hero=document.getElementById('top');function onScroll(){topBtn.classList.toggle('show',window.scrollY>560);if(sb){var y=window.scrollY,vh=window.innerHeight,pt=pr.getBoundingClientRect(),past=y>hero.offsetHeight,atPrice=pt.top<vh&&pt.bottom>0,on=past&&!atPrice;sb.classList.toggle('show',on);sb.setAttribute('aria-hidden',on?'false':'true');sb.querySelector('a').tabIndex=on?0:-1;document.body.classList.toggle('has-sticky',on)}}
+  var sb=document.getElementById('stickyBuy'),pr=document.getElementById('price'),hero=document.getElementById('top');function onScroll(){topBtn.classList.toggle('show',window.scrollY>560);if(sb){var y=window.scrollY,vh=window.innerHeight,pt=pr.getBoundingClientRect(),past=hero.getBoundingClientRect().bottom<0,atPrice=pt.top<vh&&pt.bottom>0,on=past&&!atPrice;sb.classList.toggle('show',on);sb.setAttribute('aria-hidden',on?'false':'true');sb.querySelector('a').tabIndex=on?0:-1;document.body.classList.toggle('has-sticky',on)}}
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
   topBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
   var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('in');observer.unobserve(entry.target)}})},{threshold:.12});

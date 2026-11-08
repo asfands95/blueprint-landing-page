@@ -5,6 +5,8 @@
 - [x] Move Threads and X links to the footer and add YouTube.
 - [x] Validate the updated page on desktop and mobile.
 - [x] Preview, publish, and verify the Gumroad page.
+- [ ] Publish the requested storefront pages, navigation, and footer links.
+- [ ] Verify live public page URLs and document Gumroad indexing limitations.
 
 ## Done: Move landing page to homepage (Oct 7, 2026)
 - Pushed landing.html to storefront homepage via `gumroad pages push profile`

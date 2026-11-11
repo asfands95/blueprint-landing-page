@@ -133,16 +133,6 @@ export function SitePage({
                       Blog
                     </a>
                   </li>
-                  <li>
-                    <Link
-                      to="/"
-                      activeOptions={{ exact: true }}
-                      activeProps={{ "aria-current": "page" }}
-                      className="site-footer-link"
-                    >
-                      Services
-                    </Link>
-                  </li>
                 </ul>
               </nav>
             </section>
@@ -165,11 +155,6 @@ export function SitePage({
                       </Link>
                     </li>
                   ))}
-                  <li>
-                    <a className="site-footer-link" href="/terms-and-conditions#refunds">
-                      Refund Policy
-                    </a>
-                  </li>
                 </ul>
               </nav>
             </section>

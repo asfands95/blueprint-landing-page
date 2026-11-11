@@ -10,6 +10,8 @@ const pages = [
   ["Terms & Conditions", "/terms-and-conditions"],
 ] as const;
 
+const menuLinkClassName = "site-menu-link rounded-md px-2.5 py-1.5 text-white/70";
+
 export function SitePage({
   title,
   eyebrow,
@@ -35,7 +37,13 @@ export function SitePage({
             className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/70"
           >
             {pages.slice(0, 3).map(([label, href]) => (
-              <Link key={href} to={href} className="transition hover:text-[#d7b76b]">
+              <Link
+                key={href}
+                to={href}
+                activeOptions={{ exact: true }}
+                activeProps={{ "aria-current": "page" }}
+                className={menuLinkClassName}
+              >
                 {label}
               </Link>
             ))}
@@ -43,7 +51,7 @@ export function SitePage({
               href="https://blog.digitalivez.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="transition hover:text-[#d7b76b]"
+              className={menuLinkClassName}
             >
               Blog<span className="sr-only"> (opens in a new tab)</span>
             </a>
@@ -63,8 +71,14 @@ export function SitePage({
         <div className="mx-auto flex max-w-6xl flex-col gap-5 px-6 py-8 text-sm text-white/55 sm:flex-row sm:items-center sm:justify-between">
           <span>© 2026 Income Automation Systems · Digitalivez</span>
           <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-2">
-            {pages.slice(1).map(([label, href]) => (
-              <Link key={href} to={href} className="hover:text-[#d7b76b]">
+            {pages.map(([label, href]) => (
+              <Link
+                key={href}
+                to={href}
+                activeOptions={{ exact: true }}
+                activeProps={{ "aria-current": "page" }}
+                className={menuLinkClassName}
+              >
                 {label}
               </Link>
             ))}
@@ -72,7 +86,7 @@ export function SitePage({
               href="https://blog.digitalivez.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#d7b76b]"
+              className={menuLinkClassName}
             >
               Blog<span className="sr-only"> (opens in a new tab)</span>
             </a>

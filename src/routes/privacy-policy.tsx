@@ -43,8 +43,11 @@ function PrivacyPage() {
         reasonable safeguards. No method of transmission or storage is guaranteed to be completely
         secure. Depending on your location, you may have rights to access, correct, or delete
         personal information. Contact{" "}
-        <a className="text-[#e8ce91] underline" href="mailto:privacy@digitalivez.com">
-          privacy@digitalivez.com
+        <a
+          className="text-[#e8ce91] underline transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d7b76b]"
+          href="mailto:m.asfandsheraz@gmail.com"
+        >
+          m.asfandsheraz@gmail.com
         </a>{" "}
         to make a request.
       </p>

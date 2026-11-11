@@ -20,10 +20,10 @@ function ContactPage() {
       </p>
       <p>
         <a
-          className="inline-flex rounded-full border border-[#d7b76b]/50 px-6 py-3 font-medium text-[#e8ce91] transition hover:bg-[#d7b76b]/10"
-          href="mailto:support@digitalivez.com"
+          className="inline-flex rounded-full border border-[#d7b76b]/50 px-6 py-3 font-medium text-[#e8ce91] transition hover:bg-[#d7b76b]/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d7b76b]"
+          href="mailto:m.asfandsheraz@gmail.com"
         >
-          Email support@digitalivez.com
+          Email m.asfandsheraz@gmail.com
         </a>
       </p>
       <p className="text-sm">

@@ -142,3 +142,27 @@
     color: var(--color-foreground);
   }
 }
+
+.site-menu-link {
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.site-menu-link:hover,
+.site-menu-link:focus-visible {
+  color: oklch(0.86 0.08 86);
+  background-color: oklch(0.78 0.1 83 / 12%);
+}
+
+.site-menu-link[data-status="active"] {
+  color: oklch(0.86 0.08 86);
+  background-color: oklch(0.78 0.1 83 / 12%);
+  box-shadow: 0 0 0 1px oklch(0.78 0.1 83 / 35%);
+}
+
+.site-menu-link:focus-visible {
+  outline: 2px solid oklch(0.78 0.1 83);
+  outline-offset: 2px;
+}

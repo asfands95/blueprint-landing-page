@@ -7,13 +7,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "A practical operating system for packaging what you know, winning clients, and building repeatable income.",
+          "A browser-based web application that helps you set up your income automation system step by step, with repeatable workflows for offers, client acquisition, delivery, and task automation.",
       },
       { property: "og:title", content: "Income Automation Systems" },
       {
         property: "og:description",
         content:
-          "Build offers, client pipelines, and repeatable income systems with 70 action-ready workflows.",
+          "Explore step-by-step income automation setup in a browser-based web application, with workflows for offers, client pipelines, and repeatable delivery.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://digitalivez.com/" },

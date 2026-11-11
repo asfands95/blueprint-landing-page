@@ -30,7 +30,7 @@ function TermsPage() {
       <p>
         Payments are processed by the checkout provider shown at purchase. Refund eligibility is
         subject to the refund terms presented at checkout; the Income Automation Systems offer
-        describes a 30-day refund guarantee. Contact m.asfandsheraz@gmail.com for assistance.
+        describes a 30-day refund guarantee. Contact contact@digitalivez.com for assistance.
       </p>
       <h2 className="pt-4 font-serif text-2xl text-white">
         Acceptable use and intellectual property
@@ -53,9 +53,9 @@ function TermsPage() {
         constitutes acceptance of the revised terms. Questions can be sent to{" "}
         <a
           className="text-[#e8ce91] underline transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d7b76b]"
-          href="mailto:m.asfandsheraz@gmail.com"
+          href="mailto:contact@digitalivez.com"
         >
-          m.asfandsheraz@gmail.com
+          contact@digitalivez.com
         </a>
         .
       </p>

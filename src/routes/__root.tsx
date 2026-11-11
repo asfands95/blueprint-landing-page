@@ -12,6 +12,26 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
+const siteStructuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://digitalivez.com/#organization",
+      name: "Digitalivez",
+      url: "https://digitalivez.com/",
+      email: "contact@digitalivez.com",
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://digitalivez.com/#website",
+      url: "https://digitalivez.com/",
+      name: "Digitalivez",
+      publisher: { "@id": "https://digitalivez.com/#organization" },
+    },
+  ],
+};
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -93,6 +113,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Practical systems for building offers, winning clients, and creating repeatable income.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://digitalivez.com/" },
       { name: "twitter:card", content: "summary" },
     ],
     links: [
@@ -120,6 +141,10 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteStructuredData) }}
+        />
         {children}
         <Scripts />
       </body>

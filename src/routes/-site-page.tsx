@@ -101,6 +101,7 @@ export const pageMeta = (title: string, description: string, path: string) => ({
   meta: [
     { title: `${title} | Income Automation Systems` },
     { name: "description", content: description },
+    { property: "og:url", content: `https://digitalivez.com${path}` },
   ],
-  links: [{ rel: "canonical", href: `https://www.digitalivez.com${path}` }],
+  links: [{ rel: "canonical", href: `https://digitalivez.com${path}` }],
 });

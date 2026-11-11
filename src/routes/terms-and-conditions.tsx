@@ -26,7 +26,9 @@ function TermsPage() {
         your own lawful purposes. You may not resell, redistribute, publish, or commercially exploit
         the materials without written permission.
       </p>
-      <h2 className="pt-4 font-serif text-2xl text-white">Payments and refunds</h2>
+      <h2 id="refunds" className="pt-4 font-serif text-2xl text-white">
+        Payments and refunds
+      </h2>
       <p>
         Payments are processed by the checkout provider shown at purchase. Refund eligibility is
         subject to the refund terms presented at checkout; the Income Automation Systems offer

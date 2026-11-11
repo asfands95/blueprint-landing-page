@@ -5,6 +5,15 @@ const pages = [
   ["Home", "/"],
   ["About Us", "/about"],
   ["Contact Us", "/contact"],
+] as const;
+
+const quickLinks = [
+  ["Home", "/"],
+  ["About Us", "/about"],
+  ["Contact Us", "/contact"],
+] as const;
+
+const legalLinks = [
   ["Privacy Policy", "/privacy-policy"],
   ["Disclaimer", "/disclaimer"],
   ["Terms & Conditions", "/terms-and-conditions"],
@@ -22,15 +31,17 @@ export function SitePage({
   children: ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-[#11110f] text-[#f5f2e9]">
+    <div className="flex min-h-screen flex-col bg-[#11110f] text-[#f5f2e9]">
       <header className="border-b border-white/10">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-5 px-6 py-5">
-          <Link
-            to="/"
-            className="font-semibold tracking-wide"
-            aria-label="Income Automation Systems home"
-          >
-            Income Automation <span className="text-[#d7b76b]">Systems</span>
+          <Link to="/" className="site-brand" aria-label="Income Automation Systems home">
+            <span className="site-brand-mark" aria-hidden="true">
+              IA
+            </span>
+            <span className="site-brand-copy">
+              <span>Income Automation</span>
+              <small>Systems</small>
+            </span>
           </Link>
           <nav
             aria-label="Primary navigation"
@@ -58,7 +69,7 @@ export function SitePage({
           </nav>
         </div>
       </header>
-      <main className="mx-auto min-h-[65vh] max-w-4xl px-6 py-20 sm:py-28">
+      <main className="mx-auto min-h-[65vh] w-full max-w-4xl flex-1 px-6 py-20 sm:py-28">
         <p className="mb-5 text-xs font-semibold uppercase tracking-[0.24em] text-[#d7b76b]">
           {eyebrow}
         </p>
@@ -67,30 +78,167 @@ export function SitePage({
           {children}
         </div>
       </main>
-      <footer className="border-t border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-col gap-5 px-6 py-8 text-sm text-white/55 sm:flex-row sm:items-center sm:justify-between">
-          <span>© 2026 Income Automation Systems · Digitalivez</span>
-          <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-2">
-            {pages.map(([label, href]) => (
-              <Link
-                key={href}
-                to={href}
-                activeOptions={{ exact: true }}
-                activeProps={{ "aria-current": "page" }}
-                className={menuLinkClassName}
-              >
-                {label}
-              </Link>
-            ))}
-            <a
-              href="https://blog.digitalivez.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={menuLinkClassName}
-            >
-              Blog<span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </nav>
+      <footer className="site-footer">
+        <div className="site-footer-inner">
+          <div className="site-footer-grid">
+            <section className="site-footer-brand" aria-label="Digitalivez contact">
+              <img
+                className="site-footer-logo"
+                src="/images/digitalivez-logo.png"
+                alt="Digitalivez, smart wealth and digital income"
+              />
+              <div className="site-footer-contact">
+                <p>Connect with us:</p>
+                <a className="site-footer-email" href="mailto:contact@digitalivez.com">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="5" width="18" height="14" rx="1" />
+                    <path d="m3 7 9 6 9-6" />
+                  </svg>
+                  <span>contact@digitalivez.com</span>
+                </a>
+              </div>
+            </section>
+            <section className="site-footer-column" aria-labelledby="route-footer-quick-links">
+              <h2 className="site-footer-heading" id="route-footer-quick-links">
+                Quick Links
+                <span className="site-footer-chevron" aria-hidden="true" />
+              </h2>
+              <nav aria-label="Quick links">
+                <ul className="site-footer-list">
+                  {quickLinks.map(([label, href]) => (
+                    <li key={`${label}-${href}`}>
+                      <Link
+                        to={href}
+                        activeOptions={{ exact: true }}
+                        activeProps={{ "aria-current": "page" }}
+                        className="site-footer-link"
+                      >
+                        {label}
+                      </Link>
+                    </li>
+                  ))}
+                  <li>
+                    <a
+                      className="site-footer-link"
+                      href="https://blog.digitalivez.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Blog
+                    </a>
+                  </li>
+                  <li>
+                    <Link
+                      to="/"
+                      activeOptions={{ exact: true }}
+                      activeProps={{ "aria-current": "page" }}
+                      className="site-footer-link"
+                    >
+                      Services
+                    </Link>
+                  </li>
+                </ul>
+              </nav>
+            </section>
+            <section className="site-footer-column" aria-labelledby="route-footer-legal-links">
+              <h2 className="site-footer-heading" id="route-footer-legal-links">
+                Legal &amp; Policies
+                <span className="site-footer-chevron" aria-hidden="true" />
+              </h2>
+              <nav aria-label="Legal and policy links">
+                <ul className="site-footer-list">
+                  {legalLinks.map(([label, href]) => (
+                    <li key={href}>
+                      <Link
+                        to={href}
+                        activeOptions={{ exact: true }}
+                        activeProps={{ "aria-current": "page" }}
+                        className="site-footer-link"
+                      >
+                        {label}
+                      </Link>
+                    </li>
+                  ))}
+                  <li>
+                    <a className="site-footer-link" href="/terms-and-conditions#refunds">
+                      Refund Policy
+                    </a>
+                  </li>
+                </ul>
+              </nav>
+            </section>
+            <section className="site-footer-column" aria-labelledby="route-footer-social-links">
+              <h2 className="site-footer-heading" id="route-footer-social-links">
+                Follow Digitalivez
+                <span className="site-footer-chevron" aria-hidden="true" />
+              </h2>
+              <nav aria-label="Digitalivez social profiles">
+                <ul className="site-footer-list site-footer-social-list">
+                  <li>
+                    <a
+                      className="site-footer-link site-footer-social"
+                      href="https://www.facebook.com/digitalivez"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span className="site-footer-social-mark" aria-hidden="true">
+                        f
+                      </span>
+                      <span>Digitalivez on Facebook</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      className="site-footer-link site-footer-social"
+                      href="https://www.threads.net/@digitalivez"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span className="site-footer-social-mark" aria-hidden="true">
+                        @
+                      </span>
+                      <span>Digitalivez on Threads</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      className="site-footer-link site-footer-social"
+                      href="https://x.com/digitalivez"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span className="site-footer-social-mark" aria-hidden="true">
+                        X
+                      </span>
+                      <span>Digitalivez on X</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      className="site-footer-link site-footer-social"
+                      href="https://www.youtube.com/@Digitalivez"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span className="site-footer-social-mark" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                          <path d="M8 5v14l11-7-11-7Z" />
+                        </svg>
+                      </span>
+                      <span>Digitalivez on YouTube</span>
+                    </a>
+                  </li>
+                </ul>
+              </nav>
+            </section>
+          </div>
+          <div className="site-footer-bottom">© 2026 Digitalivez. All rights reserved.</div>
         </div>
       </footer>
     </div>

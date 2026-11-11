@@ -16,10 +16,11 @@ export const Route = createFileRoute("/")({
           "Build offers, client pipelines, and repeatable income systems with 70 action-ready workflows.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://digitalivez.com/" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "index, follow" },
     ],
-    links: [{ rel: "canonical", href: "https://www.digitalivez.com/" }],
+    links: [{ rel: "canonical", href: "https://digitalivez.com/" }],
   }),
   component: Index,
 });

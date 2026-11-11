@@ -45,9 +45,9 @@ function PrivacyPage() {
         personal information. Contact{" "}
         <a
           className="text-[#e8ce91] underline transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d7b76b]"
-          href="mailto:m.asfandsheraz@gmail.com"
+          href="mailto:contact@digitalivez.com"
         >
-          m.asfandsheraz@gmail.com
+          contact@digitalivez.com
         </a>{" "}
         to make a request.
       </p>

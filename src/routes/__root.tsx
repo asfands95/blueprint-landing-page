@@ -80,10 +80,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Income Automation Systems" },
-      { name: "description", content: "Practical systems for building offers, winning clients, and creating repeatable income." },
+      {
+        name: "description",
+        content:
+          "Practical systems for building offers, winning clients, and creating repeatable income.",
+      },
       { name: "author", content: "Digitalivez" },
       { property: "og:title", content: "Income Automation Systems" },
-      { property: "og:description", content: "Practical systems for building offers, winning clients, and creating repeatable income." },
+      {
+        property: "og:description",
+        content:
+          "Practical systems for building offers, winning clients, and creating repeatable income.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

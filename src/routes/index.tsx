@@ -18,7 +18,6 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://digitalivez.com/" },
       { name: "twitter:card", content: "summary" },
-      { name: "robots", content: "index, follow" },
     ],
     links: [{ rel: "canonical", href: "https://digitalivez.com/" }],
   }),

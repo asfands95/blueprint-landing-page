@@ -106,6 +106,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Practical systems for building offers, winning clients, and creating repeatable income.",
       },
       { name: "author", content: "Digitalivez" },
+      { name: "robots", content: "index, follow" },
       { property: "og:title", content: "Income Automation Systems" },
       {
         property: "og:description",

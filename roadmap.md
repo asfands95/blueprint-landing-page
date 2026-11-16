@@ -3,7 +3,7 @@
 - [ ] Build the standalone Digitalivez website with Home, About Us, Contact Us, Privacy Policy, Disclaimer, and Terms & Conditions pages.
 - [ ] Add shared navigation/footer and open blog.digitalivez.com in a new tab.
 - [ ] Preserve all purchase buttons to the direct Gumroad buy link.
-- [ ] Add canonical metadata, robots.txt, and a valid sitemap.xml without noindex directives.
+- [x] Add canonical metadata, robots.txt, and a valid sitemap.xml without noindex directives.
 - [ ] Publish the standalone website and verify the public pages and SEO files.
 - [ ] Restore Gumroad's default storefront/product pages, and push the project to GitHub when access is available.
 

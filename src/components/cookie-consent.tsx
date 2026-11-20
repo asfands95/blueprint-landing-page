@@ -110,7 +110,7 @@ export function CookieConsent() {
             Reject optional
           </button>
           <button className="cookie-consent-accept" data-cookie-choice="accepted" type="button">
-            Allow analytics
+            Allow cookies and analytics
           </button>
         </div>
       </section>

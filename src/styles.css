@@ -208,6 +208,115 @@
   letter-spacing: 0.2em;
 }
 
+.cookie-consent {
+  position: fixed;
+  inset: auto 20px 20px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 920px;
+  margin-inline: auto;
+  padding: 20px 22px;
+  border: 1px solid oklch(0.78 0.1 83 / 55%);
+  border-radius: 14px;
+  background: oklch(0.17 0.008 110 / 98%);
+  color: oklch(0.97 0.01 95);
+  box-shadow: 0 18px 60px oklch(0 0 0 / 55%);
+}
+
+.cookie-consent-copy {
+  max-width: 560px;
+}
+
+.cookie-consent-title {
+  margin: 0 0 5px;
+  color: oklch(0.86 0.08 86);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.cookie-consent-description {
+  margin: 0;
+  color: oklch(0.82 0.01 95);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.cookie-consent-description a {
+  color: oklch(0.86 0.08 86);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cookie-consent-actions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.cookie-consent-actions button {
+  min-height: 42px;
+  border-radius: 8px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.cookie-consent-actions button:focus-visible {
+  outline: 2px solid oklch(0.86 0.08 86);
+  outline-offset: 3px;
+}
+
+.cookie-consent-reject {
+  border: 1px solid oklch(0.97 0.01 95 / 35%);
+  background: transparent;
+  color: oklch(0.97 0.01 95);
+}
+
+.cookie-consent-reject:hover {
+  border-color: oklch(0.97 0.01 95 / 70%);
+  background: oklch(0.97 0.01 95 / 8%);
+}
+
+.cookie-consent-accept {
+  border: 1px solid oklch(0.78 0.1 83);
+  background: oklch(0.78 0.1 83);
+  color: oklch(0.17 0.008 110);
+}
+
+.cookie-consent-accept:hover {
+  border-color: oklch(0.86 0.08 86);
+  background: oklch(0.86 0.08 86);
+}
+
+@media (max-width: 680px) {
+  .cookie-consent {
+    inset: auto 12px 12px;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 16px;
+    padding: 18px;
+  }
+
+  .cookie-consent-actions {
+    justify-content: stretch;
+  }
+
+  .cookie-consent-actions button {
+    flex: 1;
+  }
+}
+
 .site-footer {
   width: 100%;
   border-top: 1px solid oklch(0.78 0.1 83 / 28%);

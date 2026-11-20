@@ -10,6 +10,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { CookieConsent } from "../components/cookie-consent";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 const siteStructuredData = {
@@ -99,7 +100,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Income Automation Systems" },
+      { title: "Income Automation by Digitalivez Systems" },
       {
         name: "description",
         content:
@@ -107,7 +108,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { name: "author", content: "Digitalivez" },
       { name: "robots", content: "index, follow" },
-      { property: "og:title", content: "Income Automation Systems" },
+      { property: "og:title", content: "Income Automation by Digitalivez Systems" },
       {
         property: "og:description",
         content:
@@ -160,6 +161,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <CookieConsent />
     </QueryClientProvider>
   );
 }

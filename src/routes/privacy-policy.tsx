@@ -33,10 +33,18 @@ function PrivacyPage() {
       </p>
       <h2 className="pt-4 font-serif text-2xl text-white">Cookies and third parties</h2>
       <p>
-        Our site or service providers may use cookies or similar technologies for essential
-        operation, analytics, and checkout. Third-party services process data under their own
-        privacy terms. You can manage cookies through your browser settings.
+        Our site uses a cookie to remember your analytics choice. Google Analytics is only loaded if
+        you select “Allow analytics” in the consent banner; you can reject optional analytics or
+        change your choice at any time using the button below. Checkout providers may set their own
+        cookies when you use their services, and process data under their own privacy terms.
       </p>
+      <button
+        type="button"
+        data-cookie-settings
+        className="rounded-md border border-[#d7b76b]/50 px-4 py-2 text-sm text-[#e8ce91] transition-colors hover:border-[#e8ce91] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d7b76b]"
+      >
+        Cookie settings
+      </button>
       <h2 className="pt-4 font-serif text-2xl text-white">Retention, security, and your choices</h2>
       <p>
         We retain information for as long as reasonably needed for the purposes above, and apply

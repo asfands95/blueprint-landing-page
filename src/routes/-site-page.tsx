@@ -34,13 +34,17 @@ export function SitePage({
     <div className="flex min-h-screen flex-col bg-[#11110f] text-[#f5f2e9]">
       <header className="border-b border-white/10">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-5 px-6 py-5">
-          <Link to="/" className="site-brand" aria-label="Income Automation Systems home">
+          <Link
+            to="/"
+            className="site-brand"
+            aria-label="Income Automation by Digitalivez Systems home"
+          >
             <span className="site-brand-mark" aria-hidden="true">
               IA
             </span>
             <span className="site-brand-copy">
               <span>Income Automation</span>
-              <small>Systems</small>
+              <small>by digitalivez systems</small>
             </span>
           </Link>
           <nav
@@ -231,7 +235,7 @@ export function SitePage({
 }
 
 export const pageMeta = (title: string, description: string, path: string) => {
-  const pageTitle = `${title} | Income Automation Systems`;
+  const pageTitle = `${title} | Income Automation by Digitalivez Systems`;
 
   return {
     meta: [

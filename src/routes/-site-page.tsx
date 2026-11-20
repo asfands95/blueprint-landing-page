@@ -230,11 +230,22 @@ export function SitePage({
   );
 }
 
-export const pageMeta = (title: string, description: string, path: string) => ({
-  meta: [
-    { title: `${title} | Income Automation Systems` },
-    { name: "description", content: description },
-    { property: "og:url", content: `https://digitalivez.com${path}` },
-  ],
-  links: [{ rel: "canonical", href: `https://digitalivez.com${path}` }],
-});
+export const pageMeta = (title: string, description: string, path: string) => {
+  const pageTitle = `${title} | Income Automation Systems`;
+
+  return {
+    meta: [
+      { title: pageTitle },
+      { name: "description", content: description },
+      { property: "og:title", content: pageTitle },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "Digitalivez" },
+      { property: "og:url", content: `https://digitalivez.com${path}` },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: pageTitle },
+      { name: "twitter:description", content: description },
+    ],
+    links: [{ rel: "canonical", href: `https://digitalivez.com${path}` }],
+  };
+};

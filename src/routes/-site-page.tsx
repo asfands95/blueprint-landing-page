@@ -70,6 +70,14 @@ export function SitePage({
             >
               Blog<span className="sr-only"> (opens in a new tab)</span>
             </a>
+            <a
+              href="https://tools.digitalivez.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={menuLinkClassName}
+            >
+              Tools<span className="sr-only"> (opens in a new tab)</span>
+            </a>
           </nav>
         </div>
       </header>
@@ -135,6 +143,16 @@ export function SitePage({
                       rel="noopener noreferrer"
                     >
                       Blog
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      className="site-footer-link"
+                      href="https://tools.digitalivez.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Tools<span className="sr-only"> (opens in a new tab)</span>
                     </a>
                   </li>
                 </ul>

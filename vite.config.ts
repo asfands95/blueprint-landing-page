@@ -12,4 +12,12 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  vite: {
+    server: {
+      allowedHosts: ["sb-4id86ztkgyl2.vercel.run"],
+    },
+    preview: {
+      allowedHosts: ["sb-4id86ztkgyl2.vercel.run"],
+    },
+  },
 });

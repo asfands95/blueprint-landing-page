@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-const homepageTitle = "Income Automation Systems | Build Repeatable Income";
+const homepageTitle = "Income Automation by Digitalivez Systems | Build Repeatable Income";
 const homepageDescription =
   "Build a repeatable online income system with practical workflows for creating offers, finding clients, delivering value, and automating business tasks.";
 const homepageKeywords =
@@ -31,7 +31,7 @@ function Index() {
   return (
     <iframe
       src="/landing.html"
-      title="Income Automation Systems landing page"
+      title="Income Automation by Digitalivez Systems landing page"
       className="block h-screen w-full border-0 bg-background"
     />
   );

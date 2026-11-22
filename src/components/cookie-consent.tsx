@@ -1,4 +1,4 @@
-const measurementId = import.meta.env.VITE_GA_MEASUREMENT_ID?.trim() ?? "";
+const measurementId = import.meta.env.VITE_GA_MEASUREMENT_ID?.trim() || "G-563917760";
 const pixelId = "1768338981123455";
 const consentScript = `(() => {
   const cookieName = "digitalivez_analytics_consent";

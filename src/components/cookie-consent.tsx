@@ -1,13 +1,16 @@
 const measurementId = import.meta.env.VITE_GA_MEASUREMENT_ID?.trim() ?? "";
+const pixelId = "1768338981123455";
 const consentScript = `(() => {
   const cookieName = "digitalivez_analytics_consent";
   const measurementId = ${JSON.stringify(measurementId)};
+  const pixelId = ${JSON.stringify(pixelId)};
   const banner = document.getElementById("digitalivez-cookie-consent");
   const secure = window.location.protocol === "https:" ? "; Secure" : "";
   const savedChoice = document.cookie.match(/(?:^|;\\s*)digitalivez_analytics_consent=(accepted|rejected)(?:;|$)/)?.[1];
   let analyticsLoaded = false;
   let lastPage = "";
   let analyticsScript;
+  let pixelScript;
 
   if (savedChoice) banner.hidden = true;
   if (savedChoice === "accepted") loadAnalytics();
@@ -20,17 +23,38 @@ const consentScript = `(() => {
   }
 
   function loadAnalytics() {
-    if (!/^G-[A-Z0-9]+$/.test(measurementId) || analyticsLoaded) return;
+    if (analyticsLoaded) return;
     analyticsLoaded = true;
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag("js", new Date());
-    window.gtag("config", measurementId, { send_page_view: false });
-    analyticsScript = document.createElement("script");
-    analyticsScript.async = true;
-    analyticsScript.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(measurementId);
-    document.head.appendChild(analyticsScript);
+    if (/^G-[A-Z0-9]+$/.test(measurementId)) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+      window.gtag("config", measurementId, { send_page_view: false });
+      analyticsScript = document.createElement("script");
+      analyticsScript.async = true;
+      analyticsScript.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(measurementId);
+      document.head.appendChild(analyticsScript);
+    }
+    loadMetaPixel();
     sendPageView();
+  }
+
+  function loadMetaPixel() {
+    if (window.fbq) return;
+    window.fbq = function () {
+      if (window.fbq.callMethod) window.fbq.callMethod.apply(window.fbq, arguments);
+      else window.fbq.queue.push(arguments);
+    };
+    if (!window._fbq) window._fbq = window.fbq;
+    window.fbq.push = window.fbq;
+    window.fbq.loaded = true;
+    window.fbq.version = "2.0";
+    window.fbq.queue = [];
+    window.fbq("init", pixelId);
+    pixelScript = document.createElement("script");
+    pixelScript.async = true;
+    pixelScript.src = "https://connect.facebook.net/en_US/fbevents.js";
+    document.head.appendChild(pixelScript);
   }
 
   function sendPageView() {
@@ -38,24 +62,32 @@ const consentScript = `(() => {
     const page = window.location.pathname + window.location.search;
     if (page === lastPage) return;
     lastPage = page;
-    window.gtag("event", "page_view", {
-      page_path: page,
-      page_location: window.location.href,
-      page_title: document.title
-    });
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "page_view", {
+        page_path: page,
+        page_location: window.location.href,
+        page_title: document.title
+      });
+    }
+    if (typeof window.fbq === "function") window.fbq("track", "PageView");
   }
 
   function stopAnalytics() {
-    if (analyticsLoaded) window.gtag("consent", "update", { analytics_storage: "denied" });
+    if (typeof window.gtag === "function") window.gtag("consent", "update", { analytics_storage: "denied" });
+    if (typeof window.fbq === "function") window.fbq("consent", "revoke");
     analyticsScript?.remove();
+    pixelScript?.remove();
     analyticsScript = undefined;
+    pixelScript = undefined;
     analyticsLoaded = false;
     lastPage = "";
     window.gtag = undefined;
     window.dataLayer = [];
+    window.fbq = undefined;
+    window._fbq = undefined;
     document.cookie.split(";").forEach((entry) => {
       const name = entry.trim().split("=")[0];
-      if (/^_ga(?:_|$)|^_gid$|^_gat/.test(name)) {
+      if (/^_ga(?:_|$)|^_gid$|^_gat|^_fbp$|^_fbc$/.test(name)) {
         document.cookie = name + "=; Path=/; Max-Age=0; SameSite=Lax" + secure;
       }
     });
@@ -100,8 +132,8 @@ export function CookieConsent() {
         <div className="cookie-consent-copy">
           <p className="cookie-consent-title">Your privacy matters</p>
           <p className="cookie-consent-description">
-            We use essential cookies to run this site. Google Analytics helps us understand site
-            usage; it stays off unless you allow it. Read our{" "}
+            We use essential cookies to run this site. Google Analytics and Meta Pixel help us
+            measure site usage; they stay off unless you allow cookies and analytics. Read our{" "}
             <a href="/privacy-policy">Privacy Policy</a>.
           </p>
         </div>

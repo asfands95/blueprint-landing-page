@@ -33,8 +33,10 @@ function PrivacyPage() {
       </p>
       <h2 className="pt-4 font-serif text-2xl text-white">Cookies and third parties</h2>
       <p>
-        Our site uses a cookie to remember your analytics choice. Google Analytics is only loaded if
-        you select “Allow analytics” in the consent banner; you can reject optional analytics or
+        Our site uses a cookie to remember your analytics choice. Google Analytics and Meta Pixel
+        are only loaded if you select “Allow cookies and analytics” in the consent banner. Meta may
+        receive browser, device, and page-view information to measure site visits and advertising;
+        its processing is governed by its own privacy terms. You can reject optional analytics or
         change your choice at any time using the button below. Checkout providers may set their own
         cookies when you use their services, and process data under their own privacy terms.
       </p>

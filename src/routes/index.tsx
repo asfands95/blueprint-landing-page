@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-const homepageTitle = "Income Automation by Digitalivez Systems | Build Repeatable Income";
+const homepageTitle = "Income Automation App | From Skill to Offer and Client Pipeline";
 const homepageDescription =
-  "Build a repeatable online income system with practical workflows for creating offers, finding clients, delivering value, and automating business tasks.";
+  "A guided browser app for freelancers, creators, and service providers to turn a skill into a priced offer and a client pipeline.";
 const homepageKeywords =
-  "income automation system, repeatable online income, online business systems, client acquisition, lead generation, offer creation, workflow automation, business automation";
+  "income automation app, skill to offer, client pipeline, freelancer tools, service offer pricing, online business workflows";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -31,7 +31,7 @@ function Index() {
   return (
     <iframe
       src="/landing.html"
-      title="Income Automation by Digitalivez Systems landing page"
+      title="Income Automation App homepage"
       className="block h-screen w-full border-0 bg-background"
     />
   );

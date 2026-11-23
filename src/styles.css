@@ -143,6 +143,48 @@
   }
 }
 
+.site-header-inner {
+  display: flex;
+  min-height: 72px;
+  max-width: 1180px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+.site-primary-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.site-nav-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.site-nav-toggle svg {
+  width: 21px;
+  height: 21px;
+}
+
+.site-nav-toggle:focus-visible {
+  outline: 2px solid oklch(0.78 0.1 83);
+  outline-offset: 3px;
+}
+
 .site-menu-link {
   transition:
     color 150ms ease,
@@ -505,7 +547,84 @@
   }
 }
 
+@media (max-width: 900px) {
+  .site-header-inner {
+    flex-wrap: wrap;
+    gap: 0 16px;
+    padding-block: 14px;
+  }
+
+  .site-nav-toggle {
+    display: flex;
+    margin-left: auto;
+  }
+
+  .site-primary-nav {
+    display: none;
+    flex: 0 0 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    margin: 12px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid rgb(255 255 255 / 12%);
+  }
+
+  .site-primary-nav.is-open {
+    display: flex;
+  }
+
+  .site-primary-nav .site-menu-link {
+    text-align: right;
+  }
+}
+
 @media (max-width: 760px) {
+  .site-brand {
+    gap: 12px;
+    font-size: 10px;
+  }
+
+  .site-brand-mark {
+    width: 30px;
+    height: 30px;
+    font-size: 15px;
+  }
+
+  .site-brand-copy small {
+    font-size: 7px;
+  }
+
+  .site-header-inner {
+    flex-wrap: wrap;
+    gap: 0 16px;
+    padding-block: 14px;
+  }
+
+  .site-nav-toggle {
+    display: flex;
+    margin-left: auto;
+  }
+
+  .site-primary-nav {
+    display: none;
+    flex: 0 0 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    margin: 12px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid rgb(255 255 255 / 12%);
+  }
+
+  .site-primary-nav.is-open {
+    display: flex;
+  }
+
+  .site-primary-nav .site-menu-link {
+    text-align: right;
+  }
+
   .site-footer-inner {
     padding-top: 34px;
   }

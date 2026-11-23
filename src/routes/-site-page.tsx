@@ -1,11 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import type { ReactNode } from "react";
-
-const pages = [
-  ["Home", "/"],
-  ["About Us", "/about"],
-  ["Contact Us", "/contact"],
-] as const;
+import { useState, type ReactNode } from "react";
 
 const quickLinks = [
   ["Home", "/"],
@@ -30,43 +24,73 @@ export function SitePage({
   eyebrow: string;
   children: ReactNode;
 }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <div className="flex min-h-screen flex-col bg-[#11110f] text-[#f5f2e9]">
       <header className="border-b border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-5 px-6 py-5">
+        <div className="site-header-inner">
           <Link
             to="/"
             className="site-brand"
-            aria-label="Income Automation by Digitalivez Systems home"
+            aria-label="Income Automation App by Digitalivez home"
           >
             <span className="site-brand-mark" aria-hidden="true">
               IA
             </span>
             <span className="site-brand-copy">
-              <span>Income Automation</span>
-              <small>by digitalivez systems</small>
+              <span>Income Automation App</span>
+              <small>By Digitalivez</small>
             </span>
           </Link>
-          <nav
-            aria-label="Primary navigation"
-            className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/70"
+          <button
+            type="button"
+            className="site-nav-toggle"
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-controls="site-primary-navigation"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((open) => !open)}
           >
-            {pages.slice(0, 3).map(([label, href]) => (
-              <Link
-                key={href}
-                to={href}
-                activeOptions={{ exact: true }}
-                activeProps={{ "aria-current": "page" }}
-                className={menuLinkClassName}
-              >
-                {label}
-              </Link>
-            ))}
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              {menuOpen ? <path d="m6 6 12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            </svg>
+          </button>
+          <nav
+            id="site-primary-navigation"
+            aria-label="Primary navigation"
+            className={`site-primary-nav text-sm text-white/70${menuOpen ? " is-open" : ""}`}
+          >
+            <Link
+              to="/"
+              activeOptions={{ exact: true }}
+              activeProps={{ "aria-current": "page" }}
+              className={menuLinkClassName}
+              onClick={() => setMenuOpen(false)}
+            >
+              Home
+            </Link>
+            <Link
+              to="/about"
+              activeOptions={{ exact: true }}
+              activeProps={{ "aria-current": "page" }}
+              className={menuLinkClassName}
+              onClick={() => setMenuOpen(false)}
+            >
+              About Us
+            </Link>
             <a
               href="https://blog.digitalivez.com"
               target="_blank"
               rel="noopener noreferrer"
               className={menuLinkClassName}
+              onClick={() => setMenuOpen(false)}
             >
               Blog<span className="sr-only"> (opens in a new tab)</span>
             </a>
@@ -75,9 +99,19 @@ export function SitePage({
               target="_blank"
               rel="noopener noreferrer"
               className={menuLinkClassName}
+              onClick={() => setMenuOpen(false)}
             >
               Tools<span className="sr-only"> (opens in a new tab)</span>
             </a>
+            <Link
+              to="/contact"
+              activeOptions={{ exact: true }}
+              activeProps={{ "aria-current": "page" }}
+              className={menuLinkClassName}
+              onClick={() => setMenuOpen(false)}
+            >
+              Contact Us
+            </Link>
           </nav>
         </div>
       </header>

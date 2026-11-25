@@ -100,7 +100,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Income Automation by Digitalivez Systems" },
+      { title: "Income Automation Systems by Digitalivez" },
       {
         name: "description",
         content:
@@ -108,7 +108,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { name: "author", content: "Digitalivez" },
       { name: "robots", content: "index, follow" },
-      { property: "og:title", content: "Income Automation by Digitalivez Systems" },
+      { property: "og:title", content: "Income Automation Systems by Digitalivez" },
       {
         property: "og:description",
         content:

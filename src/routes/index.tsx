@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-const homepageTitle = "Income Automation App | From Skill to Offer and Client Pipeline";
+const homepageTitle = "Income Automation Systems | From Skill to Offer and Client Pipeline";
 const homepageDescription =
   "A guided browser app for freelancers, creators, and service providers to turn a skill into a priced offer and a client pipeline.";
 const homepageKeywords =
@@ -31,7 +31,7 @@ function Index() {
   return (
     <iframe
       src="/landing.html"
-      title="Income Automation App homepage"
+      title="Income Automation Systems homepage"
       className="block h-screen w-full border-0 bg-background"
     />
   );

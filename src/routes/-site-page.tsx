@@ -33,13 +33,13 @@ export function SitePage({
           <Link
             to="/"
             className="site-brand"
-            aria-label="Income Automation App by Digitalivez home"
+            aria-label="Income Automation Systems by Digitalivez home"
           >
             <span className="site-brand-mark" aria-hidden="true">
               IA
             </span>
             <span className="site-brand-copy">
-              <span>Income Automation App</span>
+              <span>Income Automation Systems</span>
               <small>By Digitalivez</small>
             </span>
           </Link>
@@ -287,7 +287,7 @@ export function SitePage({
 }
 
 export const pageMeta = (title: string, description: string, path: string) => {
-  const pageTitle = `${title} | Income Automation by Digitalivez Systems`;
+  const pageTitle = `${title} | Income Automation Systems by Digitalivez`;
 
   return {
     meta: [

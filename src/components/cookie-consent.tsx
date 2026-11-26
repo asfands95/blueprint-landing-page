@@ -130,11 +130,10 @@ export function CookieConsent() {
         suppressHydrationWarning
       >
         <div className="cookie-consent-copy">
-          <p className="cookie-consent-title">Your privacy matters</p>
           <p className="cookie-consent-description">
-            We use essential cookies to run this site. Google Analytics and Meta Pixel help us
-            measure site usage; they stay off unless you allow cookies and analytics. Read our{" "}
-            <a href="/privacy-policy">Privacy Policy</a>.
+            We use cookies to analyze site traffic and improve your experience. By clicking{" "}
+            “Accept”, you consent to our use of cookies.{" "}
+            <a href="/privacy-policy">Privacy Policy</a>
           </p>
         </div>
         <div className="cookie-consent-actions">
@@ -142,7 +141,7 @@ export function CookieConsent() {
             Reject optional
           </button>
           <button className="cookie-consent-accept" data-cookie-choice="accepted" type="button">
-            Allow cookies and analytics
+            Accept
           </button>
         </div>
       </section>

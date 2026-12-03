@@ -14,10 +14,10 @@ export default defineConfig({
   },
   vite: {
     server: {
-      allowedHosts: ["sb-4id86ztkgyl2.vercel.run"],
+      allowedHosts: ["sb-4id86ztkgyl2.vercel.run","sb-1qzbmm99sa69.vercel.run"],
     },
     preview: {
-      allowedHosts: ["sb-4id86ztkgyl2.vercel.run"],
+      allowedHosts: ["sb-4id86ztkgyl2.vercel.run","sb-1qzbmm99sa69.vercel.run"],
     },
   },
 });

@@ -4,10 +4,10 @@ import homepageSource from "../../landing.html?raw";
 
 const homepageTitle = "Income Automation Systems | From Skill to Offer and Client Pipeline";
 const homepageDescription =
-  "A guided browser app for freelancers, creators, and service providers to turn a skill into a priced offer and a client pipeline.";
+  "A guided system for freelancers, creators, and service providers to turn a skill into a priced offer and a client pipeline.";
 const homepageKeywords =
-  "income automation app, skill to offer, client pipeline, freelancer tools, service offer pricing, online business workflows";
-const checkoutUrl = "https://www.digitalivez.com/l/blueprint?wanted=true";
+  "income automation system, skill to offer, client pipeline, freelancer tools, service offer pricing, online business workflows";
+const checkoutUrl = "https://incomeaiofficial.gumroad.com/l/blueprint?wanted=true";
 const homepageStyles = Array.from(
   homepageSource.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi),
   (match) => match[1] ?? "",
@@ -48,6 +48,7 @@ const fullscreenStyles = `
   }
 }
 `;
+const fullHomepageStyles = `${homepageStyles}\n${fullscreenStyles}`;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -252,7 +253,7 @@ function Index() {
 
   return (
     <div ref={pageRef} className="standalone-home">
-      <style>{homepageStyles}{fullscreenStyles}</style>
+      <style>{fullHomepageStyles}</style>
       <div dangerouslySetInnerHTML={{ __html: homepageMarkup }} />
     </div>
   );

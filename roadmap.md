@@ -1,5 +1,6 @@
 # Roadmap
 
+- [ ] Prevent the homepage's initial unstyled flash, use the direct Gumroad checkout URL, replace customer-facing “app” wording with “system,” and link the founder caption to LinkedIn.
 - [x] Render the homepage as a standalone page without an iframe; make each homepage section at least viewport-height with scroll-triggered fade-in and responsive content fitting.
 - [ ] Build the standalone Digitalivez website with Home, About Us, Contact Us, Privacy Policy, Disclaimer, and Terms & Conditions pages.
 - [ ] Add shared navigation/footer and open blog.digitalivez.com in a new tab.

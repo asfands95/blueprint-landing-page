@@ -7,7 +7,8 @@ const homepageDescription =
   "Interactive prompt toolkit with 70 AI prompts total: 62 across six core modules and an eight-prompt bonus collection, plus a seven-day action plan and prompts for outreach, roadmap and launch planning.";
 const homepageKeywords =
   "income automation system, skill to offer, client pipeline, freelancer tools, service offer pricing, online business workflows";
-const checkoutUrl = "https://incomeaiofficial.gumroad.com/l/blueprint?wanted=true";
+const checkoutUrl =
+  "https://incomeaiofficial.gumroad.com/l/blueprint?wanted=true&utm_source=digitalivez&utm_medium=website&utm_campaign=income_automation_systems&utm_content=main_homepage";
 const homepageStyles = Array.from(
   homepageSource.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi),
   (match) => match[1] ?? "",
@@ -16,7 +17,7 @@ const homepageBody = homepageSource.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i)?.[
 const homepageMarkup = homepageBody
   .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
   .replace(
-    /https:\/\/incomeaiofficial\.gumroad\.com\/l\/blueprint(?:\?wanted=true)?/g,
+    /https:\/\/incomeaiofficial\.gumroad\.com\/l\/blueprint(?:\?[^\s"']*)?/g,
     checkoutUrl,
   );
 

@@ -2,9 +2,9 @@ import { useEffect, useRef } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import homepageSource from "../../landing.html?raw";
 
-const homepageTitle = "Income Automation Systems | From Skill to Offer and Client Pipeline";
+const homepageTitle = "Income Automation Systems | Interactive AI Prompt Toolkit";
 const homepageDescription =
-  "A guided system for freelancers, creators, and service providers to turn a skill into a priced offer and a client pipeline.";
+  "Interactive prompt toolkit: 70 AI prompts across six core modules plus eight bonus prompts, with a seven-day action plan and prompts for outreach, roadmap and launch planning.";
 const homepageKeywords =
   "income automation system, skill to offer, client pipeline, freelancer tools, service offer pricing, online business workflows";
 const checkoutUrl = "https://incomeaiofficial.gumroad.com/l/blueprint?wanted=true";

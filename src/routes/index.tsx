@@ -4,7 +4,7 @@ import homepageSource from "../../landing.html?raw";
 
 const homepageTitle = "Income Automation Systems | Interactive AI Prompt Toolkit";
 const homepageDescription =
-  "Interactive prompt toolkit: 70 AI prompts across six core modules plus eight bonus prompts, with a seven-day action plan and prompts for outreach, roadmap and launch planning.";
+  "Interactive prompt toolkit with 70 AI prompts total: 62 across six core modules and an eight-prompt bonus collection, plus a seven-day action plan and prompts for outreach, roadmap and launch planning.";
 const homepageKeywords =
   "income automation system, skill to offer, client pipeline, freelancer tools, service offer pricing, online business workflows";
 const checkoutUrl = "https://incomeaiofficial.gumroad.com/l/blueprint?wanted=true";

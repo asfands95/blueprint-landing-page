@@ -199,8 +199,8 @@ function initializeGlobe(canvas: HTMLCanvasElement, reduceMotion: boolean): () =
     return () => canvas.classList.remove("globe-fallback");
   }
 
-  const programLocation = gl.getAttribLocation(program, "aPosition");
-  const autloc = gl.getAttribLocation(program, "aUv");
+  const positionLocation = gl.getAttribLocation(program, "aPosition");
+  const uvLocation = gl.getAttribLocation(program, "aUv");
   const timeLoc = gl.getUniformLocation(program, "uTime");
   const vertices = new Float32Array(positions);
   const vbuffer = gl.createBuffer();
@@ -214,8 +214,8 @@ function initializeGlobe(canvas: HTMLCanvasElement, reduceMotion: boolean): () =
   gl.vertexAttribPointer(programLocation, 3, gl.FLOAT,
     false, 5*Float32Array.BYTES_PER_ELEMENT, 0);
   gl.enableVertexAttribArray(positionLocation);
-  gl.vertexAttribPointer(autloc, 2, gl.FLOAT,
-    false, 5*Float32Array.BYTES_PER_ELEMENT, 3);
+  gl.vertexAttribPointer(uvLocation, 2, gl.FLOAT,
+    false, 5 * Float32Array.BYTES_PER_ELEMENT, 3 * Float32Array.BYTES_PER_ELEMENT);
   gl.enableVertexAttribArray(uvLocation);
   gl.enable(gl.DEPTH_TEST);
   gl.clearColor(0, 0, 0, 0);

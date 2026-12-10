@@ -1,0 +1,25 @@
+import { createFileRoute } from "@tanstack/react-router";
+import toolkitHtml from "../assets/income-automation-toolkit.html?raw";
+
+export const Route = createFileRoute("/toolkit")({
+  head: () => ({
+    meta: [
+      { title: "Your Income Automation System | Digitalivez" },
+      { name: "robots", content: "noindex, nofollow" },
+    ],
+  }),
+  component: ToolkitPage,
+});
+
+function ToolkitPage() {
+  return (
+    <main className="min-h-screen w-full overflow-hidden bg-[#0b1118]">
+      <iframe
+        title="Digitalivez Income Automation System"
+        srcDoc={toolkitHtml}
+        className="block h-[100svh] min-h-[620px] w-full border-0"
+        allow="clipboard-read; clipboard-write"
+      />
+    </main>
+  );
+}

@@ -5,7 +5,7 @@ export const Route = createFileRoute("/contact")({
   head: () =>
     pageMeta(
       "Contact Us",
-      "Contact Digitalivez with questions about Income Automation Systems.",
+      "Contact Digitalivez for help with the free Income Automation System, account access, or general questions.",
       "/contact",
     ),
   component: ContactPage,
@@ -13,10 +13,11 @@ export const Route = createFileRoute("/contact")({
 
 function ContactPage() {
   return (
-    <SitePage title="We’re here to help." eyebrow="Contact us">
+    <SitePage title="We’re here to help." eyebrow="Contact Digitalivez">
       <p>
-        Have a question about Income Automation Systems, your purchase, or how to get started? Send
-        our team a note and include any relevant details so we can point you in the right direction.
+        Have a question about the free Income Automation System, creating access, or using the
+        interactive prompts? Send us a note and include the details that will help us understand
+        what you need.
       </p>
       <p>
         <a
@@ -27,7 +28,8 @@ function ContactPage() {
         </a>
       </p>
       <p className="text-sm">
-        For purchase-related questions, include the email address used at checkout.
+        For an access-related request, include the email address you used to register. Do not send
+        passwords or private account credentials by email.
       </p>
     </SitePage>
   );

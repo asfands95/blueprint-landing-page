@@ -211,7 +211,7 @@ function initializeGlobe(canvas: HTMLCanvasElement, reduceMotion: boolean): () =
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibuffer);
   gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(indices), gl.STATIC_DRAW);
   gl.useProgram(program);
-  gl.vertexAttribPointer(programLocation, 3, gl.FLOAT,
+  gl.vertexAttribPointer(positionLocation, 3, gl.FLOAT,
     false, 5*Float32Array.BYTES_PER_ELEMENT, 0);
   gl.enableVertexAttribArray(positionLocation);
   gl.vertexAttribPointer(uvLocation, 2, gl.FLOAT,
@@ -221,8 +221,8 @@ function initializeGlobe(canvas: HTMLCanvasElement, reduceMotion: boolean): () =
   gl.clearColor(0, 0, 0, 0);
 
   const render = (timestamp: number) => {
-    const ratio = window.selection && window.devicePixelRatio ? Math.min(window.devicePixelRatio, 2) : 1;
-    const width = Math.max(1, Math.round(canvas.length ? canvas.clientWidth * ratio : 280));
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    const width = Math.max(1, Math.round(canvas.clientWidth * ratio || 280));
     const height = Math.max(1, Math.round(canvas.clientHeight * ratio));
     if (canvas.width !== width || canvas.height !== height) {
       canvas.width = width;
@@ -231,12 +231,12 @@ function initializeGlobe(canvas: HTMLCanvasElement, reduceMotion: boolean): () =
     }
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.uniform1f(timeLoc, reduceMotion ? 0 : timestamp / 1000);
-    gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_INT, 0);
+    gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0);
     if (!reduceMotion) animationFrame = window.requestAnimationFrame(render);
   };
   render(0);
 
-  const resizeObserver = new ResizeObserver () => {
+  const resizeObserver = new ResizeObserver(() => {
     if (reduceMotion) render(0);
   });
   resizeObserver.observe(canvas);

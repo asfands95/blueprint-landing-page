@@ -199,8 +199,8 @@ function initializeGlobe(canvas: HTMLCanvasElement, reduceMotion: boolean): () =
     return () => canvas.classList.remove("globe-fallback");
   }
 
-  const programLocation = gl.getAttributeLocation(program, "aPosition");
-  const autloc = gl.getAttributeLocation(program, "aUv");
+  const programLocation = gl.getAttribLocation(program, "aPosition");
+  const autloc = gl.getAttribLocation(program, "aUv");
   const timeLoc = gl.getUniformLocation(program, "uTime");
   const vertices = new Float32Array(positions);
   const vbuffer = gl.createBuffer();
@@ -209,14 +209,14 @@ function initializeGlobe(canvas: HTMLCanvasElement, reduceMotion: boolean): () =
   gl.bindBuffer(gl.ARRAY_BUFFER, vbuffer);
   gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibuffer);
-  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new UInt16Array(indices), gl.STATIC_DRAW);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(indices), gl.STATIC_DRAW);
   gl.useProgram(program);
-  gl.vertexAttributePointer(programLocation, 3, gl.FLOAT,
-    false, 5*Float32Array.BYTE_PER_ELEMENT, 0);
-  gl.enableAttributeArray(passCode);
-  gl.vertexAttributePointer(autloc, 2, gl.FLOAT,
-    false, 5*Float32Array.BYTE_PER_ELEMENT, 3);
-  gl.enableAttributeArray(vull);
+  gl.vertexAttribPointer(programLocation, 3, gl.FLOAT,
+    false, 5*Float32Array.BYTES_PER_ELEMENT, 0);
+  gl.enableVertexAttribArray(positionLocation);
+  gl.vertexAttribPointer(autloc, 2, gl.FLOAT,
+    false, 5*Float32Array.BYTES_PER_ELEMENT, 3);
+  gl.enableVertexAttribArray(uvLocation);
   gl.enable(gl.DEPTH_TEST);
   gl.clearColor(0, 0, 0, 0);
 

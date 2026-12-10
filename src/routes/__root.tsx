@@ -100,19 +100,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Income Automation Systems by Digitalivez" },
+      { title: "Digitalivez | Income Automation System" },
       {
         name: "description",
         content:
-          "Practical systems for building offers, winning clients, and creating repeatable income.",
+          "A free interactive income automation system with 70 AI prompts, seven modules, and a guided action plan.",
       },
       { name: "author", content: "Digitalivez" },
       { name: "robots", content: "index, follow" },
-      { property: "og:title", content: "Income Automation Systems by Digitalivez" },
+      { property: "og:title", content: "Digitalivez | Income Automation System" },
       {
         property: "og:description",
         content:
-          "Practical systems for building offers, winning clients, and creating repeatable income.",
+          "A free interactive income automation system with 70 AI prompts, seven modules, and a guided action plan.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://digitalivez.com/" },

@@ -358,6 +358,38 @@
   .hero-scene { min-height: 470px !important; }
 }
 
+
+/* Final hero, orbit-card and interaction refinements. */
+.hero-section { padding-top: clamp(132px, 14vh, 168px) !important; }
+.hero-scene { height: clamp(610px, 66vw, 790px) !important; margin-bottom: 0 !important; overflow: visible; }
+.float-card.left-bottom, .float-card.right-bottom { bottom: 25% !important; }
+.hero-stats { position: relative !important; z-index: 8 !important; margin-top: -94px !important; }
+.orbit-ring, .orbit-ring::before { display: none !important; }
+.float-card, .feature-card, .module-card, .step-card, .day-card, .system-panel {
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease, background-color 220ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .float-card:hover, .feature-card:hover, .module-card:hover, .step-card:hover, .day-card:hover, .system-panel:hover {
+    transform: translateY(-7px); border-color: rgba(245,185,66,.48);
+    box-shadow: 0 22px 58px rgba(0,0,0,.32), 0 0 24px rgba(245,185,66,.07);
+  }
+  .float-card:hover { transform: translateY(-7px) scale(1.025); }
+}
+@media (max-width: 980px) {
+  .hero-section { padding-top: 124px !important; }
+  .hero-scene { height: clamp(560px, 72vw, 650px) !important; }
+  .float-card.left-bottom, .float-card.right-bottom { bottom: 23% !important; }
+  .hero-stats { margin-top: -76px !important; }
+}
+@media (max-width: 700px) {
+  .hero-section { min-height: calc(100svh - 70px); padding: 34px 0 16px !important; }
+  .hero-scene { height: clamp(330px, 44vh, 420px) !important; margin-top: 12px !important; }
+  .float-card.left-bottom, .float-card.right-bottom { bottom: 7% !important; }
+  .hero-stats { margin-top: -18px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .float-card, .feature-card, .module-card, .step-card, .day-card, .system-panel { transition: none !important; }
+}
 </style>
 </head>
 <body>
@@ -368,7 +400,7 @@
    <h1 class="hero-title"><span class="brand-highlight">Digitalivez</span></h1>
    <p class="hero-subtitle">Income Automation System</p>
    <p class="hero-description">A free, interactive workspace to turn your skills into a clear offer, build a client pipeline, and create a more repeatable approach to online income.</p>
-   <div class="hero-actions"><a class="button" href="/signup">Get Free Access <span class="arrow">→</span></a><a class="button button-ghost" href="#system">Explore the System</a></div>
+   <div class="hero-actions"><a class="button" href="/toolkit">Get Free Access <span class="arrow">→</span></a><a class="button button-ghost" href="#system">Explore the System</a></div>
    <div class="hero-scene" id="systemVisual" aria-label="A rotating digital globe with a golden orbiting light">
     <div class="globe-halo"></div><canvas class="globe-canvas" id="globeCanvas" role="img" aria-label="Animated 3D globe"></canvas>
     <span class="sr-only">A small golden satellite circles the Earth with a tapered flame trail.</span>
@@ -395,7 +427,7 @@
   <div class="shell section-inner two-col">
    <div class="side-copy"><span class="eyebrow">Your workspace</span><h2>Guidance that turns into <span class="accent">your next move.</span></h2><p>Each prompt is editable and personalised with your own details before you copy it into your preferred AI assistant. Your progress, notes, and completed steps are saved in your browser.</p>
     <ul class="check-list"><li>Fill in relevant details before using a prompt.</li><li>Copy a ready-to-use prompt in one click.</li><li>Track completed prompts and your seven-day plan.</li><li>Back up or restore your progress whenever you need.</li></ul>
-    <p style="margin-top:25px"><a class="button" href="/signup">Open the Free Toolkit <span class="arrow">→</span></a></p>
+    <p style="margin-top:25px"><a class="button" href="/toolkit">Open the Free Toolkit <span class="arrow">→</span></a></p>
    </div>
    <div class="system-panel" aria-label="Example of an interactive prompt card"><div class="panel-top"><strong>Your prompt workspace</strong><span class="panel-tag">Interactive example</span></div><div class="prompt-preview"><small>Module 01 · Find your skill</small><h3>The Skills Excavator</h3><p>Help me identify the skills I can turn into a useful freelance service. Ask me focused questions about my work, strengths, and the problems I can solve.</p><div class="preview-line"></div><div class="preview-line mid"></div><div class="preview-line short"></div></div><div class="panel-foot"><span>Personalise · Copy · Complete</span><strong>Prompt 01 / 70</strong></div><div class="prompt-preview"><small>Your progress</small><h3>Keep moving forward</h3><p>Record what you learn, save your notes, and return to the next step when you are ready.</p><div class="preview-line mid"></div><div class="preview-line short"></div></div></div>
   </div>
@@ -426,7 +458,7 @@
     <article class="day-card"><span class="day">06</span><h3>Set your process</h3><p>Plan delivery and follow-up workflows.</p></article>
     <article class="day-card"><span class="day">07</span><h3>Review and repeat</h3><p>Track progress and plan the next week.</p></article>
    </div>
-   <div style="text-align:center;margin-top:30px"><a class="button" href="/signup">Start Your Free Journey <span class="arrow">→</span></a></div>
+   <div style="text-align:center;margin-top:30px"><a class="button" href="/toolkit">Start Your Free Journey <span class="arrow">→</span></a></div>
   </div>
  </section>
  <section class="content-section reveal" id="faq">
@@ -442,7 +474,7 @@
   </div>
  </section>
  <section class="final-section reveal">
-  <div class="shell final-content"><span class="eyebrow">Start with what you know</span><h2>Build your next step.<br><span class="accent">Then build the system.</span></h2><p>Get free access to a practical workspace designed to help you move from skill discovery to a more organised online-income plan.</p><a class="button" href="/signup">Create Free Access <span class="arrow">→</span></a></div>
+  <div class="shell final-content"><span class="eyebrow">Start with what you know</span><h2>Build your next step.<br><span class="accent">Then build the system.</span></h2><p>Get free access to a practical workspace designed to help you move from skill discovery to a more organised online-income plan.</p><a class="button" href="/toolkit">Create Free Access <span class="arrow">→</span></a></div>
  </section>
 </main>
 

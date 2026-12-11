@@ -5,7 +5,7 @@ const quickLinks = [
   ["Home", "/"],
   ["About Us", "/about"],
   ["Contact Us", "/contact"],
-  ["Free Access", "/signup"],
+  ["Free Access", "/toolkit"],
 ] as const;
 
 const legalLinks = [
@@ -44,7 +44,7 @@ export function SiteHeader() {
   }, []);
 
   return (
-  <header ref={headerRef} className="site-header-global">
+  <header ref={headerRef} className={`site-header-global${menuOpen ? " is-menu-open" : ""}`}>
     <div className="site-header-inner">
       <Link
     to="/"
@@ -126,7 +126,7 @@ export function SiteHeader() {
       Contact Us
     </Link>
     <Link
-      to="/signup"
+      to="/toolkit"
       activeOptions={{ exact: true }}
       activeProps={{ "aria-current": "page" }}
       className="site-menu-link site-access-link rounded-full px-4 py-2"

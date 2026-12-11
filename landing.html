@@ -64,6 +64,199 @@
   .stat strong { font-size: 14px; }
   .stat span { font-size: 6px; }
 }
+
+
+/* Spacious hero composition: larger globe, balanced orbit cards, and calmer mobile rhythm. */
+.hero-section {
+  min-height: auto;
+  padding: clamp(112px, 12vh, 150px) 0 clamp(64px, 8vh, 96px);
+}
+.hero-content { max-width: 100%; }
+.hero-kicker { margin-bottom: 18px; }
+.hero-title { margin-top: 16px; }
+.hero-description { margin: 20px auto 28px; }
+.hero-actions { gap: 14px; }
+.hero-scene {
+  width: min(100%, 1160px);
+  height: clamp(600px, 66vw, 780px);
+  margin: 24px auto 12px;
+}
+.globe-halo { width: min(72vw, 720px); }
+.globe-canvas { inset: 0; }
+.float-card {
+  width: 196px;
+  min-height: 128px;
+  padding: 18px 19px;
+  border-radius: 18px;
+}
+.float-card .card-icon { width: 34px; height: 34px; margin-bottom: 12px; }
+.float-card strong { font-size: 12px; }
+.float-card span { font-size: 10px; line-height: 1.65; }
+.float-card.left-top { left: 2.5%; top: 12%; }
+.float-card.right-top { right: 2.5%; top: 12%; }
+.float-card.left-bottom { left: 2.5%; bottom: 12%; }
+.float-card.right-bottom { right: 2.5%; bottom: 12%; }
+.hero-stats {
+  width: min(760px, 92%);
+  margin: 16px auto 0;
+  padding: 20px 24px;
+}
+.stat { padding-inline: 22px; }
+.content-section, .final-section {
+  min-height: auto;
+  padding: clamp(76px, 9vw, 118px) 0;
+}
+.section-heading { margin-bottom: 52px; }
+.feature-grid, .module-grid, .steps-grid { gap: 20px; }
+.feature-card, .module-card, .step-card, .day-card { padding: 26px; }
+.two-col { gap: clamp(42px, 6vw, 84px); }
+.faq-layout { gap: clamp(40px, 6vw, 80px); }
+.final-section { padding-block: 110px; }
+
+@media (max-width: 980px) and (min-width: 761px) {
+  .hero-section { padding-top: 112px; }
+  .hero-scene { height: 620px; width: min(100%, 940px); }
+  .float-card { width: 158px; min-height: 116px; padding: 14px; }
+  .float-card.left-top, .float-card.left-bottom { left: 1%; }
+  .float-card.right-top, .float-card.right-bottom { right: 1%; }
+  .float-card strong { font-size: 11px; }
+  .float-card span { font-size: 9px; }
+  .globe-halo { width: min(68vw, 600px); }
+  .hero-stats { margin-top: 12px; }
+}
+
+@media (max-width: 760px) {
+  .digitalivez-home .shell { width: calc(100% - 44px); }
+  .hero-section {
+    min-height: auto;
+    padding: 102px 0 58px;
+  }
+  .hero-kicker { margin-bottom: 14px; }
+  .hero-title { font-size: clamp(2.7rem, 12vw, 4.1rem); }
+  .hero-subtitle { margin-top: 12px; font-size: clamp(1.3rem, 6vw, 1.8rem); }
+  .hero-description {
+    max-width: 520px;
+    margin: 18px auto 24px;
+    padding: 0 4px;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .hero-actions { gap: 12px; }
+  .hero-scene {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    margin: 24px auto 0;
+    padding-top: min(82vw, 340px);
+    align-items: stretch;
+  }
+  .globe-halo {
+    top: 0;
+    left: 50%;
+    width: min(88vw, 380px);
+    transform: translateX(-50%);
+  }
+  .globe-canvas {
+    top: 0;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    width: min(100%, 430px);
+    height: min(82vw, 340px);
+    transform: translateX(-50%);
+  }
+  .float-card,
+  .float-card.left-top,
+  .float-card.right-top,
+  .float-card.left-bottom,
+  .float-card.right-bottom {
+    position: relative;
+    inset: auto;
+    width: auto;
+    min-width: 0;
+    min-height: 126px;
+    padding: 16px;
+    border-radius: 16px;
+    align-self: stretch;
+  }
+  .float-card .card-icon { width: 30px; height: 30px; margin-bottom: 10px; }
+  .float-card strong { font-size: 11px; line-height: 1.4; }
+  .float-card span { font-size: 9px; line-height: 1.6; }
+  .hero-stats {
+    width: 100%;
+    margin: 22px auto 0;
+    padding: 16px 8px;
+    gap: 0;
+  }
+  .stat { padding: 0 8px; }
+  .stat strong { font-size: 18px; }
+  .stat span { font-size: 7px; line-height: 1.4; }
+  .content-section, .final-section {
+    min-height: auto;
+    padding: 72px 0;
+  }
+  .section-heading { margin-bottom: 32px; }
+  .section-heading h2 { margin: 12px 0 16px; line-height: 1.12; }
+  .section-heading p { font-size: 13px; line-height: 1.8; }
+  .feature-grid, .module-grid, .steps-grid, .days-grid { gap: 14px; }
+  .feature-card, .module-card, .step-card, .day-card { padding: 18px; }
+  .feature-icon { margin-bottom: 14px; }
+  .feature-card h3, .module-card h3, .step-card h3 { margin-bottom: 10px; line-height: 1.45; }
+  .feature-card p, .module-card p, .step-card p, .day-card p {
+    font-size: 11px;
+    line-height: 1.75;
+  }
+  .two-col { gap: 28px; }
+  .side-copy h2 { margin: 12px 0 16px; line-height: 1.12; }
+  .side-copy p { font-size: 13px; line-height: 1.8; }
+  .check-list { gap: 13px; margin-top: 22px; }
+  .check-list li { font-size: 12px; line-height: 1.6; }
+  .system-panel { padding: 20px; }
+  .prompt-preview { margin-top: 14px; padding: 16px; }
+  .module-card { min-height: 170px; }
+  .module-card h3 { font-size: 13px; margin: 12px 0 9px; }
+  .module-card p { font-size: 10px; line-height: 1.7; }
+  .step-index { margin-bottom: 20px; }
+  .day-card { min-height: 132px; }
+  .day-card .day { margin-bottom: 12px; }
+  .faq-layout { gap: 26px; }
+  .faq-heading h2 { margin: 12px 0 16px; }
+  .faq-list details { padding: 18px 0; }
+  .faq-list summary { font-size: 13px; line-height: 1.5; }
+  .faq-list details p { font-size: 12px; line-height: 1.8; }
+  .final-section { padding: 82px 0; }
+  .final-content h2 { line-height: 1.1; }
+  .final-content p { font-size: 13px; line-height: 1.8; }
+}
+@media (max-width: 420px) {
+  .digitalivez-home .shell { width: calc(100% - 36px); }
+  .hero-section { padding-top: 92px; }
+  .hero-scene {
+    gap: 11px;
+    padding-top: 82vw;
+  }
+  .float-card,
+  .float-card.left-top,
+  .float-card.right-top,
+  .float-card.left-bottom,
+  .float-card.right-bottom {
+    min-height: 132px;
+    padding: 14px;
+  }
+  .float-card strong { font-size: 10px; }
+  .float-card span { font-size: 8px; }
+  .hero-stats { padding: 14px 4px; }
+  .stat { padding-inline: 5px; }
+  .stat strong { font-size: 16px; }
+  .stat span { font-size: 6px; }
+  .content-section, .final-section { padding: 64px 0; }
+  .feature-grid, .module-grid, .steps-grid, .days-grid { gap: 11px; }
+  .feature-card, .module-card, .step-card, .day-card { padding: 15px; }
+}
+
 </style>
 </head>
 <body>

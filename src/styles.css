@@ -1258,3 +1258,61 @@
 .site-footer-link:focus-visible,.site-footer-email:focus-visible {
   outline-color:#2563eb !important;
 }
+
+
+/* Premium warm-neutral footer palette shared across every SiteFooter route. */
+.site-footer {
+  background:#edf1f7 !important;
+  color:#243247 !important;
+  border-top:1px solid #d5dce7 !important;
+}
+.site-footer-heading,
+.site-footer-grid>.site-footer-column:last-child .site-footer-heading {
+  color:#243247 !important;
+}
+.site-footer-contact p { color:#243247 !important; }
+.site-footer-email,.site-footer-link { color:#4b5869 !important; }
+.site-footer-email svg { color:#8b672f !important; }
+.site-footer-link:hover,.site-footer-email:hover { color:#765018 !important; }
+.site-footer-social-mark {
+  color:#765018 !important;
+  border:1px solid #c9b487 !important;
+  background:#f6f0e4 !important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.72) !important;
+}
+.site-footer-social-mark svg { fill:currentColor !important; }
+.site-footer-bottom { color:#687486 !important; border-top-color:#d5dce7 !important; }
+.site-footer-link:focus-visible,.site-footer-email:focus-visible {
+  outline:2px solid #8b672f !important;
+  outline-offset:3px !important;
+}
+
+/* Floating actions stay high-contrast over both light and dark sections. */
+.digitalivez-top-button,
+.digitalivez-share-toggle,
+.digitalivez-share-menu a,
+.digitalivez-share-menu button {
+  background:#142338 !important;
+  color:#f4dfb0 !important;
+  border:1px solid #c5a66a !important;
+  box-shadow:0 5px 18px rgba(8,17,30,.28),0 0 0 2px rgba(255,255,255,.72) !important;
+  transition:transform 160ms ease,background-color 160ms ease,color 160ms ease,
+    border-color 160ms ease,box-shadow 160ms ease !important;
+}
+.digitalivez-top-button:hover,
+.digitalivez-share-toggle:hover,
+.digitalivez-share-menu a:hover,
+.digitalivez-share-menu button:hover {
+  transform:translateY(-2px) !important;
+  background:#f4ead4 !important;
+  color:#17283d !important;
+  border-color:#9c7638 !important;
+  box-shadow:0 8px 22px rgba(8,17,30,.30),0 0 0 2px rgba(255,255,255,.92) !important;
+}
+.digitalivez-top-button:focus-visible,
+.digitalivez-share-toggle:focus-visible,
+.digitalivez-share-menu a:focus-visible,
+.digitalivez-share-menu button:focus-visible {
+  outline:3px solid #9c7638 !important;
+  outline-offset:4px !important;
+}

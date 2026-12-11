@@ -397,6 +397,7 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
 
   let hasEarthTexture = false;
+  let refreshStaticFrame: (() => void) | undefined;
   const earthImage = new Image();
   earthImage.crossOrigin = "anonymous";
   earthImage.onload = () => {
@@ -408,6 +409,7 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       gl.generateMipmap(gl.TEXTURE_2D);
       hasEarthTexture = true;
+      if (reducedMotion) refreshStaticFrame?.();
     } catch {
       hasEarthTexture = false;
     }
@@ -527,6 +529,7 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     }
   };
 
+  refreshStaticFrame = () => render(0);
   render(0);
 
   return () => {

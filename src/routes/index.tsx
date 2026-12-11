@@ -70,6 +70,27 @@ function Index() {
   useEffect(() => {
     const page = pageRef.current;
     if (!page) return;
+
+    const faqItems = Array.from(page.querySelectorAll<HTMLDetailsElement>(".faq-list details"));
+    const faqCloseTimers = new Map<HTMLDetailsElement, number>();
+    const faqListeners = faqItems.map((item) => {
+      const summary = item.querySelector("summary");
+      if (!summary) return () => undefined;
+      const onSummaryClick = (event: Event) => {
+        if (!item.open) return;
+        event.preventDefault();
+        item.classList.add("is-closing");
+        const timer = window.setTimeout(() => {
+          item.open = false;
+          item.classList.remove("is-closing");
+          faqCloseTimers.delete(item);
+        }, 620);
+        faqCloseTimers.set(item, timer);
+      };
+      summary.addEventListener("click", onSummaryClick);
+      return () => summary.removeEventListener("click", onSummaryClick);
+    });
+
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const reveals = Array.from(page.querySelectorAll<HTMLElement>(".reveal"));
     let observer: IntersectionObserver | undefined;
@@ -96,6 +117,9 @@ function Index() {
     return () => {
       observer?.disconnect();
       stopGlobe?.();
+      faqListeners.forEach((removeListener) => removeListener());
+      faqCloseTimers.forEach((timer) => window.clearTimeout(timer));
+      faqCloseTimers.clear();
       page.classList.remove("js");
     };
   }, []);

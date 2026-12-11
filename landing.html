@@ -709,6 +709,26 @@ footer .brand-symbol {
 @media (max-width: 700px) {
   .digitalivez-home .hero-scene { margin-top: 2px !important; }
 }
+
+/* Follow-up: tighten the actual hero-actions-to-globe gap while preserving
+   the approved globe scale, canvas positioning, and CTA click layer. */
+.digitalivez-home .hero-actions {
+  position: relative !important;
+  z-index: 30 !important;
+}
+.digitalivez-home .hero-actions .button {
+  position: relative !important;
+  z-index: 31 !important;
+  pointer-events: auto !important;
+}
+.digitalivez-home .hero-scene {
+  margin-top: -144px !important;
+}
+@media (max-width: 700px) {
+  .digitalivez-home .hero-scene {
+    margin-top: -26px !important;
+  }
+}
 </style>
 </head>
 <body>

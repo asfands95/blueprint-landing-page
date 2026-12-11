@@ -20,7 +20,7 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-  <header className="border-b border-white/10">
+  <header className="site-header-global">
     <div className="site-header-inner">
       <Link
     to="/"
@@ -295,9 +295,9 @@ export function SitePage({
   children: ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen flex-col bg-[#11110f] text-[#f5f2e9]">
+    <div className="digitalivez-app-shell flex min-h-screen flex-col bg-[#080d17] text-[#f5f2e9]">
       <SiteHeader />
-      <main className="mx-auto min-h-[65vh] w-full max-w-4xl flex-1 px-6 py-20 sm:py-28">
+      <main className="mx-auto min-h-[65vh] w-full max-w-4xl flex-1 px-6 py-16 sm:px-8 sm:py-24">
         <p className="mb-5 text-xs font-semibold uppercase tracking-[0.24em] text-[#d7b76b]">
           {eyebrow}
         </p>

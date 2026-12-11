@@ -41,6 +41,7 @@ export function SiteHeader() {
       previousY = currentY;
     };
     window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 

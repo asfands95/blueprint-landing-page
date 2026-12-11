@@ -146,9 +146,10 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     "    color += vec3(0.07, 0.25, 0.72) * atmosphere * 0.78;",
     "    color += vec3(0.18, 0.32, 0.52) * pow(diffuse, 5.0) * 0.12;",
     "    gl_FragColor = vec4(color, 1.0);",
-    "  } else {",
-    "    gl_FragColor = uColor;",
-    "  }",
+    "  } else if (vObjectType > 2.5) {",
+    "    float tailFade = 0.12 + 0.88 * vUv.x;",
+    "    gl_FragColor = vec4(uColor.rgb, uColor.a * tailFade);",
+    "  } else {
     "}",
   ].join("\n");
 
@@ -493,7 +494,8 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     const trailPoints = 46;
     for (let index = trailPoints; index >= 0; index -= 1) {
       const point = orbitPoint(orbitAngle - index * 0.014);
-      trailVertices.push(point[0], point[1], point[2], 0, 0);
+      const tailProgress = 1 - index / trailPoints;
+      trailVertices.push(point[0], point[1], point[2], tailProgress, 0);
     }
     gl.bindBuffer(gl.ARRAY_BUFFER, trailBuffer);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(trailVertices), gl.DYNAMIC_DRAW);

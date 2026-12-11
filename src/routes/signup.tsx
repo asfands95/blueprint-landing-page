@@ -54,12 +54,13 @@ function SignupPage() {
   }
 
   return (
-    <main className="relative flex min-h-screen flex-col overflow-hidden bg-[#080d17] px-5 text-[#f8f7f3]">
+    <div className="relative flex min-h-screen flex-col overflow-hidden bg-[#080d17] text-[#f8f7f3]">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_50%_0%,rgba(57,97,171,0.23),transparent_76%)]" />
       <SiteHeader />
 
+      <main className="relative z-10 flex w-full flex-1 items-center justify-center px-5 py-8 sm:py-12">
       <section
-        className="relative z-10 m-auto w-full max-w-[510px] rounded-3xl border border-[#becfe9]/20 bg-gradient-to-br from-[#142136] to-[#09101d] p-7 shadow-[0_28px_100px_rgba(0,0,0,0.45)] sm:p-11"
+        className="my-2 w-full max-w-[510px] rounded-3xl border border-[#becfe9]/20 bg-gradient-to-br from-[#142136] to-[#09101d] p-6 shadow-[0_28px_100px_rgba(0,0,0,0.45)] sm:p-11"
         aria-labelledby="signup-heading"
       >
         <p className="text-[10px] font-extrabold tracking-[.18em] text-[#ffdc89]">
@@ -174,8 +175,9 @@ function SignupPage() {
           Enter the same email address above to reopen your free access on this browser.
         </p>
       </section>
+      </main>
 
       <SiteFooter />
-    </main>
+    </div>
   );
 }

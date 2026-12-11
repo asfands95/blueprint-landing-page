@@ -143,7 +143,7 @@ function SignupPage() {
         </form>
 
         <p className="mt-4 text-center text-[10px] leading-5 text-[#8391a6]">
-          Your details stay in this browser. No account, payment, or email subscription is required.
+          This form does not send or store your details. No account, payment, or email subscription is required.
         </p>
         <div className="my-6 flex items-center gap-3 text-[9px] font-extrabold tracking-[.13em] text-[#728198]">
           <span className="h-px flex-1 bg-white/10" />

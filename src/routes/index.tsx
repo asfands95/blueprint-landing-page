@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import homepageSource from "../../landing.html?raw";
+import { SiteFooter } from "./-site-page";
 
 const homepageTitle = "Digitalivez | Free Income Automation System";
 const homepageDescription =
@@ -85,10 +86,13 @@ function Index() {
   }, []);
 
   return (
-    <div ref={pageRef} className="digitalivez-home">
-      <style>{homepageStyles}</style>
-      <div dangerouslySetInnerHTML={{ __html: homepageMarkup }} />
-    </div>
+    <>
+      <div ref={pageRef} className="digitalivez-home">
+        <style>{homepageStyles}</style>
+        <div dangerouslySetInnerHTML={{ __html: homepageMarkup }} />
+      </div>
+      <SiteFooter />
+    </>
   );
 }
 
@@ -303,7 +307,7 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
 
   const globeGeometry = createSphereGeometry(0.79, 64, 96);
   const satelliteGeometry = createSphereGeometry(1, 18, 24);
-  const orbitGeometry = createOrbitGeometry(1.34, 0.96, 300);
+  const orbitGeometry = createOrbitGeometry(1.25, 0.96, 300);
   const trailBuffer = gl.createBuffer();
   const earthTexture = gl.createTexture();
 
@@ -385,7 +389,7 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     gl.drawElements(gl.TRIANGLES, geometry.indexCount, gl.UNSIGNED_SHORT, 0);
   }
 
-  const ringRadius = () => canvas.clientWidth < 600 ? 1.18 : 1.34;
+  const ringRadius = () => 1.25;
   const inclination = 0.96;
   const orbitPoint = (angle: number): [number, number, number] => {
     const radius = ringRadius();

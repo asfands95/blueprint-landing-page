@@ -445,6 +445,53 @@
   .hero-scene { margin-top: 0 !important; }
 }
 
+
+/* December 2026: tighter hero composition and alternating light/dark sections. */
+.hero-actions {
+  position: relative !important; z-index: 12 !important;
+  display: flex !important; justify-content: center !important;
+  align-items: center !important; gap: 12px !important;
+}
+.hero-scene { position: relative !important; z-index: 1 !important; margin-top: -68px !important; }
+.hero-actions .button {
+  position: relative !important; z-index: 13 !important;
+  min-height: 48px !important; pointer-events: auto !important;
+}
+
+/* Keep the hero dark, then alternate clean light and dark content sections. */
+#system, #modules, #faq {
+  color: #172235 !important; background: #f4f6fa !important;
+  border-top-color: rgba(23,34,53,.10) !important;
+}
+#system .section-heading h2, #modules .section-heading h2,
+#faq .faq-heading h2, #system .feature-card h3,
+#modules .module-card h3, #faq .faq-list summary { color: #172235 !important; }
+#system .section-heading p, #modules .section-heading p,
+#faq .faq-heading p, #system .feature-card p,
+#modules .module-card p, #faq .faq-list details p { color: #59677b !important; }
+#system .eyebrow, #modules .eyebrow, #faq .eyebrow { color: #8a5b08 !important; }
+#system .eyebrow:before, #modules .eyebrow:before, #faq .eyebrow:before {
+  background: #d99a20 !important; box-shadow: 0 0 12px rgba(217,154,32,.25) !important;
+}
+#system .accent, #modules .accent, #faq .accent { color: #a86e0b !important; }
+#system .feature-card, #modules .module-card {
+  background: #fff !important; border-color: #dfe5ee !important;
+  box-shadow: 0 14px 36px rgba(25,42,68,.07) !important;
+}
+#system .feature-icon { background: rgba(37,99,235,.09) !important; color: #2459bb !important; }
+#faq .faq-list, #faq .faq-list details { border-color: #d8e0eb !important; }
+#faq .faq-list summary:after { color: #a86e0b !important; }
+#faq .button-ghost { color: #172235 !important; border-color: #cbd5e1 !important; background: #fff !important; }
+#experience, #journey, .final-section { color: #f8f7f3 !important; background-color: #080d17 !important; }
+#experience { background-image: radial-gradient(ellipse 60% 75% at 78% 48%, rgba(52,91,163,.15), transparent 72%) !important; }
+#journey { background-image: radial-gradient(ellipse 55% 70% at 50% 0%, rgba(245,185,66,.055), transparent 72%) !important; }
+#journey .day-card { background: linear-gradient(145deg,rgba(19,32,52,.88),rgba(12,20,34,.86)) !important; }
+@media (max-width: 700px) {
+  .hero-actions { gap: 9px !important; flex-wrap: wrap !important; }
+  .hero-actions .button { min-height: 48px !important; padding-inline: 17px !important; }
+  .hero-scene { margin-top: 8px !important; }
+}
+
 </style>
 </head>
 <body>

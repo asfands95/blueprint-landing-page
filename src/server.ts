@@ -237,7 +237,7 @@ export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
       const requestUrl = new URL(request.url);
-      const requestPath = requestUrl.pathname.replace(/\\/+$/, "") || "/";
+      const requestPath = requestUrl.pathname.replace(/\/+$/, "") || "/";
 
       if (requestPath === "/earth-texture.png" && request.method === "GET") {
         const earthResponse = await fetch(
@@ -259,7 +259,6 @@ export default {
           },
         });
       }
-    try {
       const bindings = (env ?? {}) as CloudflareBindings;
       const url = new URL(request.url);
       const pathname = url.pathname.replace(/\/+$/, "") || "/";

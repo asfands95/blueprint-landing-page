@@ -1135,3 +1135,71 @@
     -webkit-backdrop-filter: blur(18px) !important;
   }
 }
+
+
+/* Desktop header: center the navigation while keeping Free Access at the far right. */
+@media (min-width: 901px) {
+  .site-header-inner { position: relative; justify-content: space-between; }
+  .site-primary-nav {
+    position: absolute; left: 50%; top: 50%; width: max-content;
+    max-width: calc(100% - 390px); justify-content: center;
+    gap: clamp(10px, 1.5vw, 22px); margin: 0;
+    transform: translate(-50%, -50%);
+  }
+  .site-primary-nav .site-access-link-mobile { display: none !important; }
+  .site-header-access { display: inline-flex; flex: 0 0 auto; margin-left: auto; }
+}
+.site-header-access {
+  border: 1px solid rgb(245 199 109 / 48%); background: rgb(245 199 109 / 12%);
+  color: #ffdc89 !important; font-weight: 700; white-space: nowrap;
+}
+.site-header-access:hover { background: rgb(245 199 109 / 22%); color: #fff1c8 !important; }
+@media (max-width: 900px) {
+  .site-header-access { display: none !important; }
+  .site-primary-nav .site-access-link-mobile { display: block; }
+}
+
+/* Mobile hero: let the complete card grid and stats panel define section height. */
+@media (max-width: 700px) {
+  .digitalivez-home .hero-section {
+    display: block !important; min-height: 0 !important; height: auto !important;
+    overflow: visible !important; padding: 34px 0 48px !important;
+  }
+  .digitalivez-home .hero-content { width: 100% !important; }
+  .digitalivez-home .hero-scene {
+    display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-rows: minmax(126px, auto) !important; align-items: stretch !important;
+    gap: 12px !important; width: 100% !important; height: auto !important;
+    min-height: 0 !important; padding: clamp(250px, 78vw, 330px) 0 0 !important;
+    margin: 12px auto 0 !important; overflow: visible !important;
+  }
+  .digitalivez-home .hero-scene .globe-halo,
+  .digitalivez-home .hero-scene .globe-canvas {
+    position: absolute !important; inset: 0 0 auto !important; width: 100% !important;
+    height: clamp(250px, 78vw, 330px) !important; pointer-events: none !important;
+  }
+  .digitalivez-home .hero-scene .float-card,
+  .digitalivez-home .hero-scene .float-card.left-top,
+  .digitalivez-home .hero-scene .float-card.right-top,
+  .digitalivez-home .hero-scene .float-card.left-bottom,
+  .digitalivez-home .hero-scene .float-card.right-bottom {
+    position: relative !important; inset: auto !important; width: auto !important;
+    min-width: 0 !important; min-height: 126px !important; height: auto !important;
+    align-self: stretch !important; transform: none !important; padding: 12px !important;
+  }
+  .digitalivez-home .hero-stats {
+    position: relative !important; display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important; z-index: 2 !important;
+    width: 100% !important; margin: 16px auto 0 !important;
+    padding: 13px 8px !important; transform: none !important;
+  }
+  .digitalivez-home .hero-stats .stat { min-width: 0 !important; padding: 0 5px !important; }
+  .digitalivez-home .hero-stats .stat strong { font-size: clamp(15px, 4vw, 20px) !important; }
+  .digitalivez-home .hero-stats .stat span { font-size: 8px !important; letter-spacing: .03em !important; }
+}
+@media (max-width: 380px) {
+  .digitalivez-home .hero-scene { gap: 9px !important; }
+  .digitalivez-home .hero-scene .float-card { min-height: 132px !important; }
+  .digitalivez-home .hero-stats { padding-inline: 4px !important; }
+  .digitalivez-home .hero-stats .stat { padding-inline: 2px !important; }
+}

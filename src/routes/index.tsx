@@ -117,6 +117,7 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     "  }",
     "  vUv = aUv;",
     "  vObjectType = uObjectType;",
+    "  if (uObjectType > 0.5) p *= 0.72;",
     "  gl_Position = vec4(p.x * 0.92 / uAspect, p.y * 0.92, -p.z * 0.30, 1.0);",
     "}",
   ].join("\n");
@@ -344,7 +345,8 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
 
   const globeGeometry = createSphereGeometry(0.79, 64, 96);
   const satelliteGeometry = createSphereGeometry(1, 18, 24);
-  const orbitGeometry = createOrbitGeometry(1.34, 0.96, 360);
+  const orbitRadius = 1.38;
+  const orbitGeometry = createOrbitGeometry(orbitRadius, 0.96, 360);
   const trailBuffer = gl.createBuffer();
   const earthTexture = gl.createTexture();
 
@@ -428,7 +430,7 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     gl.drawElements(gl.TRIANGLES, geometry.indexCount, gl.UNSIGNED_SHORT, 0);
   }
 
-  const ringRadius = () => 1.25;
+  const ringRadius = () => orbitRadius;
   const inclination = 0.96;
   const orbitPoint = (angle: number): [number, number, number] => {
     const radius = ringRadius();
@@ -506,8 +508,12 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     gl.lineWidth(1);
 
     const ballCenter = orbitPoint(orbitAngle);
-    drawIndexed(satelliteGeometry, 2, [1, 0.48, 0.08, 0.30], ballCenter, 0.16);
-    drawIndexed(satelliteGeometry, 2, [1, 0.67, 0.20, 1], ballCenter, 0.085);
+    // Render the translucent halo without writing depth, then draw the bright core last.
+    // This prevents the halo from occluding the satellite's visible centre.
+    gl.depthMask(false);
+    drawIndexed(satelliteGeometry, 2, [1, 0.48, 0.08, 0.34], ballCenter, 0.24);
+    gl.depthMask(true);
+    drawIndexed(satelliteGeometry, 2, [1, 0.78, 0.24, 1], ballCenter, 0.14);
 
     if (!reducedMotion) {
       animationFrame = window.requestAnimationFrame(render);

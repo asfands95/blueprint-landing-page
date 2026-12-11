@@ -652,6 +652,36 @@ footer .brand-symbol {
   .final-section { padding: 52px 0; }
 }
 
+
+/* Mobile hero correction: center the canvas without a horizontal translate. */
+@media (max-width: 700px) {
+  .digitalivez-home .hero-scene {
+    margin-top: 6px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100% !important;
+  }
+  .digitalivez-home .hero-scene .globe-canvas {
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    transform: translateY(-10px) !important;
+  }
+  .digitalivez-home .hero-scene .globe-halo {
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+  }
+  /* Keep the explanatory copy, but remove the decorative workspace mockup on phones. */
+  .digitalivez-home #experience .system-panel {
+    display: none !important;
+  }
+  .digitalivez-home #experience .two-col {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
 </style>
 </head>
 <body>

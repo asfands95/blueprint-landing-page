@@ -31,6 +31,39 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+const digitalivezStructuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://digitalivez.com/#organization",
+      "name": "Digitalivez",
+      "url": "https://digitalivez.com/",
+      "logo": "https://digitalivez.com/favicon.ico",
+      "sameAs": [
+        "https://www.tiktok.com/@digitalivez"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://digitalivez.com/#website",
+      "url": "https://digitalivez.com/",
+      "name": "Digitalivez",
+      "publisher": { "@id": "https://digitalivez.com/#organization" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Digitalivez Income Automation System",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "url": "https://digitalivez.com/",
+      "description": "A free educational workspace with 70 AI prompts, seven modules, and a seven-day action plan.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "publisher": { "@id": "https://digitalivez.com/#organization" }
+    }
+  ]
+} as const;
+
 function Index() {
   const pageRef = useRef<HTMLDivElement>(null);
 
@@ -70,7 +103,7 @@ function Index() {
   return (
     <>
       <SiteHeader />
-      <div ref={pageRef} className="digitalivez-home">
+      <div ref={pageRef} className="digitalivez-home">\n        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(digitalivezStructuredData) }} />
         <style>{homepageStyles}</style>
         <div dangerouslySetInnerHTML={{ __html: homepageMarkup }} />
       </div>

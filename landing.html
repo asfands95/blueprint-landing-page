@@ -578,6 +578,41 @@ footer .brand-symbol {
   box-shadow:0 18px 40px rgba(25,42,68,.12) !important;
 }
 
+
+/* Definitive hero geometry: move the globe itself toward the primary actions. */
+.hero-section { padding-top: clamp(100px, 10vh, 126px); padding-bottom: 52px; }
+.hero-description { margin: 14px auto 16px; }
+.hero-scene { margin: -24px auto 0; }
+.globe-canvas { transform: translateY(-72px); }
+.globe-halo { top: calc(50% - 72px); }
+.content-section { min-height: auto; padding: clamp(76px, 9vw, 112px) 0; }
+.section-heading { margin-bottom: 34px; }
+.module-grid { gap: 18px; }
+.module-card { min-height: 0; padding: 23px; }
+.module-card h3 { margin: 14px 0 8px; font-size: 15px; line-height: 1.35; }
+.module-card p { font-size: 12px; line-height: 1.65; }
+.module-number { color: rgba(245,185,66,.18); }
+.modules-cta { margin-top: 34px; text-align: center; }
+.faq-layout { gap: clamp(34px, 5vw, 64px); }
+.faq-list details { padding: 16px 0; }
+.js .reveal { transform: translateY(16px); transition: opacity .72s ease, transform .72s cubic-bezier(.2,.65,.2,1); }
+@media (max-width: 760px) {
+ .hero-section { padding: 78px 0 42px; }
+ .hero-description { margin: 12px auto 14px; }
+ .hero-scene { margin: -12px auto 0; }
+ .globe-canvas { transform: translate(-50%, -34px); }
+ .globe-halo { top: -26px; }
+ .content-section { padding: 64px 0; }
+ .module-grid { gap: 12px; }
+ .module-card { padding: 17px; }
+ .module-card h3 { margin: 10px 0 7px; font-size: 13px; }
+ .module-card p { font-size: 10px; line-height: 1.6; }
+ .modules-cta { margin-top: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+ html { scroll-behavior: auto !important; }
+ .js .reveal { opacity: 1 !important; transform: none !important; }
+}
 </style>
 </head>
 <body>
@@ -587,15 +622,15 @@ footer .brand-symbol {
    <div class="eyebrow hero-kicker">A practical path to online income</div>
    <h1 class="hero-title"><span class="brand-highlight">Digitalivez</span></h1>
    <p class="hero-subtitle">Income Automation System</p>
-   <p class="hero-description">A free, interactive workspace to turn your skills into a clear offer, build a client pipeline, and create a more repeatable approach to online income.</p>
-   <div class="hero-actions"><a class="button" href="/signup">Get Free Access <span class="arrow">→</span></a><a class="button button-ghost" href="#system">Explore the System</a></div>
+   <p class="hero-description">A free workspace to turn your skills into an offer, find clients, and build repeatable income systems.</p>
+   <div class="hero-actions"><a class="button" href="/signup">Get Free Access <span class="arrow">→</span></a><a class="button button-ghost" href="#modules">Explore the Modules</a></div>
    <div class="hero-scene" id="systemVisual" aria-label="A rotating digital globe with a golden orbiting light">
     <div class="globe-halo"></div><canvas class="globe-canvas" id="globeCanvas" role="img" aria-label="Animated 3D globe"></canvas>
     <span class="sr-only">A small golden satellite circles the Earth with a tapered flame trail.</span>
-    <article class="float-card left-top"><span class="card-icon">✦</span><strong>AI Prompt Library</strong><span>70 guided prompts for practical progress.</span></article>
-    <article class="float-card right-top"><span class="card-icon">◈</span><strong>Income Roadmap</strong><span>Move from skill discovery to real action.</span></article>
-    <article class="float-card left-bottom"><span class="card-icon">↗</span><strong>Client Pipeline</strong><span>Build outreach and follow-up workflows.</span></article>
-    <article class="float-card right-bottom"><span class="card-icon">◎</span><strong>Progress Tracker</strong><span>Keep notes and mark each step complete.</span></article>
+    <article class="float-card left-top"><span class="card-icon">✦</span><strong>AI Prompt Library</strong><span>70 practical prompts.</span></article>
+    <article class="float-card right-top"><span class="card-icon">◈</span><strong>Income Roadmap</strong><span>A clear path from skill to offer.</span></article>
+    <article class="float-card left-bottom"><span class="card-icon">↗</span><strong>Client Pipeline</strong><span>Outreach and follow-up workflows.</span></article>
+    <article class="float-card right-bottom"><span class="card-icon">◎</span><strong>Progress Tracker</strong><span>Save notes and track progress.</span></article>
    </div>
    <div class="hero-stats" aria-label="What's included"><div class="stat"><strong>70</strong><span>AI prompts</span></div><div class="stat"><strong>7</strong><span>Core modules</span></div><div class="stat"><strong>7 days</strong><span>Action plan</span></div><div class="stat"><strong>Free</strong><span>Access</span></div></div>
   </div>
@@ -622,16 +657,17 @@ footer .brand-symbol {
  </section>
  <section class="content-section reveal" id="modules">
   <div class="shell section-inner">
-   <div class="section-heading"><span class="eyebrow">Inside the system</span><h2>Seven modules. <span class="accent">One connected journey.</span></h2><p>Explore one area at a time, or jump directly to the prompt that solves the problem in front of you.</p></div>
+   <div class="section-heading"><span class="eyebrow">Inside the system</span><h2>Seven modules. <span class="accent">One clear path.</span></h2><p>Everything you need to move from skill discovery to a more organised online-income plan.</p></div>
    <div class="module-grid">
-    <article class="module-card"><span class="module-number">01</span><span class="eyebrow">Discover</span><h3>Find Your Sellable Skill</h3><p>Map your experience, validate demand, and choose a practical niche.</p><div class="module-foot">Skill discovery</div></article>
-    <article class="module-card"><span class="module-number">02</span><span class="eyebrow">Shape</span><h3>Build Your Offer</h3><p>Define your audience, service packages, positioning, and portfolio.</p><div class="module-foot">Offer building</div></article>
-    <article class="module-card"><span class="module-number">03</span><span class="eyebrow">Connect</span><h3>Land Your First Client</h3><p>Prepare platform proposals, LinkedIn outreach, cold email, and follow-ups.</p><div class="module-foot">Client acquisition</div></article>
-    <article class="module-card"><span class="module-number">04</span><span class="eyebrow">Improve</span><h3>Charge More</h3><p>Communicate value, handle objections, and build stronger client relationships.</p><div class="module-foot">Client value and retention</div></article>
-    <article class="module-card"><span class="module-number">05</span><span class="eyebrow">Expand</span><h3>Build Online Income</h3><p>Explore digital products, content, email, and complementary income streams.</p><div class="module-foot">Online income</div></article>
-    <article class="module-card"><span class="module-number">06</span><span class="eyebrow">Systemise</span><h3>Scale &amp; Automate</h3><p>Create repeatable processes, SOPs, delegation plans, and long-term roadmaps.</p><div class="module-foot">Systems and growth</div></article>
-    <article class="module-card"><span class="module-number">07</span><span class="eyebrow">Apply</span><h3>Power Prompts &amp; Quick Wins</h3><p>Use focused prompts for common challenges and small steps that create momentum.</p><div class="module-foot">Bonus collection</div></article>
+    <article class="module-card"><span class="module-number">01</span><h3>Find Your Sellable Skill</h3><p>Identify strengths, demand, and a practical niche.</p></article>
+    <article class="module-card"><span class="module-number">02</span><h3>Build Your Offer</h3><p>Shape your service, audience, and portfolio.</p></article>
+    <article class="module-card"><span class="module-number">03</span><h3>Land Your First Client</h3><p>Prepare proposals, outreach, and follow-ups.</p></article>
+    <article class="module-card"><span class="module-number">04</span><h3>Charge More</h3><p>Communicate value and strengthen client relationships.</p></article>
+    <article class="module-card"><span class="module-number">05</span><h3>Build Online Income</h3><p>Explore digital products and complementary income streams.</p></article>
+    <article class="module-card"><span class="module-number">06</span><h3>Scale &amp; Automate</h3><p>Create repeatable processes and systems.</p></article>
+    <article class="module-card"><span class="module-number">07</span><h3>Power Prompts &amp; Quick Wins</h3><p>Get focused help with everyday challenges.</p></article>
    </div>
+   <div class="modules-cta"><a class="button" href="/signup">Get Free Access <span class="arrow">→</span></a></div>
   </div>
  </section>
  <section class="content-section reveal" id="journey">
@@ -651,7 +687,7 @@ footer .brand-symbol {
  </section>
  <section class="content-section reveal" id="faq">
   <div class="shell section-inner faq-layout">
-   <div class="faq-heading"><span class="eyebrow">Good to know</span><h2>Questions, <span class="accent">answered.</span></h2><p>A little clarity before you create your free access.</p><a class="button button-ghost" href="mailto:contact@digitalivez.com">Contact Digitalivez</a></div>
+   <div class="faq-heading"><span class="eyebrow">Good to know</span><h2>Questions, <span class="accent">answered.</span></h2><p>A little clarity before you create your free access.</p></div>
    <div class="faq-list">
     <details><summary>Is the Income Automation System free?</summary><p>Yes. Creating an account and accessing the interactive prompt system is free. There is no checkout or payment required.</p></details>
     <details><summary>What do I get after signing up?</summary><p>You get access to 70 interactive AI prompts across seven modules, a seven-day action plan, progress tracking, notes, and prompt-copy controls.</p></details>
@@ -660,9 +696,6 @@ footer .brand-symbol {
     <details><summary>Will this guarantee online income?</summary><p>No. The system is educational guidance, not a promise of earnings. Results depend on your skills, consistency, market demand, decisions, and many factors outside Digitalivez's control.</p></details>
    </div>
   </div>
- </section>
- <section class="final-section reveal">
-  <div class="shell final-content"><span class="eyebrow">Start with what you know</span><h2>Build your next step.<br><span class="accent">Then build the system.</span></h2><p>Get free access to a practical workspace designed to help you move from skill discovery to a more organised online-income plan.</p><a class="button" href="/signup">Create Free Access <span class="arrow">→</span></a></div>
  </section>
 </main>
 
@@ -685,11 +718,3 @@ footer .brand-symbol {
 </script>
 </body>
 </html>
-
-
-/* Bring the globe closer to the hero actions and eliminate mobile side-scroll. */
-.digitalivez-home .hero-scene { margin-top: -14px !important; }
-@media (max-width: 700px) {
-  .digitalivez-home .hero-description { margin-bottom: 14px !important; }
-  .digitalivez-home .hero-scene { margin-top: 0 !important; }
-}

@@ -329,6 +329,35 @@
   .hero-section { padding-top: 94px !important; }
 }
 
+
+/* December 2026 hero composition refinements */
+.hero-section { padding-top: 128px !important; }
+.hero-scene { height: clamp(560px, 62vw, 660px) !important; }
+.float-card.left-top { left: 2.5% !important; top: 15% !important; }
+.float-card.right-top { right: 2.5% !important; top: 15% !important; }
+.float-card.left-bottom { left: 3.5% !important; bottom: 29% !important; }
+.float-card.right-bottom { right: 3.5% !important; bottom: 29% !important; }
+.hero-stats { position: relative; z-index: 8; margin-top: -132px !important; }
+@media (max-width: 1100px) {
+  .hero-section { padding-top: 122px !important; }
+  .hero-scene { height: 590px !important; }
+  .float-card.left-bottom, .float-card.right-bottom { bottom: 27% !important; }
+  .hero-stats { margin-top: -116px !important; }
+}
+@media (max-width: 760px) {
+  .hero-section { padding-top: 112px !important; }
+  .hero-scene { height: auto !important; min-height: 500px !important; }
+  .float-card.left-top { left: 2% !important; top: 8% !important; }
+  .float-card.right-top { right: 2% !important; top: 8% !important; }
+  .float-card.left-bottom { left: 2% !important; bottom: 18% !important; }
+  .float-card.right-bottom { right: 2% !important; bottom: 18% !important; }
+  .hero-stats { margin-top: -70px !important; }
+}
+@media (max-width: 420px) {
+  .hero-section { padding-top: 108px !important; }
+  .hero-scene { min-height: 470px !important; }
+}
+
 </style>
 </head>
 <body>
@@ -342,7 +371,7 @@
    <div class="hero-actions"><a class="button" href="/signup">Get Free Access <span class="arrow">→</span></a><a class="button button-ghost" href="#system">Explore the System</a></div>
    <div class="hero-scene" id="systemVisual" aria-label="A rotating digital globe with a golden orbiting light">
     <div class="globe-halo"></div><canvas class="globe-canvas" id="globeCanvas" role="img" aria-label="Animated 3D globe"></canvas>
-    <span class="sr-only">The orbit is rendered in three dimensions behind and in front of the Earth.</span>
+    <span class="sr-only">A small golden satellite circles the Earth with a tapered flame trail.</span>
     <article class="float-card left-top"><span class="card-icon">✦</span><strong>AI Prompt Library</strong><span>70 guided prompts for practical progress.</span></article>
     <article class="float-card right-top"><span class="card-icon">◈</span><strong>Income Roadmap</strong><span>Move from skill discovery to real action.</span></article>
     <article class="float-card left-bottom"><span class="card-icon">↗</span><strong>Client Pipeline</strong><span>Build outreach and follow-up workflows.</span></article>

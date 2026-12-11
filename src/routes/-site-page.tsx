@@ -304,6 +304,17 @@ export function SiteFooter() {
           <span>Digitalivez on Pinterest</span>
         </a>
       </li>
+      <li>
+        <a
+          className="site-footer-link site-footer-social"
+          href="https://www.tiktok.com/@digitalivez"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span className="site-footer-social-mark" aria-hidden="true">♪</span>
+          <span>Digitalivez on TikTok (@digitalivez)</span>
+        </a>
+      </li>
         </ul>
       </nav>
     </section>

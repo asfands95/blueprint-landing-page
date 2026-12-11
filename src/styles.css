@@ -1071,3 +1071,42 @@
     height: 44px;
   }
 }
+
+
+/* December 2026 refinement: transparent smart header and consistent page clearance. */
+.site-header-global {
+  background: transparent !important;
+  border-bottom-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+.site-header-global.is-scroll-reveal {
+  background: rgba(9, 18, 31, .96) !important;
+  border-bottom: 1px solid rgba(190, 207, 233, .18) !important;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, .24) !important;
+  backdrop-filter: blur(18px) !important;
+}
+.site-header-global + main:not(.site-toolkit-main) {
+  padding-top: clamp(104px, 10vw, 128px) !important;
+}
+@media (max-width: 760px) {
+  .site-header-global {
+    position: sticky !important;
+    top: 0;
+    background: transparent !important;
+    border-bottom-color: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    transform: none !important;
+  }
+  .site-header-global:hover,
+  .site-header-global:focus-within {
+    background: rgba(9, 18, 31, .96) !important;
+    border-bottom: 1px solid rgba(190, 207, 233, .18) !important;
+    box-shadow: 0 10px 34px rgba(0, 0, 0, .24) !important;
+    backdrop-filter: blur(18px) !important;
+  }
+  .site-header-global + main:not(.site-toolkit-main) {
+    padding-top: 104px !important;
+  }
+}

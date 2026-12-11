@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import homepageSource from "../../landing.html?raw";
 import { SiteFooter, SiteHeader } from "./-site-page";
@@ -74,8 +74,69 @@ function Index() {
         <style>{homepageStyles}</style>
         <div dangerouslySetInnerHTML={{ __html: homepageMarkup }} />
       </div>
+      <FloatingActions />
       <SiteFooter />
     </>
+  );
+}
+
+
+function FloatingActions() {
+  const [expanded, setExpanded] = useState(false);
+  const [showTop, setShowTop] = useState(false);
+
+  useEffect(() => {
+    const update = () => setShowTop(window.scrollY > 360);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
+  const shareUrl = "https://digitalivez.com/";
+  const shareText = "Explore the Digitalivez Income Automation System";
+  const encodedUrl = encodeURIComponent(shareUrl);
+  const encodedText = encodeURIComponent(shareText);
+
+  return (
+    <aside className="digitalivez-floating-actions" aria-label="Page actions">
+      {showTop && (
+        <button
+          type="button"
+          className="digitalivez-top-button"
+          aria-label="Scroll to top"
+          title="Back to top"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="m6 14 6-6 6 6" />
+          </svg>
+        </button>
+      )}
+      <div className="digitalivez-share-wrap">
+        {expanded && (
+          <div className="digitalivez-share-menu" aria-label="Share Digitalivez">
+            <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`} target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook">f</a>
+            <a href={`https://www.threads.net/intent/post?text=${encodedText}%20${encodedUrl}`} target="_blank" rel="noopener noreferrer" aria-label="Share on Threads">@</a>
+            <a href={`https://twitter.com/intent/tweet?text=${encodedText}&url=${encodedUrl}`} target="_blank" rel="noopener noreferrer" aria-label="Share on X">𝕏</a>
+            <a href={`https://www.pinterest.com/pin/create/button/?url=${encodedUrl}&description=${encodedText}`} target="_blank" rel="noopener noreferrer" aria-label="Save on Pinterest">P</a>
+            <button type="button" aria-label="Copy website link" onClick={() => {
+              void navigator.clipboard?.writeText(shareUrl);
+              setExpanded(false);
+            }}>⧉</button>
+          </div>
+        )}
+        <button
+          type="button"
+          className="digitalivez-share-toggle"
+          aria-expanded={expanded}
+          aria-label={expanded ? "Close social sharing options" : "Open social sharing options"}
+          title="Share Digitalivez"
+          onClick={() => setExpanded((open) => !open)}
+        >
+          {expanded ? "×" : "↗"}
+        </button>
+      </div>
+    </aside>
   );
 }
 

@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 const quickLinks = [
   ["Home", "/"],
@@ -18,9 +18,33 @@ const menuLinkClassName = "site-menu-link rounded-md px-2.5 py-1.5 text-white/70
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    let previousY = window.scrollY;
+    const onScroll = () => {
+      const currentY = window.scrollY;
+      if (window.matchMedia("(max-width: 760px)").matches) {
+        header.classList.remove("is-scroll-reveal", "is-scroll-hidden");
+      } else if (currentY < 80) {
+        header.classList.remove("is-scroll-reveal", "is-scroll-hidden");
+      } else if (currentY < previousY - 3) {
+        header.classList.add("is-scroll-reveal");
+        header.classList.remove("is-scroll-hidden");
+      } else if (currentY > previousY + 3) {
+        header.classList.add("is-scroll-hidden");
+        header.classList.remove("is-scroll-reveal");
+      }
+      previousY = currentY;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-  <header className="site-header-global">
+  <header ref={headerRef} className="site-header-global">
     <div className="site-header-inner">
       <Link
     to="/"
@@ -335,3 +359,4 @@ export const pageMeta = (title: string, description: string, path: string) => {
     links: [{ rel: "canonical", href: `https://digitalivez.com${path}` }],
   };
 };
+

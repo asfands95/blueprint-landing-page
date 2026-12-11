@@ -257,6 +257,41 @@
   .feature-card, .module-card, .step-card, .day-card { padding: 15px; }
 }
 
+
+/* Fine-tune hero scale, vertical rhythm, and the floating information strip. */
+.hero-section { padding: 88px 0 68px; }
+.hero-scene { height: clamp(540px, 59vw, 690px); margin-top: 14px; margin-bottom: 0; }
+.globe-canvas { transform: scale(.88); transform-origin: 50% 50%; }
+.globe-halo { width: min(66vw, 650px); }
+.float-card.left-bottom { bottom: 18%; }
+.float-card.right-bottom { bottom: 18%; }
+.hero-stats {
+  position: relative;
+  z-index: 6;
+  margin-top: -34px;
+  background: linear-gradient(100deg, rgba(18,29,47,.58), rgba(9,16,29,.62));
+  border-color: rgba(191,208,234,.22);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+@media (max-width: 980px) and (min-width: 761px) {
+  .hero-section { padding-top: 94px; }
+  .hero-scene { height: 570px; }
+  .globe-canvas { transform: scale(.9); }
+  .float-card.left-bottom, .float-card.right-bottom { bottom: 17%; }
+  .hero-stats { margin-top: -28px; }
+}
+@media (max-width: 760px) {
+  .hero-section { padding: 92px 0 52px; }
+  .hero-scene { margin-top: 18px; padding-top: min(78vw, 320px); }
+  .globe-canvas { transform: translateX(-50%) scale(.92); }
+  .hero-stats { margin-top: 18px; }
+}
+@media (max-width: 420px) {
+  .hero-section { padding-top: 84px; }
+  .hero-scene { padding-top: 78vw; }
+}
+
 </style>
 </head>
 <body>

@@ -537,7 +537,7 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     const deltaSeconds = previousTimestamp ? Math.min((timestamp - previousTimestamp) / 1000, 0.05) : 0;
     previousTimestamp = timestamp;
     rotationDirection += (targetRotationDirection - rotationDirection) * Math.min(1, deltaSeconds * 4.5);
-    globeRotationTime += deltaSeconds * 0.115 * rotationDirection;
+    globeRotationTime += deltaSeconds * rotationDirection;
     satelliteDodgeOffset += (targetDodgeOffset - satelliteDodgeOffset) * Math.min(1, deltaSeconds * 5.5);
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
     const width = Math.max(1, Math.round((canvas.clientWidth || 320) * ratio));

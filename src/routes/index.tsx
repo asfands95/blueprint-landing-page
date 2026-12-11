@@ -174,16 +174,16 @@ function FloatingActions() {
         {expanded && (
           <div className="digitalivez-share-menu" aria-label="Share Digitalivez">
             <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`} target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook">
-              <span className="share-platform-mark" aria-hidden="true">f</span><span>Facebook</span>
+              <span className="share-platform-mark" aria-hidden="true">f</span>
             </a>
             <a href={`https://www.threads.net/intent/post?text=${encodedText}%20${encodedUrl}`} target="_blank" rel="noopener noreferrer" aria-label="Share on Threads">
-              <span className="share-platform-mark share-threads-mark" aria-hidden="true">@</span><span>Threads</span>
+              <span className="share-platform-mark share-threads-mark" aria-hidden="true">@</span>
             </a>
             <a href={`https://x.com/intent/post?text=${encodedText}&url=${encodedUrl}`} target="_blank" rel="noopener noreferrer" aria-label="Share on X">
-              <span className="share-platform-mark share-x-mark" aria-hidden="true">𝕏</span><span>X</span>
+              <span className="share-platform-mark share-x-mark" aria-hidden="true">𝕏</span>
             </a>
             <a href={`https://www.pinterest.com/pin/create/button/?url=${encodedUrl}&description=${encodedText}`} target="_blank" rel="noopener noreferrer" aria-label="Save on Pinterest">
-              <span className="share-platform-mark share-pinterest-mark" aria-hidden="true">P</span><span>Pinterest</span>
+              <span className="share-platform-mark share-pinterest-mark" aria-hidden="true">P</span>
             </a>
             <button type="button" aria-label="Copy website link" onClick={async () => {
               try {
@@ -193,7 +193,7 @@ function FloatingActions() {
                 window.prompt("Copy this website link:", shareUrl);
               }
             }}>
-              <span className="share-platform-mark share-copy-mark" aria-hidden="true">↗</span><span>Copy link</span>
+              <svg className="share-copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.72"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.72-1.72"/></svg>
             </button>
           </div>
         )}
@@ -205,8 +205,7 @@ function FloatingActions() {
           title="Share Digitalivez"
           onClick={() => setExpanded((open) => !open)}
         >
-          <span className="share-toggle-symbol" aria-hidden="true">{expanded ? "×" : "↗"}</span>
-          <span>{expanded ? "Close" : "Share"}</span>
+          {expanded ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12" /></svg> : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="19" r="2.5" /><path d="m8.3 10.8 7.4-4.6M8.3 13.2l7.4 4.6" /></svg>}
         </button>
       </div>
     </aside>

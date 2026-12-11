@@ -37,8 +37,6 @@ function Index() {
   useEffect(() => {
     const page = pageRef.current;
     if (!page) return;
-    const controller = new AbortController();
-    const { signal } = controller;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const reveals = Array.from(page.querySelectorAll<HTMLElement>(".reveal"));
     let observer: IntersectionObserver | undefined;
@@ -63,7 +61,6 @@ function Index() {
     const stopGlobe = canvas ? initializeGlobe(canvas, reduceMotion) : undefined;
 
     return () => {
-      controller.abort();
       observer?.disconnect();
       stopGlobe?.();
       page.classList.remove("js");

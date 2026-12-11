@@ -1054,6 +1054,24 @@
   to { opacity: 1; transform: translateY(0); }
 }
 @media (max-width: 760px) {
+  .digitalivez-floating-actions {
+    position: fixed !important;
+    z-index: 1000 !important;
+    right: max(14px, env(safe-area-inset-right)) !important;
+    bottom: calc(18px + env(safe-area-inset-bottom)) !important;
+    pointer-events: auto !important;
+    isolation: isolate;
+  }
+  .digitalivez-top-button,
+  .digitalivez-share-toggle,
+  .digitalivez-share-menu a,
+  .digitalivez-share-menu button {
+    min-width: 46px;
+    min-height: 46px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    pointer-events: auto;
+  }
   .site-header-global {
     position: sticky;
     top: 0;

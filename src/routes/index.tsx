@@ -173,14 +173,28 @@ function FloatingActions() {
       <div className="digitalivez-share-wrap">
         {expanded && (
           <div className="digitalivez-share-menu" aria-label="Share Digitalivez">
-            <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`} target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook">f</a>
-            <a href={`https://www.threads.net/intent/post?text=${encodedText}%20${encodedUrl}`} target="_blank" rel="noopener noreferrer" aria-label="Share on Threads">@</a>
-            <a href={`https://twitter.com/intent/tweet?text=${encodedText}&url=${encodedUrl}`} target="_blank" rel="noopener noreferrer" aria-label="Share on X">𝕏</a>
-            <a href={`https://www.pinterest.com/pin/create/button/?url=${encodedUrl}&description=${encodedText}`} target="_blank" rel="noopener noreferrer" aria-label="Save on Pinterest">P</a>
-            <button type="button" aria-label="Copy website link" onClick={() => {
-              void navigator.clipboard?.writeText(shareUrl);
-              setExpanded(false);
-            }}>⧉</button>
+            <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`} target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook">
+              <span className="share-platform-mark" aria-hidden="true">f</span><span>Facebook</span>
+            </a>
+            <a href={`https://www.threads.net/intent/post?text=${encodedText}%20${encodedUrl}`} target="_blank" rel="noopener noreferrer" aria-label="Share on Threads">
+              <span className="share-platform-mark share-threads-mark" aria-hidden="true">@</span><span>Threads</span>
+            </a>
+            <a href={`https://x.com/intent/post?text=${encodedText}&url=${encodedUrl}`} target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+              <span className="share-platform-mark share-x-mark" aria-hidden="true">𝕏</span><span>X</span>
+            </a>
+            <a href={`https://www.pinterest.com/pin/create/button/?url=${encodedUrl}&description=${encodedText}`} target="_blank" rel="noopener noreferrer" aria-label="Save on Pinterest">
+              <span className="share-platform-mark share-pinterest-mark" aria-hidden="true">P</span><span>Pinterest</span>
+            </a>
+            <button type="button" aria-label="Copy website link" onClick={async () => {
+              try {
+                await navigator.clipboard.writeText(shareUrl);
+                setExpanded(false);
+              } catch {
+                window.prompt("Copy this website link:", shareUrl);
+              }
+            }}>
+              <span className="share-platform-mark share-copy-mark" aria-hidden="true">↗</span><span>Copy link</span>
+            </button>
           </div>
         )}
         <button
@@ -191,7 +205,8 @@ function FloatingActions() {
           title="Share Digitalivez"
           onClick={() => setExpanded((open) => !open)}
         >
-          {expanded ? "×" : "↗"}
+          <span className="share-toggle-symbol" aria-hidden="true">{expanded ? "×" : "↗"}</span>
+          <span>{expanded ? "Close" : "Share"}</span>
         </button>
       </div>
     </aside>

@@ -613,6 +613,18 @@ footer .brand-symbol {
  html { scroll-behavior: auto !important; }
  .js .reveal { opacity: 1 !important; transform: none !important; }
 }
+
+/* Higher-specificity source rules override the legacy responsive hero declarations. */
+.digitalivez-home .hero-scene { margin-top: -22px !important; }
+.digitalivez-home .hero-scene .globe-canvas { transform: translateY(-88px) !important; }
+.digitalivez-home .hero-scene .globe-halo { top: calc(50% - 88px) !important; }
+.digitalivez-home #modules,
+.digitalivez-home #faq { scroll-margin-top: 88px; }
+@media (max-width: 760px) {
+ .digitalivez-home .hero-scene { margin-top: -10px !important; }
+ .digitalivez-home .hero-scene .globe-canvas { transform: translate(-50%, -26px) !important; }
+ .digitalivez-home .hero-scene .globe-halo { top: -20px !important; }
+}
 </style>
 </head>
 <body>

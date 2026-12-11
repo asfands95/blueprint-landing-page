@@ -362,7 +362,7 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     hasEarthTexture = false;
   };
   // NASA/GSFC Blue Marble true-colour global imagery, mapped onto the rotating sphere.
-  earthImage.src = "https://svs.gsfc.nasa.gov/vis/a000000/a002900/a002915/bluemarble-2048.png";
+  earthImage.src = "/earth-texture.png";
 
   const setVertexLayout = (buffer: WebGLBuffer) => {
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);

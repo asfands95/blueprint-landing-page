@@ -213,18 +213,10 @@ function FloatingActions() {
 }
 
 function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () => void {
-  const device = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
-  const lowMemoryDevice =
-    (device.deviceMemory !== undefined && device.deviceMemory <= 4) ||
-    navigator.hardwareConcurrency <= 4 ||
-    device.connection?.saveData === true ||
-    window.matchMedia("(max-width: 700px)").matches;
-  const motionLimited = reducedMotion || lowMemoryDevice;
   const gl = canvas.getContext("webgl", {
     alpha: true,
-    antialias: !lowMemoryDevice,
+    antialias: true,
     premultipliedAlpha: false,
-    powerPreference: lowMemoryDevice ? "low-power" : "default",
   });
   if (!gl) {
     canvas.classList.add("globe-fallback");
@@ -412,8 +404,8 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     };
   }
 
-  const globeGeometry = createSphereGeometry(0.79, lowMemoryDevice ? 36 : 48, lowMemoryDevice ? 52 : 72);
-  const satelliteGeometry = createSphereGeometry(1, lowMemoryDevice ? 10 : 14, lowMemoryDevice ? 14 : 18);
+  const globeGeometry = createSphereGeometry(0.79, 64, 96);
+  const satelliteGeometry = createSphereGeometry(1, 18, 24);
   const orbitRadius = 1.58;
   const trailBuffer = gl.createBuffer();
   const earthTexture = gl.createTexture();
@@ -470,12 +462,8 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
   earthImage.onerror = () => {
     hasEarthTexture = false;
   };
-  // Skip the large texture download on memory-constrained devices; the shader
-  // provides a lightweight procedural Earth surface instead.
-  if (!lowMemoryDevice) {
-    // NASA/GSFC Blue Marble true-colour global imagery, mapped onto the rotating sphere.
-    earthImage.src = "/earth-texture.png";
-  }
+  // NASA/GSFC Blue Marble true-colour global imagery, mapped onto the rotating sphere.
+  earthImage.src = "/earth-texture.png";
 
   const setVertexLayout = (buffer: WebGLBuffer) => {
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
@@ -529,10 +517,6 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
   let lastWidth = 0;
   let lastHeight = 0;
   let previousTimestamp = 0;
-  let lastRenderTimestamp = 0;
-  let isVisible = true;
-  let isPageVisible = !document.hidden;
-  let isDisposed = false;
   let globeRotationTime = 0;
   let rotationDirection = 1;
   let targetRotationDirection = 1;
@@ -585,12 +569,7 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     rotationDirection += (targetRotationDirection - rotationDirection) * Math.min(1, deltaSeconds * 4.5);
     globeRotationTime += deltaSeconds * rotationDirection;
     satelliteDodgeOffset += (targetDodgeOffset - satelliteDodgeOffset) * Math.min(1, deltaSeconds * 5.5);
-    if (lowMemoryDevice && timestamp - lastRenderTimestamp < 32) {
-      animationFrame = window.requestAnimationFrame(render);
-      return;
-    }
-    lastRenderTimestamp = timestamp;
-    const ratio = Math.min(window.devicePixelRatio || 1, lowMemoryDevice ? 1 : 1.5);
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
     const width = Math.max(1, Math.round((canvas.clientWidth || 320) * ratio));
     const height = Math.max(1, Math.round((canvas.clientHeight || 320) * ratio));
     if (width !== lastWidth || height !== lastHeight) {
@@ -667,56 +646,18 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     // Bright golden satellite at the head of the tapered flame.
     drawIndexed(satelliteGeometry, 2, [0.9, 0.79, 0.62, 1], ballCenter, 0.06);
 
-    if (!motionLimited && isVisible && isPageVisible && !isDisposed) {
+    if (!reducedMotion) {
       animationFrame = window.requestAnimationFrame(render);
     }
   };
 
-  const startAnimation = () => {
-    if (isDisposed || motionLimited || !isVisible || !isPageVisible || animationFrame) return;
-    previousTimestamp = 0;
-    animationFrame = window.requestAnimationFrame(render);
-  };
-  const stopAnimation = () => {
-    if (animationFrame) window.cancelAnimationFrame(animationFrame);
-    animationFrame = 0;
-  };
-  const onContextLost = (event: Event) => {
-    event.preventDefault();
-    stopAnimation();
-    canvas.classList.add("globe-fallback");
-  };
-  canvas.addEventListener("webglcontextlost", onContextLost, false);
-  const visibilityObserver = "IntersectionObserver" in window
-    ? new IntersectionObserver((entries) => {
-        isVisible = entries.some((entry) => entry.isIntersecting);
-        if (isVisible) startAnimation();
-        else stopAnimation();
-      }, { threshold: 0.01 })
-    : undefined;
-  visibilityObserver?.observe(canvas);
-  const onPageVisibilityChange = () => {
-    isPageVisible = !document.hidden;
-    if (isPageVisible) startAnimation();
-    else stopAnimation();
-  };
-  document.addEventListener("visibilitychange", onPageVisibilityChange);
-
   refreshStaticFrame = () => render(0);
   render(0);
-  if (!motionLimited) startAnimation();
 
   return () => {
-    isDisposed = true;
-    stopAnimation();
-    visibilityObserver?.disconnect();
-    document.removeEventListener("visibilitychange", onPageVisibilityChange);
-    canvas.removeEventListener("webglcontextlost", onContextLost);
+    if (animationFrame) window.cancelAnimationFrame(animationFrame);
     interactionSurface?.removeEventListener("pointermove", updatePointer);
     interactionSurface?.removeEventListener("pointerleave", clearPointer);
-    earthImage.onload = null;
-    earthImage.onerror = null;
-    earthImage.src = "";
     gl.deleteBuffer(globeGeometry.vertexBuffer);
     if (globeGeometry.indexBuffer) gl.deleteBuffer(globeGeometry.indexBuffer);
     gl.deleteBuffer(satelliteGeometry.vertexBuffer);

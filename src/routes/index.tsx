@@ -681,6 +681,12 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     if (animationFrame) window.cancelAnimationFrame(animationFrame);
     animationFrame = 0;
   };
+  const onContextLost = (event: Event) => {
+    event.preventDefault();
+    stopAnimation();
+    canvas.classList.add("globe-fallback");
+  };
+  canvas.addEventListener("webglcontextlost", onContextLost, false);
   const visibilityObserver = "IntersectionObserver" in window
     ? new IntersectionObserver((entries) => {
         isVisible = entries.some((entry) => entry.isIntersecting);
@@ -705,6 +711,7 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     stopAnimation();
     visibilityObserver?.disconnect();
     document.removeEventListener("visibilitychange", onPageVisibilityChange);
+    canvas.removeEventListener("webglcontextlost", onContextLost);
     interactionSurface?.removeEventListener("pointermove", updatePointer);
     interactionSurface?.removeEventListener("pointerleave", clearPointer);
     earthImage.onload = null;

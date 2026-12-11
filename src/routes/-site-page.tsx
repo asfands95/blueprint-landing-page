@@ -28,6 +28,7 @@ export function SiteHeader() {
       const currentY = window.scrollY;
       if (window.matchMedia("(max-width: 760px)").matches) {
         header.classList.remove("is-scroll-reveal", "is-scroll-hidden");
+        header.classList.toggle("is-scrolled", currentY > 8);
       } else if (currentY < 80) {
         header.classList.remove("is-scroll-reveal", "is-scroll-hidden");
       } else if (currentY < previousY - 3) {

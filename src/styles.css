@@ -1316,3 +1316,37 @@
   outline:3px solid #9c7638 !important;
   outline-offset:4px !important;
 }
+
+
+/* Prevent mobile horizontal overflow without clipping fixed floating controls. */
+html, body, #root {
+  max-width: 100%;
+  overflow-x: clip;
+}
+@supports not (overflow-x: clip) {
+  html, body, #root { overflow-x: hidden; }
+}
+body { width: 100%; }
+.site-footer-logo-link {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  text-decoration: none;
+}
+.site-footer-logo-link:focus-visible {
+  outline: 2px solid #8b672f;
+  outline-offset: 5px;
+  border-radius: 3px;
+}
+@media (max-width: 760px) {
+  .digitalivez-floating-actions {
+    right: max(14px, env(safe-area-inset-right)) !important;
+    max-width: calc(100vw - 28px);
+  }
+  .digitalivez-home,
+  .digitalivez-home main,
+  .digitalivez-home .hero-section {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+}

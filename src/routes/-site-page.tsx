@@ -157,11 +157,13 @@ export function SiteFooter() {
     <div className="site-footer-inner">
       <div className="site-footer-grid">
     <section className="site-footer-brand" aria-label="Digitalivez contact">
-      <img
-        className="site-footer-logo"
-        src="/images/digitalivez-logo.png"
-        alt="Digitalivez, smart wealth and digital income"
-      />
+      <a className="site-footer-logo-link" href="https://digitalivez.com/" aria-label="Digitalivez home">
+        <img
+          className="site-footer-logo"
+          src="/images/digitalivez-logo.png"
+          alt="Digitalivez, smart wealth and digital income"
+        />
+      </a>
       <div className="site-footer-contact">
         <p>Connect with us:</p>
         <a className="site-footer-email" href="mailto:contact@digitalivez.com">

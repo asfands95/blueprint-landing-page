@@ -236,6 +236,29 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const requestUrl = new URL(request.url);
+      const requestPath = requestUrl.pathname.replace(/\/+$/, "") || "/";
+
+      if (requestPath === "/earth-texture.png" && request.method === "GET") {
+        const earthResponse = await fetch(
+          "https://svs.gsfc.nasa.gov/vis/a000000/a002900/a002915/bluemarble-2048.png",
+          { headers: { Accept: "image/png" } },
+        );
+        if (!earthResponse.ok) {
+          return new Response("Earth texture is temporarily unavailable.", {
+            status: 502,
+            headers: { "Cache-Control": "public, max-age=60" },
+          });
+        }
+        return new Response(earthResponse.body, {
+          status: 200,
+          headers: {
+            "Content-Type": "image/png",
+            "Cache-Control": "public, max-age=604800, s-maxage=604800",
+            "X-Content-Type-Options": "nosniff",
+          },
+        });
+      }
       const bindings = (env ?? {}) as CloudflareBindings;
       const url = new URL(request.url);
       const pathname = url.pathname.replace(/\/+$/, "") || "/";

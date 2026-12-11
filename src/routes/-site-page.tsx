@@ -27,11 +27,12 @@ export function SiteHeader() {
     className="site-brand"
     aria-label="Digitalivez home"
       >
-    <span className="site-brand-mark" aria-hidden="true">
-      D
-    </span>
+    <img
+      className="site-header-logo"
+      src="/images/digitalivez-logo.png"
+      alt="Digitalivez"
+    />
     <span className="site-brand-copy">
-      <span>Digitalivez</span>
       <small>Income Automation System</small>
     </span>
       </Link>
@@ -306,10 +307,6 @@ export function SitePage({
         </div>
       </main>
       <SiteFooter />
-    </div>
-  );
-}
-
     </div>
   );
 }

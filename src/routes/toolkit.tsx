@@ -16,7 +16,7 @@ function ToolkitPage() {
   return (
     <div className="digitalivez-app-shell">
     <SiteHeader />
-    <main className="min-h-screen w-full overflow-hidden bg-[#0b1118]">
+    <main className="site-toolkit-main min-h-screen w-full overflow-hidden bg-[#0b1118]">
       <iframe
         title="Digitalivez Income Automation System"
         srcDoc={toolkitHtml}

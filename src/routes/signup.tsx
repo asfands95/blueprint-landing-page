@@ -24,33 +24,13 @@ function SignupPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy) return;
-    setBusy(true);
     setError("");
-    try {
-      const response = await fetch("/api/signup", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, acceptedTerms, website }),
-      });
-      const result = (await response.json().catch(() => ({}))) as {
-        message?: string;
-        redirect?: string;
-      };
-      if (!response.ok) {
-        throw new Error(result.message || "We couldn't create your access. Please try again.");
-      }
-      window.location.assign(result.redirect || "/toolkit");
-    } catch (submitError) {
-      setError(
-        submitError instanceof Error
-          ? submitError.message
-          : "Something went wrong. Please try again.",
-      );
-      setBusy(false);
-    }
+    setBusy(true);
+    // Public access: form values remain in this browser and are not sent to a third party.
+    window.location.assign("/toolkit");
   }
 
   return (
@@ -58,9 +38,9 @@ function SignupPage() {
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_50%_0%,rgba(57,97,171,0.23),transparent_76%)]" />
       <SiteHeader />
 
-      <main className="relative z-10 flex w-full flex-1 items-center justify-center px-5 py-8 sm:py-12">
+      <main className="relative z-10 flex w-full flex-1 items-center justify-center px-5 pt-28 pb-10 sm:px-8 sm:pt-32 sm:pb-14">
       <section
-        className="my-2 w-full max-w-[510px] rounded-3xl border border-[#becfe9]/20 bg-gradient-to-br from-[#142136] to-[#09101d] p-6 shadow-[0_28px_100px_rgba(0,0,0,0.45)] sm:p-11"
+        className="my-6 w-full max-w-[510px] rounded-3xl border border-[#becfe9]/20 bg-gradient-to-br from-[#142136] to-[#09101d] p-6 shadow-[0_28px_100px_rgba(0,0,0,0.45)] sm:p-11"
         aria-labelledby="signup-heading"
       >
         <p className="text-[10px] font-extrabold tracking-[.18em] text-[#ffdc89]">
@@ -163,8 +143,7 @@ function SignupPage() {
         </form>
 
         <p className="mt-4 text-center text-[10px] leading-5 text-[#8391a6]">
-          Your name and email create your access record. This form does not subscribe you to
-          promotional emails.
+          This form does not send or store your details. No account, payment, or email subscription is required.
         </p>
         <div className="my-6 flex items-center gap-3 text-[9px] font-extrabold tracking-[.13em] text-[#728198]">
           <span className="h-px flex-1 bg-white/10" />

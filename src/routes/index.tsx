@@ -332,90 +332,14 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     };
   }
 
-  function createOrbitGeometry(radius: number, inclination: number, segments: number): Geometry | null {
-    const vertices: number[] = [];
-    const indices: number[] = [];
-    const tubeSegments = 10;
-    const tubeRadius = 0.009;
-
-    for (let index = 0; index <= segments; index += 1) {
-      const angle = (index / segments) * Math.PI * 2;
-      const sine = Math.sin(angle);
-      const cosine = Math.cos(angle);
-      const center: [number, number, number] = [
-        radius * cosine,
-        -radius * sine * Math.cos(inclination),
-        radius * sine * Math.sin(inclination),
-      ];
-      const radial: [number, number, number] = [
-        cosine,
-        -sine * Math.cos(inclination),
-        sine * Math.sin(inclination),
-      ];
-      const tangent: [number, number, number] = [
-        -sine,
-        -cosine * Math.cos(inclination),
-        cosine * Math.sin(inclination),
-      ];
-      const normal: [number, number, number] = [
-        radial[1] * tangent[2] - radial[2] * tangent[1],
-        radial[2] * tangent[0] - radial[0] * tangent[2],
-        radial[0] * tangent[1] - radial[1] * tangent[0],
-      ];
-      const normalLength = Math.hypot(normal[0], normal[1], normal[2]) || 1;
-
-      for (let tubeIndex = 0; tubeIndex < tubeSegments; tubeIndex += 1) {
-        const tubeAngle = (tubeIndex / tubeSegments) * Math.PI * 2;
-        const outward = Math.cos(tubeAngle);
-        const upward = Math.sin(tubeAngle);
-        vertices.push(
-          center[0] + tubeRadius * (radial[0] * outward + (normal[0] / normalLength) * upward),
-          center[1] + tubeRadius * (radial[1] * outward + (normal[1] / normalLength) * upward),
-          center[2] + tubeRadius * (radial[2] * outward + (normal[2] / normalLength) * upward),
-          index / segments,
-          tubeIndex / tubeSegments,
-        );
-      }
-    }
-
-    for (let index = 0; index < segments; index += 1) {
-      for (let tubeIndex = 0; tubeIndex < tubeSegments; tubeIndex += 1) {
-        const first = index * tubeSegments + tubeIndex;
-        const next = index * tubeSegments + ((tubeIndex + 1) % tubeSegments);
-        const following = (index + 1) * tubeSegments + tubeIndex;
-        const followingNext = (index + 1) * tubeSegments + ((tubeIndex + 1) % tubeSegments);
-        indices.push(first, following, next, next, following, followingNext);
-      }
-    }
-
-    const vertexBuffer = gl.createBuffer();
-    const indexBuffer = gl.createBuffer();
-    if (!vertexBuffer || !indexBuffer) {
-      if (vertexBuffer) gl.deleteBuffer(vertexBuffer);
-      if (indexBuffer) gl.deleteBuffer(indexBuffer);
-      return null;
-    }
-    gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vertices), gl.STATIC_DRAW);
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, indexBuffer);
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(indices), gl.STATIC_DRAW);
-    return {
-      vertexBuffer,
-      indexBuffer,
-      vertexCount: vertices.length / 5,
-      indexCount: indices.length,
-    };
-  }
-
   const globeGeometry = createSphereGeometry(0.79, 64, 96);
   const satelliteGeometry = createSphereGeometry(1, 18, 24);
-  const orbitRadius = 1.38;
-  const orbitGeometry = createOrbitGeometry(orbitRadius, 0.96, 360);
+  const orbitRadius = 1.58;
   const trailBuffer = gl.createBuffer();
   const earthTexture = gl.createTexture();
 
-  if (!globeGeometry || !satelliteGeometry || !orbitGeometry || !trailBuffer || !earthTexture) {
-    [globeGeometry, satelliteGeometry, orbitGeometry].forEach((geometry) => {
+  if (!globeGeometry || !satelliteGeometry || !trailBuffer || !earthTexture) {
+    [globeGeometry, satelliteGeometry].forEach((geometry) => {
       if (geometry) {
         gl.deleteBuffer(geometry.vertexBuffer);
         if (geometry.indexBuffer) gl.deleteBuffer(geometry.indexBuffer);
@@ -541,26 +465,23 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, earthTexture);
 
-    // Draw the opaque globe first. The depth buffer hides the far side of the orbit.
+    // Draw the opaque globe first. Depth testing hides the far-side satellite trail.
     gl.depthMask(true);
     drawIndexed(globeGeometry, 0, [1, 1, 1, 1]);
 
     const time = reducedMotion ? 0 : timestamp / 1000;
     const orbitAngle = time * 0.34;
 
-    // The entire orbital path is a real 3D circle. Depth testing places its rear half behind the Earth.
-    drawIndexed(orbitGeometry, 1, [1, 0.64, 0.20, 0.35]);
-    drawIndexed(orbitGeometry, 1, [1, 0.76, 0.34, 0.92]);
-
+    // Only the moving satellite and its flame are drawn; there is no permanent ring.
     // A tapered, camera-facing ribbon creates a visible golden flame trail.
     // Triangle geometry is used instead of GL_LINE_STRIP because line width is
     // limited to one pixel on many browsers and GPUs.
     const trailVertices: number[] = [];
-    const trailPoints = 56;
-    const ribbonHalfWidth = 0.026;
+    const trailPoints = 70;
+    const ribbonHalfWidth = 0.052;
     for (let index = trailPoints; index >= 0; index -= 1) {
       const progress = 1 - index / trailPoints;
-      const point = orbitPoint(orbitAngle - index * 0.012);
+      const point = orbitPoint(orbitAngle - index * 0.018);
       const taper = Math.pow(progress, 1.45);
       const width = ribbonHalfWidth * taper;
       const alpha = progress;
@@ -569,6 +490,7 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
         point[0], point[1] + width, point[2], alpha, 1,
       );
     }
+    gl.depthMask(false);
     gl.bindBuffer(gl.ARRAY_BUFFER, trailBuffer);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(trailVertices), gl.DYNAMIC_DRAW);
     gl.enableVertexAttribArray(positionLocation);
@@ -581,10 +503,10 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
 
     // A shorter, brighter inner streak gives the satellite a warm flame core.
     const innerTrail: number[] = [];
-    for (let index = 22; index >= 0; index -= 1) {
-      const progress = 1 - index / 22;
-      const point = orbitPoint(orbitAngle - index * 0.012);
-      const width = 0.009 * Math.pow(progress, 1.2);
+    for (let index = 30; index >= 0; index -= 1) {
+      const progress = 1 - index / 30;
+      const point = orbitPoint(orbitAngle - index * 0.018);
+      const width = 0.018 * Math.pow(progress, 1.2);
       innerTrail.push(
         point[0], point[1] - width, point[2], progress, 0,
         point[0], point[1] + width, point[2], progress, 1,
@@ -594,6 +516,7 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     gl.uniform4f(colorLocation, 1, 0.82, 0.36, 1);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, innerTrail.length / 5);
 
+    gl.depthMask(true);
     const ballCenter = orbitPoint(orbitAngle);
     // Bright golden satellite at the head of the tapered flame.
     drawIndexed(satelliteGeometry, 2, [1, 0.78, 0.28, 1], ballCenter, 0.078);
@@ -612,7 +535,6 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     if (globeGeometry.indexBuffer) gl.deleteBuffer(globeGeometry.indexBuffer);
     gl.deleteBuffer(satelliteGeometry.vertexBuffer);
     if (satelliteGeometry.indexBuffer) gl.deleteBuffer(satelliteGeometry.indexBuffer);
-    gl.deleteBuffer(orbitGeometry.vertexBuffer);
     gl.deleteBuffer(trailBuffer);
     gl.deleteTexture(earthTexture);
     gl.deleteProgram(program);

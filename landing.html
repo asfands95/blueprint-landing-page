@@ -682,6 +682,26 @@ footer .brand-symbol {
   }
 }
 
+
+/* Corrective globe sizing: keep this inside the active homepage stylesheet. */
+.digitalivez-home .hero-scene .globe-canvas {
+  transform: translateY(-50px) scale(.55) !important;
+  transform-origin: 50% 50% !important;
+}
+.digitalivez-home .hero-scene .globe-halo {
+  width: min(36vw, 350px) !important;
+}
+@media (max-width: 760px) {
+  .digitalivez-home .hero-scene .globe-halo {
+    width: 48vw !important;
+  }
+}
+@media (max-width: 700px) {
+  .digitalivez-home .hero-scene .globe-canvas {
+    transform: translateY(-10px) scale(.55) !important;
+    transform-origin: 50% 50% !important;
+  }
+}
 </style>
 </head>
 <body>

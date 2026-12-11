@@ -1221,3 +1221,40 @@
   .digitalivez-home .hero-stats { padding-inline: 4px !important; }
   .digitalivez-home .hero-stats .stat { padding-inline: 2px !important; }
 }
+
+
+/* Unified light Digitalivez footer across all routes using the shared SiteFooter. */
+.site-footer {
+  background:#edf1f7 !important;
+  color:#1e293b !important;
+  border-top:1px solid #d7e0ed !important;
+}
+.site-footer-logo {
+  box-sizing:border-box !important;
+  background:transparent !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+}
+.site-footer-contact p { color:#1e293b !important; }
+.site-footer-email,.site-footer-link { color:#46566d !important; }
+.site-footer-email svg,.site-footer-heading { color:#2563eb !important; }
+.site-footer-link:hover,.site-footer-email:hover { color:#1d4ed8 !important; }
+.site-footer-grid>.site-footer-column:last-child {
+  background:transparent !important;
+  border:0 !important;
+  border-radius:0 !important;
+  padding:4px 0 0 !important;
+}
+.site-footer-grid>.site-footer-column:last-child .site-footer-heading { color:#1e293b !important; }
+.site-footer-social-mark {
+  color:#2563eb !important;
+  border-color:#8eafe8 !important;
+  background:#e1eaf8 !important;
+}
+.site-footer-social-mark svg { fill:currentColor; }
+.site-footer-bottom { color:#64748b !important; border-top-color:#d7e0ed !important; }
+.site-footer-link:focus-visible,.site-footer-email:focus-visible {
+  outline-color:#2563eb !important;
+}

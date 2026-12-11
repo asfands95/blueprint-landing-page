@@ -146,9 +146,10 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     "    color += vec3(0.07, 0.25, 0.72) * atmosphere * 0.78;",
     "    color += vec3(0.18, 0.32, 0.52) * pow(diffuse, 5.0) * 0.12;",
     "    gl_FragColor = vec4(color, 1.0);",
-    "  } else {",
-    "    gl_FragColor = uColor;",
-    "  }",
+    "  } else if (vObjectType > 2.5) {",
+    "    float tailFade = 0.12 + 0.88 * vUv.x;",
+    "    gl_FragColor = vec4(uColor.rgb, uColor.a * tailFade);",
+    "  } else {
     "}",
   ].join("\n");
 
@@ -493,7 +494,8 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     const trailPoints = 46;
     for (let index = trailPoints; index >= 0; index -= 1) {
       const point = orbitPoint(orbitAngle - index * 0.014);
-      trailVertices.push(point[0], point[1], point[2], 0, 0);
+      const tailProgress = 1 - index / trailPoints;
+      trailVertices.push(point[0], point[1], point[2], tailProgress, 0);
     }
     gl.bindBuffer(gl.ARRAY_BUFFER, trailBuffer);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(trailVertices), gl.DYNAMIC_DRAW);
@@ -502,18 +504,15 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     gl.enableVertexAttribArray(uvLocation);
     gl.vertexAttribPointer(uvLocation, 2, gl.FLOAT, false, 20, 12);
     gl.uniform1f(typeLocation, 3);
-    gl.lineWidth(3);
-    gl.uniform4f(colorLocation, 1, 0.49, 0.08, 0.72);
+    gl.lineWidth(2);
+    gl.uniform4f(colorLocation, 1, 0.55, 0.14, 0.92);
     gl.drawArrays(gl.LINE_STRIP, 0, trailPoints + 1);
     gl.lineWidth(1);
 
     const ballCenter = orbitPoint(orbitAngle);
-    // Render the translucent halo without writing depth, then draw the bright core last.
-    // This prevents the halo from occluding the satellite's visible centre.
-    gl.depthMask(false);
-    drawIndexed(satelliteGeometry, 2, [1, 0.48, 0.08, 0.34], ballCenter, 0.24);
-    gl.depthMask(true);
-    drawIndexed(satelliteGeometry, 2, [1, 0.78, 0.24, 1], ballCenter, 0.14);
+    // Keep the satellite as a small, crisp gold point; its fading tail
+    // provides motion without a large spherical glow or halo.
+    drawIndexed(satelliteGeometry, 2, [1, 0.72, 0.22, 1], ballCenter, 0.072);
 
     if (!reducedMotion) {
       animationFrame = window.requestAnimationFrame(render);

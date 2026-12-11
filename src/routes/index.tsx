@@ -511,6 +511,7 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
   let satelliteDodgeOffset = 0;
   let targetDodgeOffset = 0;
   let currentBaseOrbitAngle = 0;
+  let satelliteDodgeArmed = true;
   const interactionSurface = canvas.parentElement;
 
   const updatePointer = (event: PointerEvent) => {
@@ -526,19 +527,24 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     const overGlobe = Math.hypot(px, py) < globeRadius;
     targetRotationDirection = overGlobe ? -1 : 1;
 
-    // A cursor encounter sends the satellite forward along its orbit only.
-    // Keep the offset latched until the pointer moves away or leaves the scene.
-    const baseBallCenter = orbitPoint(currentBaseOrbitAngle);
-    const projectedBallX = 0.5 + (baseBallCenter[0] * 0.72 * 0.92) / (2 * (rect.width / rect.height));
-    const projectedBallY = 0.5 - (baseBallCenter[1] * 0.72 * 0.92) / 2;
+    // Each close pass advances the satellite phase; the offset never decreases.
+    const currentOrbitAngle = currentBaseOrbitAngle + satelliteDodgeOffset;
+    const ballCenter = orbitPoint(currentOrbitAngle);
+    const projectedBallX = 0.5 + (ballCenter[0] * 0.72 * 0.92) / (2 * (rect.width / rect.height));
+    const projectedBallY = 0.5 - (ballCenter[1] * 0.72 * 0.92) / 2;
     const nearSatellite = Math.hypot(pointerX - projectedBallX, pointerY - projectedBallY) < 0.14;
-    targetDodgeOffset = nearSatellite ? 0.62 : 0;
+    if (nearSatellite && satelliteDodgeArmed) {
+      targetDodgeOffset += 0.62;
+      satelliteDodgeArmed = false;
+    } else if (!nearSatellite) {
+      satelliteDodgeArmed = true;
+    }
   };
   const clearPointer = () => {
     pointerX = -2;
     pointerY = -2;
     targetRotationDirection = 1;
-    targetDodgeOffset = 0;
+    satelliteDodgeArmed = true;
   };
   interactionSurface?.addEventListener("pointermove", updatePointer, { passive: true });
   interactionSurface?.addEventListener("pointerleave", clearPointer);

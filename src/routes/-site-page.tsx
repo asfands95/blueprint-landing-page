@@ -131,12 +131,21 @@ export function SiteHeader() {
       to="/toolkit"
       activeOptions={{ exact: true }}
       activeProps={{ "aria-current": "page" }}
-      className="site-menu-link site-access-link rounded-full px-4 py-2"
+      className="site-menu-link site-access-link site-access-link-mobile rounded-full px-4 py-2"
       onClick={() => setMenuOpen(false)}
     >
       Free Access
     </Link>
       </nav>
+      <Link
+        to="/toolkit"
+        activeOptions={{ exact: true }}
+        activeProps={{ "aria-current": "page" }}
+        className="site-header-access site-menu-link rounded-full px-4 py-2"
+        onClick={() => setMenuOpen(false)}
+      >
+        Free Access
+      </Link>
     </div>
   </header>
   );

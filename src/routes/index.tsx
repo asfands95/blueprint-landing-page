@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import homepageSource from "../../landing.html?raw";
-import { SiteFooter } from "./-site-page";
+import { SiteFooter, SiteHeader } from "./-site-page";
 
 const homepageTitle = "Digitalivez | Free Income Automation System";
 const homepageDescription =
@@ -59,21 +59,6 @@ function Index() {
       reveals.forEach((item) => item.classList.add("in"));
     }
 
-    const toggle = page.querySelector<HTMLButtonElement>("#navToggle");
-    const nav = page.querySelector<HTMLElement>("#primaryNav");
-    const closeNav = () => {
-      toggle?.setAttribute("aria-expanded", "false");
-      nav?.classList.remove("is-open");
-    };
-    toggle?.addEventListener("click", () => {
-      const open = toggle.getAttribute("aria-expanded") !== "true";
-      toggle.setAttribute("aria-expanded", String(open));
-      nav?.classList.toggle("is-open", open);
-    }, { signal });
-    nav?.addEventListener("click", (event) => {
-      if (event.target instanceof Element && event.target.closest("a")) closeNav();
-    }, { signal });
-
     const canvas = page.querySelector<HTMLCanvasElement>("#globeCanvas");
     const stopGlobe = canvas ? initializeGlobe(canvas, reduceMotion) : undefined;
 
@@ -87,6 +72,7 @@ function Index() {
 
   return (
     <>
+      <SiteHeader />
       <div ref={pageRef} className="digitalivez-home">
         <style>{homepageStyles}</style>
         <div dangerouslySetInnerHTML={{ __html: homepageMarkup }} />
@@ -361,7 +347,7 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
 
   const globeGeometry = createSphereGeometry(0.79, 64, 96);
   const satelliteGeometry = createSphereGeometry(1, 18, 24);
-  const orbitGeometry = createOrbitGeometry(1.25, 0.96, 300);
+  const orbitGeometry = createOrbitGeometry(1.34, 0.96, 360);
   const trailBuffer = gl.createBuffer();
   const earthTexture = gl.createTexture();
 
@@ -505,9 +491,9 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
 
     // A fading trail follows the satellite along the same orbital path.
     const trailVertices: number[] = [];
-    const trailPoints = 34;
+    const trailPoints = 46;
     for (let index = trailPoints; index >= 0; index -= 1) {
-      const point = orbitPoint(orbitAngle - index * 0.018);
+      const point = orbitPoint(orbitAngle - index * 0.014);
       trailVertices.push(point[0], point[1], point[2], 0, 0);
     }
     gl.bindBuffer(gl.ARRAY_BUFFER, trailBuffer);
@@ -517,12 +503,14 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     gl.enableVertexAttribArray(uvLocation);
     gl.vertexAttribPointer(uvLocation, 2, gl.FLOAT, false, 20, 12);
     gl.uniform1f(typeLocation, 3);
-    gl.uniform4f(colorLocation, 1, 0.60, 0.18, 0.44);
+    gl.lineWidth(3);
+    gl.uniform4f(colorLocation, 1, 0.49, 0.08, 0.72);
     gl.drawArrays(gl.LINE_STRIP, 0, trailPoints + 1);
+    gl.lineWidth(1);
 
     const ballCenter = orbitPoint(orbitAngle);
-    drawIndexed(satelliteGeometry, 2, [1, 0.66, 0.20, 0.20], ballCenter, 0.105);
-    drawIndexed(satelliteGeometry, 2, [1, 0.77, 0.34, 1], ballCenter, 0.052);
+    drawIndexed(satelliteGeometry, 2, [1, 0.48, 0.08, 0.30], ballCenter, 0.16);
+    drawIndexed(satelliteGeometry, 2, [1, 0.67, 0.20, 1], ballCenter, 0.085);
 
     if (!reducedMotion) {
       animationFrame = window.requestAnimationFrame(render);

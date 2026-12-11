@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
+import { SiteFooter, SiteHeader } from "./-site-page";
 
 export const Route = createFileRoute("/signup")({
   head: () => ({
@@ -55,22 +56,7 @@ function SignupPage() {
   return (
     <main className="relative flex min-h-screen flex-col overflow-hidden bg-[#080d17] px-5 text-[#f8f7f3]">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_50%_0%,rgba(57,97,171,0.23),transparent_76%)]" />
-      <header className="relative z-10 mx-auto flex h-[76px] w-full max-w-6xl items-center justify-between border-b border-white/10">
-        <Link to="/" className="flex items-center gap-3" aria-label="Digitalivez home">
-          <span className="grid h-10 w-10 place-items-center rounded-xl border border-[#f5b942]/70 font-serif text-2xl text-[#ffdc89]">
-            D
-          </span>
-          <span>
-            <strong className="block text-xs tracking-[.17em]">DIGITALIVEZ</strong>
-            <small className="mt-1 block text-[9px] uppercase tracking-[.12em] text-[#a8b4c7]">
-              Income Automation System
-            </small>
-          </span>
-        </Link>
-        <span className="rounded-full border border-[#f5b942]/40 px-3 py-1.5 text-[9px] font-extrabold tracking-[.13em] text-[#ffdc89]">
-          FREE ACCESS
-        </span>
-      </header>
+      <SiteHeader />
 
       <section
         className="relative z-10 m-auto w-full max-w-[510px] rounded-3xl border border-[#becfe9]/20 bg-gradient-to-br from-[#142136] to-[#09101d] p-7 shadow-[0_28px_100px_rgba(0,0,0,0.45)] sm:p-11"
@@ -189,10 +175,7 @@ function SignupPage() {
         </p>
       </section>
 
-      <footer className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-2 py-6 text-[10px] text-[#76849a] sm:flex-row">
-        <Link to="/" className="hover:text-[#ffdc89]">← Back to Digitalivez</Link>
-        <span>Build wealth. Create income. Think long term.</span>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

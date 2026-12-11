@@ -505,7 +505,7 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     const innerTrail: number[] = [];
     for (let index = 30; index >= 0; index -= 1) {
       const progress = 1 - index / 30;
-      const point = orbitPoint(orbitAngle - index * 0.012);
+      const point = orbitPoint(orbitAngle - index * 0.018);
       const width = 0.018 * Math.pow(progress, 1.2);
       innerTrail.push(
         point[0], point[1] - width, point[2], progress, 0,

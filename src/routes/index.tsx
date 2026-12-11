@@ -502,18 +502,15 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     gl.enableVertexAttribArray(uvLocation);
     gl.vertexAttribPointer(uvLocation, 2, gl.FLOAT, false, 20, 12);
     gl.uniform1f(typeLocation, 3);
-    gl.lineWidth(3);
-    gl.uniform4f(colorLocation, 1, 0.49, 0.08, 0.72);
+    gl.lineWidth(2);
+    gl.uniform4f(colorLocation, 1, 0.55, 0.14, 0.92);
     gl.drawArrays(gl.LINE_STRIP, 0, trailPoints + 1);
     gl.lineWidth(1);
 
     const ballCenter = orbitPoint(orbitAngle);
-    // Render the translucent halo without writing depth, then draw the bright core last.
-    // This prevents the halo from occluding the satellite's visible centre.
-    gl.depthMask(false);
-    drawIndexed(satelliteGeometry, 2, [1, 0.48, 0.08, 0.34], ballCenter, 0.24);
-    gl.depthMask(true);
-    drawIndexed(satelliteGeometry, 2, [1, 0.78, 0.24, 1], ballCenter, 0.14);
+    // Keep the satellite as a small, crisp gold point; the tapered-looking trail
+    // supplies motion without a large spherical glow or halo.
+    drawIndexed(satelliteGeometry, 2, [1, 0.72, 0.22, 1], ballCenter, 0.072);
 
     if (!reducedMotion) {
       animationFrame = window.requestAnimationFrame(render);

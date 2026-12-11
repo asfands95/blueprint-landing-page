@@ -478,7 +478,7 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     // limited to one pixel on many browsers and GPUs.
     const trailVertices: number[] = [];
     const trailPoints = 70;
-    const ribbonHalfWidth = 0.052;
+    const ribbonHalfWidth = 0.038;
     for (let index = trailPoints; index >= 0; index -= 1) {
       const progress = 1 - index / trailPoints;
       const point = orbitPoint(orbitAngle - index * 0.018);
@@ -498,7 +498,7 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     gl.enableVertexAttribArray(uvLocation);
     gl.vertexAttribPointer(uvLocation, 2, gl.FLOAT, false, 20, 12);
     gl.uniform1f(typeLocation, 3);
-    gl.uniform4f(colorLocation, 1, 0.34, 0.055, 0.98);
+    gl.uniform4f(colorLocation, 0.82, 0.66, 0.45, 0.58);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, (trailPoints + 1) * 2);
 
     // A shorter, brighter inner streak gives the satellite a warm flame core.
@@ -506,20 +506,20 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     for (let index = 30; index >= 0; index -= 1) {
       const progress = 1 - index / 30;
       const point = orbitPoint(orbitAngle - index * 0.018);
-      const width = 0.018 * Math.pow(progress, 1.2);
+      const width = 0.012 * Math.pow(progress, 1.2);
       innerTrail.push(
         point[0], point[1] - width, point[2], progress, 0,
         point[0], point[1] + width, point[2], progress, 1,
       );
     }
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(innerTrail), gl.DYNAMIC_DRAW);
-    gl.uniform4f(colorLocation, 1, 0.82, 0.36, 1);
+    gl.uniform4f(colorLocation, 0.96, 0.83, 0.63, 0.68);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, innerTrail.length / 5);
 
     gl.depthMask(true);
     const ballCenter = orbitPoint(orbitAngle);
     // Bright golden satellite at the head of the tapered flame.
-    drawIndexed(satelliteGeometry, 2, [1, 0.78, 0.28, 1], ballCenter, 0.078);
+    drawIndexed(satelliteGeometry, 2, [0.9, 0.79, 0.62, 1], ballCenter, 0.06);
 
     if (!reducedMotion) {
       animationFrame = window.requestAnimationFrame(render);

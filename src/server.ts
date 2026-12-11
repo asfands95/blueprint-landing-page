@@ -6,6 +6,13 @@ type CloudflareBindings = {
   BREVO_API_KEY?: string;
   ACCESS_TOKEN_SECRET?: string;
 };
+type CloudflareRuntimeRequest = Request & {
+  runtime?: {
+    cloudflare?: {
+      env?: CloudflareBindings;
+    };
+  };
+};
 type AccessSession = { email: string; name: string; expiresAt: number };
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -114,11 +121,6 @@ async function handleSignup(request: Request, env: CloudflareBindings): Promise<
   }
 
   if (!env.BREVO_API_KEY || !env.ACCESS_TOKEN_SECRET || env.ACCESS_TOKEN_SECRET.length < 32) {
-    console.error("Signup configuration check:", {
-      brevoKeyPresent: typeof env.BREVO_API_KEY === "string" && env.BREVO_API_KEY.length > 0,
-      accessSecretPresent: typeof env.ACCESS_TOKEN_SECRET === "string" && env.ACCESS_TOKEN_SECRET.length > 0,
-      accessSecretMeetsMinimum: typeof env.ACCESS_TOKEN_SECRET === "string" && env.ACCESS_TOKEN_SECRET.length >= 32,
-    });
     return json({ message: "Free access is temporarily unavailable. Please try again later." }, 503);
   }
 
@@ -263,7 +265,13 @@ export default {
           },
         });
       }
-      const bindings = (env ?? {}) as CloudflareBindings;
+      // Nitro 3 exposes Cloudflare bindings on the request runtime, not as
+      // the second argument to this server entry's fetch handler.
+      const bindings = (
+        (request as CloudflareRuntimeRequest).runtime?.cloudflare?.env ??
+        env ??
+        {}
+      ) as CloudflareBindings;
       const url = new URL(request.url);
       const pathname = url.pathname.replace(/\/+$/, "") || "/";
 

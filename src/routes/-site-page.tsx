@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 const quickLinks = [
   ["Home", "/"],
@@ -18,9 +18,33 @@ const menuLinkClassName = "site-menu-link rounded-md px-2.5 py-1.5 text-white/70
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    let previousY = window.scrollY;
+    const onScroll = () => {
+      const currentY = window.scrollY;
+      if (window.matchMedia("(max-width: 760px)").matches) {
+        header.classList.remove("is-scroll-reveal", "is-scroll-hidden");
+      } else if (currentY < 80) {
+        header.classList.remove("is-scroll-reveal", "is-scroll-hidden");
+      } else if (currentY < previousY - 3) {
+        header.classList.add("is-scroll-reveal");
+        header.classList.remove("is-scroll-hidden");
+      } else if (currentY > previousY + 3) {
+        header.classList.add("is-scroll-hidden");
+        header.classList.remove("is-scroll-reveal");
+      }
+      previousY = currentY;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-  <header className="site-header-global">
+  <header ref={headerRef} className="site-header-global">
     <div className="site-header-inner">
       <Link
     to="/"
@@ -335,3 +359,96 @@ export const pageMeta = (title: string, description: string, path: string) => {
     links: [{ rel: "canonical", href: `https://digitalivez.com${path}` }],
   };
 };
+
+
+/* Desktop smart header: normal at the top, hidden on downward scroll, revealed on upward scroll. */
+.site-header-global {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  transition: transform 220ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+.site-header-global.is-scroll-reveal,
+.site-header-global.is-scroll-hidden {
+  position: fixed;
+}
+.site-header-global.is-scroll-reveal { transform: translateY(0); }
+.site-header-global.is-scroll-hidden { transform: translateY(-110%); }
+.site-primary-nav .site-menu-link:hover,
+.site-primary-nav .site-menu-link:focus-visible,
+.site-primary-nav .site-menu-link[data-status="active"] {
+  color: #ffdc89 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.site-primary-nav .site-access-link {
+  color: #ffdc89 !important;
+}
+.digitalivez-floating-actions {
+  position: fixed;
+  z-index: 70;
+  right: 22px;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+.digitalivez-top-button,
+.digitalivez-share-toggle,
+.digitalivez-share-menu a,
+.digitalivez-share-menu button {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border: 1px solid rgba(245,199,109,.48);
+  border-radius: 50%;
+  background: rgba(12,24,39,.9);
+  color: #ffdc89;
+  box-shadow: 0 8px 28px rgba(0,0,0,.28);
+  backdrop-filter: blur(14px);
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 700;
+  transition: transform 160ms ease, background 160ms ease, color 160ms ease;
+}
+.digitalivez-top-button:hover,
+.digitalivez-share-toggle:hover,
+.digitalivez-share-menu a:hover,
+.digitalivez-share-menu button:hover {
+  transform: translateY(-2px);
+  background: rgba(245,199,109,.16);
+  color: #fff1c8;
+}
+.digitalivez-top-button svg { width: 21px; height: 21px; }
+.digitalivez-share-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 2px;
+  animation: digitalivez-share-in 160ms ease both;
+}
+@keyframes digitalivez-share-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 760px) {
+  .site-header-global {
+    position: sticky;
+    top: 0;
+    transform: none !important;
+  }
+  .digitalivez-floating-actions {
+    right: 14px;
+    bottom: max(18px, env(safe-area-inset-bottom));
+  }
+  .digitalivez-top-button,
+  .digitalivez-share-toggle,
+  .digitalivez-share-menu a,
+  .digitalivez-share-menu button {
+    width: 44px;
+    height: 44px;
+  }
+}

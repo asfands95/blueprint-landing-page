@@ -267,6 +267,16 @@ export default {
         return handleApi(request, bindings);
       }
 
+      if (requestPath === "/toolkit" && !(await getSession(request, bindings.ACCESS_TOKEN_SECRET))) {
+        return new Response(null, {
+          status: 302,
+          headers: {
+            Location: new URL("/signup", request.url).toString(),
+            "Cache-Control": "private, no-store, max-age=0",
+          },
+        });
+      }
+
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       const normalized = await normalizeCatastrophicSsrResponse(response);

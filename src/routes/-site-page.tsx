@@ -27,11 +27,7 @@ export function SiteHeader() {
     className="site-brand"
     aria-label="Digitalivez home"
       >
-    <img
-      className="site-header-logo"
-      src="/images/digitalivez-logo.png"
-      alt="Digitalivez"
-    />
+    <span className="site-brand-name">Digitalivez</span>
     <span className="site-brand-copy">
       <small>Income Automation System</small>
     </span>
@@ -104,6 +100,15 @@ export function SiteHeader() {
       onClick={() => setMenuOpen(false)}
     >
       Contact Us
+    </Link>
+    <Link
+      to="/signup"
+      activeOptions={{ exact: true }}
+      activeProps={{ "aria-current": "page" }}
+      className="site-menu-link site-access-link rounded-full px-4 py-2"
+      onClick={() => setMenuOpen(false)}
+    >
+      Free Access
     </Link>
       </nav>
     </div>

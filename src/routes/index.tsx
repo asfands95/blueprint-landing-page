@@ -286,23 +286,77 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
 
   function createOrbitGeometry(radius: number, inclination: number, segments: number): Geometry | null {
     const vertices: number[] = [];
-    for (let index = 0; index < segments; index += 1) {
+    const indices: number[] = [];
+    const tubeSegments = 10;
+    const tubeRadius = 0.009;
+
+    for (let index = 0; index <= segments; index += 1) {
       const angle = (index / segments) * Math.PI * 2;
       const sine = Math.sin(angle);
-      vertices.push(
-        radius * Math.cos(angle),
+      const cosine = Math.cos(angle);
+      const center: [number, number, number] = [
+        radius * cosine,
         -radius * sine * Math.cos(inclination),
         radius * sine * Math.sin(inclination),
-        index / segments,
-        0.5,
-      );
+      ];
+      const radial: [number, number, number] = [
+        cosine,
+        -sine * Math.cos(inclination),
+        sine * Math.sin(inclination),
+      ];
+      const tangent: [number, number, number] = [
+        -sine,
+        -cosine * Math.cos(inclination),
+        cosine * Math.sin(inclination),
+      ];
+      const normal: [number, number, number] = [
+        radial[1] * tangent[2] - radial[2] * tangent[1],
+        radial[2] * tangent[0] - radial[0] * tangent[2],
+        radial[0] * tangent[1] - radial[1] * tangent[0],
+      ];
+      const normalLength = Math.hypot(normal[0], normal[1], normal[2]) || 1;
+
+      for (let tubeIndex = 0; tubeIndex < tubeSegments; tubeIndex += 1) {
+        const tubeAngle = (tubeIndex / tubeSegments) * Math.PI * 2;
+        const outward = Math.cos(tubeAngle);
+        const upward = Math.sin(tubeAngle);
+        vertices.push(
+          center[0] + tubeRadius * (radial[0] * outward + (normal[0] / normalLength) * upward),
+          center[1] + tubeRadius * (radial[1] * outward + (normal[1] / normalLength) * upward),
+          center[2] + tubeRadius * (radial[2] * outward + (normal[2] / normalLength) * upward),
+          index / segments,
+          tubeIndex / tubeSegments,
+        );
+      }
+    }
+
+    for (let index = 0; index < segments; index += 1) {
+      for (let tubeIndex = 0; tubeIndex < tubeSegments; tubeIndex += 1) {
+        const first = index * tubeSegments + tubeIndex;
+        const next = index * tubeSegments + ((tubeIndex + 1) % tubeSegments);
+        const following = (index + 1) * tubeSegments + tubeIndex;
+        const followingNext = (index + 1) * tubeSegments + ((tubeIndex + 1) % tubeSegments);
+        indices.push(first, following, next, next, following, followingNext);
+      }
     }
 
     const vertexBuffer = gl.createBuffer();
-    if (!vertexBuffer) return null;
+    const indexBuffer = gl.createBuffer();
+    if (!vertexBuffer || !indexBuffer) {
+      if (vertexBuffer) gl.deleteBuffer(vertexBuffer);
+      if (indexBuffer) gl.deleteBuffer(indexBuffer);
+      return null;
+    }
     gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vertices), gl.STATIC_DRAW);
-    return { vertexBuffer, vertexCount: segments };
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, indexBuffer);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(indices), gl.STATIC_DRAW);
+    return {
+      vertexBuffer,
+      indexBuffer,
+      vertexCount: vertices.length / 5,
+      indexCount: indices.length,
+    };
   }
 
   const globeGeometry = createSphereGeometry(0.79, 64, 96);
@@ -444,12 +498,8 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     const orbitAngle = time * 0.34;
 
     // The entire orbital path is a real 3D circle. Depth testing places its rear half behind the Earth.
-    setVertexLayout(orbitGeometry.vertexBuffer);
-    gl.uniform1f(typeLocation, 1);
-    gl.uniform1f(scaleLocation, 1);
-    gl.uniform3f(ballLocation, 0, 0, 0);
-    gl.uniform4f(colorLocation, 1, 0.68, 0.24, 0.86);
-    gl.drawArrays(gl.LINE_LOOP, 0, orbitGeometry.vertexCount);
+    drawIndexed(orbitGeometry, 1, [1, 0.64, 0.20, 0.35]);
+    drawIndexed(orbitGeometry, 1, [1, 0.76, 0.34, 0.92]);
 
     // A fading trail follows the satellite along the same orbital path.
     const trailVertices: number[] = [];

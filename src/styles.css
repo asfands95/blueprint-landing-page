@@ -1485,3 +1485,93 @@ body { width: 100%; }
 @media (min-width: 701px) {
   .digitalivez-home .hero-scene { margin-top: -44px !important; }
 }
+
+
+/* Lighter, smaller floating controls with a restrained premium outline. */
+.digitalivez-floating-actions {
+  right: 18px !important;
+  bottom: 18px !important;
+  gap: 8px !important;
+}
+.digitalivez-top-button,
+.digitalivez-share-toggle {
+  width: 40px !important;
+  min-width: 40px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  border-width: 1px !important;
+  border-color: rgba(197,166,106,.72) !important;
+  box-shadow: 0 3px 11px rgba(8,17,30,.20) !important;
+}
+.digitalivez-top-button svg,
+.digitalivez-share-toggle svg {
+  width: 18px !important;
+  height: 18px !important;
+}
+.digitalivez-share-menu {
+  width: 52px !important;
+  min-width: 52px !important;
+  padding: 5px !important;
+  gap: 5px !important;
+  border: 1px solid rgba(197,166,106,.5) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 7px 20px rgba(0,0,0,.20) !important;
+}
+.digitalivez-share-menu a,
+.digitalivez-share-menu button {
+  width: 38px !important;
+  min-width: 38px !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  border-width: 1px !important;
+  box-shadow: none !important;
+}
+.share-platform-mark {
+  width: 22px !important;
+  height: 22px !important;
+  flex-basis: 22px !important;
+  border-width: 0 !important;
+  background: transparent !important;
+  font-size: 15px !important;
+}
+.share-pinterest-mark {
+  width: 23px !important;
+  height: 23px !important;
+  border-radius: 50% !important;
+  background: #bd1e2d !important;
+  color: #fff !important;
+}
+.share-copy-icon { width: 19px !important; height: 19px !important; }
+.digitalivez-top-button:hover,
+.digitalivez-share-toggle:hover,
+.digitalivez-share-menu a:hover,
+.digitalivez-share-menu button:hover {
+  box-shadow: 0 5px 13px rgba(8,17,30,.22) !important;
+}
+.digitalivez-top-button:focus-visible,
+.digitalivez-share-toggle:focus-visible,
+.digitalivez-share-menu a:focus-visible,
+.digitalivez-share-menu button:focus-visible {
+  outline: 2px solid #c5a66a !important;
+  outline-offset: 2px !important;
+}
+@media (max-width: 760px) {
+  .digitalivez-floating-actions {
+    right: max(12px, env(safe-area-inset-right)) !important;
+    bottom: calc(14px + env(safe-area-inset-bottom)) !important;
+  }
+  .digitalivez-top-button,
+  .digitalivez-share-toggle {
+    width: 42px !important;
+    min-width: 42px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+  }
+  .digitalivez-share-menu a,
+  .digitalivez-share-menu button {
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+  }
+}

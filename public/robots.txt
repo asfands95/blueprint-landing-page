@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /toolkit
-Disallow: /signup
 
 Sitemap: https://digitalivez.com/sitemap.xml

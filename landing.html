@@ -21,6 +21,53 @@
 .site-header{display:none}@media(max-width:700px){.digitalivez-home .shell{width:calc(100% - 40px)}.site-header{height:70px}.brand{min-width:0;gap:8px}.brand-logo-image{width:126px;max-height:38px}.brand-copy small{font-size:7px;letter-spacing:.08em}.nav-toggle{display:block}.primary-nav{position:absolute;top:70px;left:15px;right:15px;display:none;align-items:stretch;gap:0;padding:8px;border:1px solid var(--line);border-radius:16px;background:rgba(8,13,23,.97);backdrop-filter:blur(15px);box-shadow:var(--shadow)}.primary-nav.is-open{display:grid}.primary-nav a{padding:12px 14px;border-radius:9px}.primary-nav a:hover{background:rgba(255,255,255,.05)}.nav-actions .nav-link{display:none}.nav-actions .button{min-height:39px;padding:0 13px;font-size:10px}.hero-section{padding:82px 0 16px;min-height:100svh}.hero-title{font-size:clamp(2.55rem,12vw,4.2rem)}.hero-description{max-width:460px;padding:0 8px;font-size:12px}.hero-scene{height:clamp(285px,38vh,360px);margin-top:0}.globe-canvas{width:100%;height:100%}.globe-halo{width:80vw}.orbit-ring{display:none}.float-card{width:116px;padding:9px;border-radius:12px}.float-card .card-icon{width:23px;height:23px;margin-bottom:6px;font-size:12px}.float-card strong{font-size:9px}.float-card span{font-size:8px;line-height:1.35}.float-card.left-top{top:12%;left:-1%}.float-card.right-top{top:13%;right:-1%}.float-card.left-bottom{bottom:6%;left:0}.float-card.right-bottom{bottom:5%;right:0}.hero-stats{margin-top:-2px;padding:12px 6px;border-radius:14px}.stat{padding:0 7px}.stat strong{font-size:17px}.stat span{font-size:7px;letter-spacing:.03em}.content-section{padding:44px 0;min-height:100svh}.section-heading{margin-bottom:20px}.section-heading h2{font-size:clamp(1.95rem,9vw,3rem)}.section-heading p{font-size:12px}.feature-grid{gap:10px}.feature-card{padding:14px;min-height:0}.feature-icon{width:31px;height:31px;margin-bottom:9px}.feature-card h3{font-size:13px}.feature-card p{font-size:10px}.two-col{grid-template-columns:1fr;gap:14px}.side-copy h2{font-size:2rem;margin:8px 0 10px}.side-copy p{font-size:11px;line-height:1.55}.system-panel{padding:13px}.module-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.module-card{min-height:0;padding:13px}.module-card h3{font-size:12px;margin:8px 0 6px}.module-card p{font-size:9px;line-height:1.45}.steps-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.step-card{padding:17px}.step-index{margin-bottom:17px;font-size:23px}.step-card h3{font-size:13px}.step-card p{font-size:10px}.days-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.day-card{min-height:0;padding:12px}.day-card .day{margin-bottom:6px;font-size:18px}.faq-layout{grid-template-columns:1fr;gap:18px}.faq-heading h2{font-size:2.55rem}.faq-list summary{font-size:12px}.final-section{min-height:100svh;padding:75px 0}.final-content h2{font-size:2.75rem}.final-content p{font-size:12px}.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}.footer-brand{grid-column:1/-1;max-width:440px}.footer-social-col{grid-column:auto}.footer-bottom{flex-direction:column;margin-top:30px}.digitalivez-home .site-footer{padding:44px 0 24px}}
 @media(max-width:390px){.hero-title{font-size:2.55rem}.float-card{width:105px}.hero-stats{padding:10px 2px}.stat{padding:0 4px}.stat strong{font-size:15px}.stat span{font-size:6px}.hero-scene{height:285px}.button{min-height:43px;padding:0 15px}.feature-card{padding:14px}.footer-grid{gap:24px 14px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.js .reveal{opacity:1!important;transform:none!important}}
+
+/* Fit each content panel inside the viewport below the shared site header. */
+.hero-section {
+  min-height: calc(100svh - 78px);
+  padding: 18px 0 12px;
+}
+.hero-scene {
+  height: clamp(220px, 34vh, 390px);
+}
+.content-section,
+.final-section {
+  min-height: calc(100svh - 78px);
+  padding: clamp(24px, 4vh, 48px) 0;
+}
+.digitalivez-home .final-section .shell {
+  width: min(1180px, calc(100% - 80px));
+  margin-inline: auto;
+  padding-inline: 0;
+}
+.section-heading { margin-bottom: clamp(18px, 3vh, 32px); }
+@media (max-width: 980px) {
+  .content-section, .final-section { padding: 28px 0; }
+  .section-heading { margin-bottom: 20px; }
+}
+@media (max-width: 700px) {
+  .hero-section {
+    min-height: calc(100svh - 70px);
+    padding: 12px 0 8px;
+  }
+  .hero-scene { height: clamp(185px, 29vh, 290px); }
+  .content-section, .final-section {
+    min-height: calc(100svh - 70px);
+    padding: 22px 0;
+  }
+  .digitalivez-home .final-section .shell {
+    width: calc(100% - 40px);
+  }
+}
+@media (max-width: 390px) {
+  .hero-scene { height: 190px; }
+  .hero-title { font-size: 2.35rem; }
+  .hero-description { margin: 8px auto 12px; line-height: 1.5; }
+  .hero-subtitle { margin-top: 8px; }
+  .hero-stats { padding: 8px 2px; }
+  .stat strong { font-size: 14px; }
+  .stat span { font-size: 6px; }
+}
 </style>
 </head>
 <body>

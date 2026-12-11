@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import homepageSource from "../../landing.html?raw";
+import { SiteFooter } from "./-site-page";
 
 const homepageTitle = "Digitalivez | Free Income Automation System";
 const homepageDescription =
@@ -85,15 +86,22 @@ function Index() {
   }, []);
 
   return (
-    <div ref={pageRef} className="digitalivez-home">
-      <style>{homepageStyles}</style>
-      <div dangerouslySetInnerHTML={{ __html: homepageMarkup }} />
-    </div>
+    <>
+      <div ref={pageRef} className="digitalivez-home">
+        <style>{homepageStyles}</style>
+        <div dangerouslySetInnerHTML={{ __html: homepageMarkup }} />
+      </div>
+      <SiteFooter />
+    </>
   );
 }
 
 function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () => void {
-  const gl = canvas.getContext("webgl", { alpha: true, antialias: true });
+  const gl = canvas.getContext("webgl", {
+    alpha: true,
+    antialias: true,
+    premultipliedAlpha: false,
+  });
   if (!gl) {
     canvas.classList.add("globe-fallback");
     return () => canvas.classList.remove("globe-fallback");
@@ -103,52 +111,64 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     "attribute vec3 aPosition;",
     "attribute vec2 aUv;",
     "uniform float uTime;",
+    "uniform float uAspect;",
+    "uniform float uObjectType;",
+    "uniform float uModelScale;",
+    "uniform vec3 uBallCenter;",
     "varying vec3 vNormal;",
     "varying vec2 vUv;",
+    "varying float vObjectType;",
     "void main() {",
-    "  float angle = uTime * 0.19;",
-    "  float c = cos(angle);",
-    "  float s = sin(angle);",
     "  vec3 p = aPosition;",
-    "  p.x = aPosition.x * c - aPosition.z * s;",
-    "  p.z = aPosition.x * s + aPosition.z * c;",
-    "  vNormal = normalize(p);",
+    "  if (uObjectType < 0.5) {",
+    "    float angle = uTime * 0.115;",
+    "    float c = cos(angle);",
+    "    float s = sin(angle);",
+    "    p = vec3(aPosition.x * c + aPosition.z * s, aPosition.y, -aPosition.x * s + aPosition.z * c);",
+    "    vNormal = normalize(p);",
+    "  } else if (uObjectType > 1.5 && uObjectType < 2.5) {",
+    "    p = aPosition * uModelScale + uBallCenter;",
+    "    vNormal = normalize(aPosition);",
+    "  } else {",
+    "    vNormal = normalize(aPosition);",
+    "  }",
     "  vUv = aUv;",
-    "  gl_Position = vec4(p.x * 0.86, p.y * 0.86, -p.z * 0.48, 1.0);",
+    "  vObjectType = uObjectType;",
+    "  gl_Position = vec4(p.x * 0.92 / uAspect, p.y * 0.92, -p.z * 0.30, 1.0);",
     "}",
   ].join("\n");
 
   const fragmentSource = [
     "precision mediump float;",
-    "uniform float uTime;",
+    "uniform sampler2D uEarthTexture;",
+    "uniform float uHasTexture;",
+    "uniform vec4 uColor;",
     "varying vec3 vNormal;",
     "varying vec2 vUv;",
+    "varying float vObjectType;",
     "void main() {",
-    "  vec3 normal = normalize(vNormal);",
-    "  vec3 lightDir = normalize(vec3(-0.36, 0.32, 0.88));",
-    "  float light = max(dot(normal, lightDir), 0.0);",
-    "  float field = sin(vUv.x * 17.0 + sin(vUv.y * 10.0) * 1.5) + cos(vUv.y * 18.0 + vUv.x * 3.0) * 0.72 + sin((vUv.x + vUv.y) * 27.0) * 0.34 + cos(vUv.x * 47.0 - vUv.y * 29.0) * 0.17;",
-    "  float land = smoothstep(0.48, 0.98, field);",
-    "  float lonCell = fract(vUv.x * 34.0);",
-    "  float latCell = fract(vUv.y * 22.0);",
-    "  float lonGrid = 1.0 - smoothstep(0.0, 0.024, min(lonCell, 1.0 - lonCell));",
-    "  float latGrid = 1.0 - smoothstep(0.0, 0.024, min(latCell, 1.0 - latCell));",
-    "  float grid = max(lonGrid, latGrid) * 0.13;",
-    "  float night = smoothstep(-0.3, 0.75, normal.z);",
-    "  vec3 ocean = mix(vec3(0.006,0.018,0.038), vec3(0.035,0.12,0.23), 0.34 + light * 0.7);",
-    "  vec3 landColor = mix(vec3(0.07,0.20,0.33), vec3(0.34,0.48,0.66), 0.22 + light * 0.72);",
-    "  vec3 color = mix(ocean, landColor, land * 0.88);",
-    "  color += vec3(0.36,0.49,0.73) * grid;",
-    "  float rim = pow(1.0 - max(normal.z, 0.0), 2.4);",
-    "  color += vec3(0.18,0.39,0.83) * rim * 0.52;",
-    "  float shimmer = 0.96 + 0.04 * sin(uTime * 1.3 + vUv.x * 18.0);",
-    "  color *= shimmer * (0.5 + night * 0.75);",
-    "  color += vec3(0.34,0.22,0.08) * land * 0.15;",
-    "  gl_FragColor = vec4(color, 1.0);",
+    "  if (vObjectType < 0.5) {",
+    "    vec3 normal = normalize(vNormal);",
+    "    vec3 lightDirection = normalize(vec3(-0.38, 0.28, 0.88));",
+    "    float diffuse = max(dot(normal, lightDirection), 0.0);",
+    "    vec3 surface = texture2D(uEarthTexture, vUv).rgb;",
+    "    if (uHasTexture < 0.5) {",
+    "      float field = sin(vUv.x * 17.0 + sin(vUv.y * 10.0) * 1.5) + cos(vUv.y * 18.0 + vUv.x * 3.0) * 0.72 + sin((vUv.x + vUv.y) * 27.0) * 0.34;",
+    "      float land = smoothstep(0.48, 0.98, field);",
+    "      surface = mix(vec3(0.006, 0.025, 0.075), vec3(0.16, 0.37, 0.25), land);",
+    "    }",
+    "    vec3 color = surface * (0.32 + diffuse * 0.92);",
+    "    float atmosphere = pow(1.0 - max(normal.z, 0.0), 2.7);",
+    "    color += vec3(0.07, 0.25, 0.72) * atmosphere * 0.78;",
+    "    color += vec3(0.18, 0.32, 0.52) * pow(diffuse, 5.0) * 0.12;",
+    "    gl_FragColor = vec4(color, 1.0);",
+    "  } else {",
+    "    gl_FragColor = uColor;",
+    "  }",
     "}",
   ].join("\n");
 
-  const compile = (type: number, source: string): WebGLShader | null => {
+  const compileShader = (type: number, source: string): WebGLShader | null => {
     const shader = gl.createShader(type);
     if (!shader) return null;
     gl.shaderSource(shader, source);
@@ -160,8 +180,8 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     return shader;
   };
 
-  const vertexShader = compile(gl.VERTEX_SHADER, vertexSource);
-  const fragmentShader = compile(gl.FRAGMENT_SHADER, fragmentSource);
+  const vertexShader = compileShader(gl.VERTEX_SHADER, vertexSource);
+  const fragmentShader = compileShader(gl.FRAGMENT_SHADER, fragmentSource);
   if (!vertexShader || !fragmentShader) {
     if (vertexShader) gl.deleteShader(vertexShader);
     if (fragmentShader) gl.deleteShader(fragmentShader);
@@ -175,6 +195,7 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     gl.deleteShader(fragmentShader);
     return () => undefined;
   }
+
   gl.attachShader(program, vertexShader);
   gl.attachShader(program, fragmentShader);
   gl.linkProgram(program);
@@ -186,84 +207,341 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     return () => canvas.classList.remove("globe-fallback");
   }
 
-  const positions: number[] = [];
-  const indices: number[] = [];
-  const latitudeBands = 54;
-  const longitudeBands = 84;
-  for (let lat = 0; lat <= latitudeBands; lat += 1) {
-    const v = lat / latitudeBands;
-    const theta = v * Math.PI;
-    for (let lon = 0; lon <= longitudeBands; lon += 1) {
-      const u = lon / longitudeBands;
-      const phi = u * Math.PI * 2;
-      positions.push(
-        Math.sin(theta) * Math.cos(phi),
-        Math.cos(theta),
-        Math.sin(theta) * Math.sin(phi),
-        u,
-        1 - v,
-      );
-    }
-  }
-  for (let lat = 0; lat < latitudeBands; lat += 1) {
-    for (let lon = 0; lon < longitudeBands; lon += 1) {
-      const first = lat * (longitudeBands + 1) + lon;
-      const second = first + longitudeBands + 1;
-      indices.push(first, second, first + 1, second, second + 1, first + 1);
-    }
-  }
-
   const positionLocation = gl.getAttribLocation(program, "aPosition");
   const uvLocation = gl.getAttribLocation(program, "aUv");
   const timeLocation = gl.getUniformLocation(program, "uTime");
-  const vertexBuffer = gl.createBuffer();
-  const indexBuffer = gl.createBuffer();
+  const aspectLocation = gl.getUniformLocation(program, "uAspect");
+  const typeLocation = gl.getUniformLocation(program, "uObjectType");
+  const scaleLocation = gl.getUniformLocation(program, "uModelScale");
+  const ballLocation = gl.getUniformLocation(program, "uBallCenter");
+  const colorLocation = gl.getUniformLocation(program, "uColor");
+  const textureFlagLocation = gl.getUniformLocation(program, "uHasTexture");
+  const samplerLocation = gl.getUniformLocation(program, "uEarthTexture");
+
   if (
-    positionLocation < 0 || uvLocation < 0 || !timeLocation ||
-    !vertexBuffer || !indexBuffer
+    positionLocation < 0 || uvLocation < 0 || !timeLocation || !aspectLocation ||
+    !typeLocation || !scaleLocation || !ballLocation || !colorLocation ||
+    !textureFlagLocation || !samplerLocation
   ) {
-    if (vertexBuffer) gl.deleteBuffer(vertexBuffer);
-    if (indexBuffer) gl.deleteBuffer(indexBuffer);
     gl.deleteProgram(program);
     canvas.classList.add("globe-fallback");
     return () => canvas.classList.remove("globe-fallback");
   }
 
-  gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(positions), gl.STATIC_DRAW);
-  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, indexBuffer);
-  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(indices), gl.STATIC_DRAW);
+  type Geometry = {
+    vertexBuffer: WebGLBuffer;
+    indexBuffer?: WebGLBuffer;
+    vertexCount: number;
+    indexCount?: number;
+  };
+
+  function createSphereGeometry(radius: number, latitudeBands: number, longitudeBands: number): Geometry | null {
+    const vertices: number[] = [];
+    const indices: number[] = [];
+
+    for (let latitude = 0; latitude <= latitudeBands; latitude += 1) {
+      const v = latitude / latitudeBands;
+      const theta = v * Math.PI;
+      for (let longitude = 0; longitude <= longitudeBands; longitude += 1) {
+        const u = longitude / longitudeBands;
+        const phi = u * Math.PI * 2;
+        vertices.push(
+          radius * Math.sin(theta) * Math.cos(phi),
+          radius * Math.cos(theta),
+          radius * Math.sin(theta) * Math.sin(phi),
+          u,
+          1 - v,
+        );
+      }
+    }
+
+    for (let latitude = 0; latitude < latitudeBands; latitude += 1) {
+      for (let longitude = 0; longitude < longitudeBands; longitude += 1) {
+        const first = latitude * (longitudeBands + 1) + longitude;
+        const second = first + longitudeBands + 1;
+        indices.push(first, second, first + 1, second, second + 1, first + 1);
+      }
+    }
+
+    const vertexBuffer = gl.createBuffer();
+    const indexBuffer = gl.createBuffer();
+    if (!vertexBuffer || !indexBuffer) {
+      if (vertexBuffer) gl.deleteBuffer(vertexBuffer);
+      if (indexBuffer) gl.deleteBuffer(indexBuffer);
+      return null;
+    }
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vertices), gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, indexBuffer);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(indices), gl.STATIC_DRAW);
+
+    return {
+      vertexBuffer,
+      indexBuffer,
+      vertexCount: vertices.length / 5,
+      indexCount: indices.length,
+    };
+  }
+
+  function createOrbitGeometry(radius: number, inclination: number, segments: number): Geometry | null {
+    const vertices: number[] = [];
+    const indices: number[] = [];
+    const tubeSegments = 10;
+    const tubeRadius = 0.009;
+
+    for (let index = 0; index <= segments; index += 1) {
+      const angle = (index / segments) * Math.PI * 2;
+      const sine = Math.sin(angle);
+      const cosine = Math.cos(angle);
+      const center: [number, number, number] = [
+        radius * cosine,
+        -radius * sine * Math.cos(inclination),
+        radius * sine * Math.sin(inclination),
+      ];
+      const radial: [number, number, number] = [
+        cosine,
+        -sine * Math.cos(inclination),
+        sine * Math.sin(inclination),
+      ];
+      const tangent: [number, number, number] = [
+        -sine,
+        -cosine * Math.cos(inclination),
+        cosine * Math.sin(inclination),
+      ];
+      const normal: [number, number, number] = [
+        radial[1] * tangent[2] - radial[2] * tangent[1],
+        radial[2] * tangent[0] - radial[0] * tangent[2],
+        radial[0] * tangent[1] - radial[1] * tangent[0],
+      ];
+      const normalLength = Math.hypot(normal[0], normal[1], normal[2]) || 1;
+
+      for (let tubeIndex = 0; tubeIndex < tubeSegments; tubeIndex += 1) {
+        const tubeAngle = (tubeIndex / tubeSegments) * Math.PI * 2;
+        const outward = Math.cos(tubeAngle);
+        const upward = Math.sin(tubeAngle);
+        vertices.push(
+          center[0] + tubeRadius * (radial[0] * outward + (normal[0] / normalLength) * upward),
+          center[1] + tubeRadius * (radial[1] * outward + (normal[1] / normalLength) * upward),
+          center[2] + tubeRadius * (radial[2] * outward + (normal[2] / normalLength) * upward),
+          index / segments,
+          tubeIndex / tubeSegments,
+        );
+      }
+    }
+
+    for (let index = 0; index < segments; index += 1) {
+      for (let tubeIndex = 0; tubeIndex < tubeSegments; tubeIndex += 1) {
+        const first = index * tubeSegments + tubeIndex;
+        const next = index * tubeSegments + ((tubeIndex + 1) % tubeSegments);
+        const following = (index + 1) * tubeSegments + tubeIndex;
+        const followingNext = (index + 1) * tubeSegments + ((tubeIndex + 1) % tubeSegments);
+        indices.push(first, following, next, next, following, followingNext);
+      }
+    }
+
+    const vertexBuffer = gl.createBuffer();
+    const indexBuffer = gl.createBuffer();
+    if (!vertexBuffer || !indexBuffer) {
+      if (vertexBuffer) gl.deleteBuffer(vertexBuffer);
+      if (indexBuffer) gl.deleteBuffer(indexBuffer);
+      return null;
+    }
+    gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vertices), gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, indexBuffer);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(indices), gl.STATIC_DRAW);
+    return {
+      vertexBuffer,
+      indexBuffer,
+      vertexCount: vertices.length / 5,
+      indexCount: indices.length,
+    };
+  }
+
+  const globeGeometry = createSphereGeometry(0.79, 64, 96);
+  const satelliteGeometry = createSphereGeometry(1, 18, 24);
+  const orbitGeometry = createOrbitGeometry(1.25, 0.96, 300);
+  const trailBuffer = gl.createBuffer();
+  const earthTexture = gl.createTexture();
+
+  if (!globeGeometry || !satelliteGeometry || !orbitGeometry || !trailBuffer || !earthTexture) {
+    [globeGeometry, satelliteGeometry, orbitGeometry].forEach((geometry) => {
+      if (geometry) {
+        gl.deleteBuffer(geometry.vertexBuffer);
+        if (geometry.indexBuffer) gl.deleteBuffer(geometry.indexBuffer);
+      }
+    });
+    if (trailBuffer) gl.deleteBuffer(trailBuffer);
+    if (earthTexture) gl.deleteTexture(earthTexture);
+    gl.deleteProgram(program);
+    canvas.classList.add("globe-fallback");
+    return () => canvas.classList.remove("globe-fallback");
+  }
+
+  gl.bindTexture(gl.TEXTURE_2D, earthTexture);
+  gl.texImage2D(
+    gl.TEXTURE_2D,
+    0,
+    gl.RGBA,
+    1,
+    1,
+    0,
+    gl.RGBA,
+    gl.UNSIGNED_BYTE,
+    new Uint8Array([8, 28, 72, 255]),
+  );
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+
+  let hasEarthTexture = false;
+  let refreshStaticFrame: (() => void) | undefined;
+  const earthImage = new Image();
+  earthImage.crossOrigin = "anonymous";
+  earthImage.onload = () => {
+    try {
+      gl.bindTexture(gl.TEXTURE_2D, earthTexture);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 1);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, earthImage);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      hasEarthTexture = true;
+      if (reducedMotion) refreshStaticFrame?.();
+    } catch {
+      hasEarthTexture = false;
+    }
+  };
+  earthImage.onerror = () => {
+    hasEarthTexture = false;
+  };
+  // NASA/GSFC Blue Marble true-colour global imagery, mapped onto the rotating sphere.
+  earthImage.src = "/earth-texture.png";
+
+  const setVertexLayout = (buffer: WebGLBuffer) => {
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.enableVertexAttribArray(positionLocation);
+    gl.vertexAttribPointer(positionLocation, 3, gl.FLOAT, false, 20, 0);
+    gl.enableVertexAttribArray(uvLocation);
+    gl.vertexAttribPointer(uvLocation, 2, gl.FLOAT, false, 20, 12);
+  };
+
+  function drawIndexed(
+    geometry: Geometry,
+    objectType: number,
+    color: [number, number, number, number],
+    ballCenter: [number, number, number] = [0, 0, 0],
+    modelScale = 1,
+  ) {
+    if (!geometry.indexBuffer || !geometry.indexCount) return;
+    setVertexLayout(geometry.vertexBuffer);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, geometry.indexBuffer);
+    gl.uniform1f(typeLocation, objectType);
+    gl.uniform1f(scaleLocation, modelScale);
+    gl.uniform3f(ballLocation, ballCenter[0], ballCenter[1], ballCenter[2]);
+    gl.uniform4f(colorLocation, color[0], color[1], color[2], color[3]);
+    gl.drawElements(gl.TRIANGLES, geometry.indexCount, gl.UNSIGNED_SHORT, 0);
+  }
+
+  const ringRadius = () => 1.25;
+  const inclination = 0.96;
+  const orbitPoint = (angle: number): [number, number, number] => {
+    const radius = ringRadius();
+    const sine = Math.sin(angle);
+    return [
+      radius * Math.cos(angle),
+      -radius * sine * Math.cos(inclination),
+      radius * sine * Math.sin(inclination),
+    ];
+  };
+
   gl.useProgram(program);
-  gl.enableVertexAttribArray(positionLocation);
-  gl.vertexAttribPointer(positionLocation, 3, gl.FLOAT, false, 20, 0);
-  gl.enableVertexAttribArray(uvLocation);
-  gl.vertexAttribPointer(uvLocation, 2, gl.FLOAT, false, 20, 12);
   gl.enable(gl.DEPTH_TEST);
+  gl.depthFunc(gl.LEQUAL);
   gl.disable(gl.CULL_FACE);
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
   gl.clearColor(0, 0, 0, 0);
+  gl.activeTexture(gl.TEXTURE0);
+  gl.bindTexture(gl.TEXTURE_2D, earthTexture);
+  gl.uniform1i(samplerLocation, 0);
 
   let animationFrame = 0;
+  let lastWidth = 0;
+  let lastHeight = 0;
+
   const render = (timestamp: number) => {
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
-    const width = Math.max(1, Math.floor((canvas.clientWidth || 280) * ratio));
-    const height = Math.max(1, Math.floor((canvas.clientHeight || 280) * ratio));
-    if (canvas.width !== width || canvas.height !== height) {
+    const width = Math.max(1, Math.round((canvas.clientWidth || 320) * ratio));
+    const height = Math.max(1, Math.round((canvas.clientHeight || 320) * ratio));
+    if (width !== lastWidth || height !== lastHeight) {
       canvas.width = width;
       canvas.height = height;
+      lastWidth = width;
+      lastHeight = height;
     }
+
     gl.viewport(0, 0, width, height);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.useProgram(program);
     gl.uniform1f(timeLocation, reducedMotion ? 0 : timestamp / 1000);
-    gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0);
-    if (!reducedMotion) animationFrame = window.requestAnimationFrame(render);
+    gl.uniform1f(aspectLocation, width / height);
+    gl.uniform1f(textureFlagLocation, hasEarthTexture ? 1 : 0);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, earthTexture);
+
+    // Draw the opaque globe first. The depth buffer hides the far side of the orbit.
+    gl.depthMask(true);
+    drawIndexed(globeGeometry, 0, [1, 1, 1, 1]);
+
+    const time = reducedMotion ? 0 : timestamp / 1000;
+    const orbitAngle = time * 0.34;
+
+    // The entire orbital path is a real 3D circle. Depth testing places its rear half behind the Earth.
+    drawIndexed(orbitGeometry, 1, [1, 0.64, 0.20, 0.35]);
+    drawIndexed(orbitGeometry, 1, [1, 0.76, 0.34, 0.92]);
+
+    // A fading trail follows the satellite along the same orbital path.
+    const trailVertices: number[] = [];
+    const trailPoints = 34;
+    for (let index = trailPoints; index >= 0; index -= 1) {
+      const point = orbitPoint(orbitAngle - index * 0.018);
+      trailVertices.push(point[0], point[1], point[2], 0, 0);
+    }
+    gl.bindBuffer(gl.ARRAY_BUFFER, trailBuffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(trailVertices), gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(positionLocation);
+    gl.vertexAttribPointer(positionLocation, 3, gl.FLOAT, false, 20, 0);
+    gl.enableVertexAttribArray(uvLocation);
+    gl.vertexAttribPointer(uvLocation, 2, gl.FLOAT, false, 20, 12);
+    gl.uniform1f(typeLocation, 3);
+    gl.uniform4f(colorLocation, 1, 0.60, 0.18, 0.44);
+    gl.drawArrays(gl.LINE_STRIP, 0, trailPoints + 1);
+
+    const ballCenter = orbitPoint(orbitAngle);
+    drawIndexed(satelliteGeometry, 2, [1, 0.66, 0.20, 0.20], ballCenter, 0.105);
+    drawIndexed(satelliteGeometry, 2, [1, 0.77, 0.34, 1], ballCenter, 0.052);
+
+    if (!reducedMotion) {
+      animationFrame = window.requestAnimationFrame(render);
+    }
   };
+
+  refreshStaticFrame = () => render(0);
   render(0);
 
   return () => {
     if (animationFrame) window.cancelAnimationFrame(animationFrame);
-    gl.deleteBuffer(vertexBuffer);
-    gl.deleteBuffer(indexBuffer);
+    gl.deleteBuffer(globeGeometry.vertexBuffer);
+    if (globeGeometry.indexBuffer) gl.deleteBuffer(globeGeometry.indexBuffer);
+    gl.deleteBuffer(satelliteGeometry.vertexBuffer);
+    if (satelliteGeometry.indexBuffer) gl.deleteBuffer(satelliteGeometry.indexBuffer);
+    gl.deleteBuffer(orbitGeometry.vertexBuffer);
+    gl.deleteBuffer(trailBuffer);
+    gl.deleteTexture(earthTexture);
     gl.deleteProgram(program);
+    canvas.classList.remove("globe-fallback");
   };
 }

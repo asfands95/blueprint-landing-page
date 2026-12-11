@@ -552,13 +552,22 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     drawIndexed(orbitGeometry, 1, [1, 0.64, 0.20, 0.35]);
     drawIndexed(orbitGeometry, 1, [1, 0.76, 0.34, 0.92]);
 
-    // A fading trail follows the satellite along the same orbital path.
+    // A tapered, camera-facing ribbon creates a visible golden flame trail.
+    // Triangle geometry is used instead of GL_LINE_STRIP because line width is
+    // limited to one pixel on many browsers and GPUs.
     const trailVertices: number[] = [];
-    const trailPoints = 46;
+    const trailPoints = 56;
+    const ribbonHalfWidth = 0.026;
     for (let index = trailPoints; index >= 0; index -= 1) {
-      const point = orbitPoint(orbitAngle - index * 0.014);
-      const tailProgress = 1 - index / trailPoints;
-      trailVertices.push(point[0], point[1], point[2], tailProgress, 0);
+      const progress = 1 - index / trailPoints;
+      const point = orbitPoint(orbitAngle - index * 0.012);
+      const taper = Math.pow(progress, 1.45);
+      const width = ribbonHalfWidth * taper;
+      const alpha = progress;
+      trailVertices.push(
+        point[0], point[1] - width, point[2], alpha, 0,
+        point[0], point[1] + width, point[2], alpha, 1,
+      );
     }
     gl.bindBuffer(gl.ARRAY_BUFFER, trailBuffer);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(trailVertices), gl.DYNAMIC_DRAW);
@@ -567,15 +576,27 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     gl.enableVertexAttribArray(uvLocation);
     gl.vertexAttribPointer(uvLocation, 2, gl.FLOAT, false, 20, 12);
     gl.uniform1f(typeLocation, 3);
-    gl.lineWidth(2);
-    gl.uniform4f(colorLocation, 1, 0.55, 0.14, 0.92);
-    gl.drawArrays(gl.LINE_STRIP, 0, trailPoints + 1);
-    gl.lineWidth(1);
+    gl.uniform4f(colorLocation, 1, 0.34, 0.055, 0.98);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, (trailPoints + 1) * 2);
+
+    // A shorter, brighter inner streak gives the satellite a warm flame core.
+    const innerTrail: number[] = [];
+    for (let index = 22; index >= 0; index -= 1) {
+      const progress = 1 - index / 22;
+      const point = orbitPoint(orbitAngle - index * 0.012);
+      const width = 0.009 * Math.pow(progress, 1.2);
+      innerTrail.push(
+        point[0], point[1] - width, point[2], progress, 0,
+        point[0], point[1] + width, point[2], progress, 1,
+      );
+    }
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(innerTrail), gl.DYNAMIC_DRAW);
+    gl.uniform4f(colorLocation, 1, 0.82, 0.36, 1);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, innerTrail.length / 5);
 
     const ballCenter = orbitPoint(orbitAngle);
-    // Keep the satellite as a small, crisp gold point; its fading tail
-    // provides motion without a large spherical glow or halo.
-    drawIndexed(satelliteGeometry, 2, [1, 0.72, 0.22, 1], ballCenter, 0.072);
+    // Bright golden satellite at the head of the tapered flame.
+    drawIndexed(satelliteGeometry, 2, [1, 0.78, 0.28, 1], ballCenter, 0.078);
 
     if (!reducedMotion) {
       animationFrame = window.requestAnimationFrame(render);

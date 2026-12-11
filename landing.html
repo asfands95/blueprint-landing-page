@@ -625,6 +625,33 @@ footer .brand-symbol {
  .digitalivez-home .hero-scene .globe-canvas { transform: translate(-50%, -26px) !important; }
  .digitalivez-home .hero-scene .globe-halo { top: -20px !important; }
 }
+
+/* Restore a little breathing room before the globe; keep the globe centered in its scene. */
+.digitalivez-home .hero-scene { margin-top: 18px !important; }
+.digitalivez-home .hero-scene .globe-canvas { transform: translateY(-50px) !important; }
+.digitalivez-home .hero-scene .globe-halo { top: calc(50% - 50px) !important; }
+@media (max-width: 760px) {
+  .digitalivez-home .hero-scene { margin-top: 14px !important; }
+  .digitalivez-home .hero-scene .globe-canvas { transform: translate(-50%, -18px) !important; }
+  .digitalivez-home .hero-scene .globe-halo { top: -12px !important; }
+}
+/* Compact restored sections: useful detail without repeating the same message. */
+.feature-grid { gap: 16px; }
+.feature-card { padding: 22px; }
+.feature-card p, .side-copy p, .check-list { font-size: 13px; line-height: 1.65; }
+.two-col { gap: clamp(30px, 5vw, 60px); }
+.system-panel { padding: 20px; }
+.days-grid { gap: 12px; }
+.day-card { padding: 18px; }
+.final-section { padding: clamp(58px, 7vw, 88px) 0; }
+.final-content p { max-width: 620px; margin-left: auto; margin-right: auto; }
+@media (max-width: 760px) {
+  .feature-grid { gap: 12px; }
+  .feature-card, .day-card { padding: 16px; }
+  .system-panel { padding: 15px; }
+  .final-section { padding: 52px 0; }
+}
+
 </style>
 </head>
 <body>
@@ -649,6 +676,26 @@ footer .brand-symbol {
  </section>
  
  
+ <section class="content-section reveal" id="system">
+  <div class="shell section-inner">
+   <div class="section-heading"><span class="eyebrow">The approach</span><h2>From skill to <span class="accent">income system.</span></h2><p>A practical framework to find a direction, shape an offer, and reach potential clients.</p></div>
+   <div class="feature-grid">
+    <article class="feature-card"><span class="feature-icon">⌕</span><h3>Find your direction</h3><p>Identify useful skills and validate a market need.</p></article>
+    <article class="feature-card"><span class="feature-icon">◇</span><h3>Shape your offer</h3><p>Turn your skill into a clear service people understand.</p></article>
+    <article class="feature-card"><span class="feature-icon">↗</span><h3>Reach clients</h3><p>Use focused proposals, outreach, and follow-ups.</p></article>
+    <article class="feature-card"><span class="feature-icon">⟳</span><h3>Build repeatable systems</h3><p>Organise delivery and plan your next stage of growth.</p></article>
+   </div>
+  </div>
+ </section>
+ <section class="content-section reveal" id="experience">
+  <div class="shell section-inner two-col">
+   <div class="side-copy"><span class="eyebrow">Your workspace</span><h2>Practical tools. <span class="accent">Clear next steps.</span></h2><p>Personalise prompts, copy them into your AI assistant, and track progress in one place.</p>
+    <ul class="check-list"><li>70 editable prompts across seven modules.</li><li>Progress tracking and personal notes.</li><li>A simple seven-day action plan.</li><li>Backup and restore your progress.</li></ul>
+    <p style="margin-top:20px"><a class="button" href="/signup">Open the Free Toolkit <span class="arrow">→</span></a></p>
+   </div>
+   <div class="system-panel" aria-label="Example of an interactive prompt card"><div class="panel-top"><strong>Your prompt workspace</strong><span class="panel-tag">Example</span></div><div class="prompt-preview"><small>Module 01 · Find your skill</small><h3>The Skills Excavator</h3><p>Identify skills you can turn into a useful freelance service.</p><div class="preview-line"></div><div class="preview-line mid"></div><div class="preview-line short"></div></div><div class="panel-foot"><span>Personalise · Copy · Complete</span><strong>Prompt 01 / 70</strong></div></div>
+  </div>
+ </section>
  <section class="content-section reveal" id="modules">
   <div class="shell section-inner">
    <div class="section-heading"><span class="eyebrow">Inside the system</span><h2>Seven modules. <span class="accent">One clear path.</span></h2><p>Everything you need to move from skill discovery to a more organised online-income plan.</p></div>
@@ -665,6 +712,20 @@ footer .brand-symbol {
   </div>
  </section>
  
+ <section class="content-section reveal" id="journey">
+  <div class="shell section-inner">
+   <div class="section-heading"><span class="eyebrow">Your first week</span><h2>Seven days. <span class="accent">A clear starting point.</span></h2><p>Use this simple sequence to turn ideas into action.</p></div>
+   <div class="days-grid">
+    <article class="day-card"><span class="day">01</span><h3>Find your strength</h3><p>List useful skills.</p></article>
+    <article class="day-card"><span class="day">02</span><h3>Validate demand</h3><p>Find who needs them.</p></article>
+    <article class="day-card"><span class="day">03</span><h3>Shape your offer</h3><p>Define the outcome.</p></article>
+    <article class="day-card"><span class="day">04</span><h3>Build proof</h3><p>Create a sample.</p></article>
+    <article class="day-card"><span class="day">05</span><h3>Start outreach</h3><p>Contact prospects.</p></article>
+    <article class="day-card"><span class="day">06</span><h3>Set your process</h3><p>Plan delivery.</p></article>
+    <article class="day-card"><span class="day">07</span><h3>Review and repeat</h3><p>Choose your next step.</p></article>
+   </div>
+  </div>
+ </section>
  <section class="content-section reveal" id="faq">
   <div class="shell section-inner faq-layout">
    <div class="faq-heading"><span class="eyebrow">Good to know</span><h2>Questions, <span class="accent">answered.</span></h2><p>A little clarity before you create your free access.</p></div>
@@ -676,6 +737,9 @@ footer .brand-symbol {
     <details><summary>Will this guarantee online income?</summary><p>No. The system is educational guidance, not a promise of earnings. Results depend on your skills, consistency, market demand, decisions, and many factors outside Digitalivez's control.</p></details>
    </div>
   </div>
+ </section>
+ <section class="final-section reveal">
+  <div class="shell final-content"><span class="eyebrow">Start with what you know</span><h2>Take the next step.<br><span class="accent">Build with a plan.</span></h2><p>Use a practical workspace to organise your skills, offer, and client outreach.</p><a class="button" href="/signup">Create Free Access <span class="arrow">→</span></a></div>
  </section>
 </main>
 

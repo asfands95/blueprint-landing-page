@@ -44,6 +44,44 @@
     .toast{position:fixed;z-index:40;bottom:102px;left:50%;transform:translate(-50%,10px);opacity:0;pointer-events:none;white-space:nowrap;max-width:calc(100vw - 24px);text-align:center;background:#f2e1c3;color:#111923;font-weight:800;border-radius:10px;box-shadow:0 15px 40px rgba(0,0,0,.3);padding:10px 17px;font-size:12px;transition:opacity .18s,transform .18s}.toast.show{opacity:1;transform:translate(-50%,0)}
     @keyframes rise{from{opacity:.4;transform:translateY(11px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
     @media(max-width:680px){.frame{width:calc(100% - 32px)}.topbar{min-height:77px}.brandmark{width:38px;height:38px;font-size:25px}.brand-text b{font-size:10px}.brand-text small{font-size:9px;letter-spacing:.05em}.head-meta{display:none}.btn-quiet{font-size:11px;padding:9px 12px}.progress-meta{font-size:9px;padding:15px 0 12px}.progress-meta b{font-size:10px}.workspace{padding:20px 0 122px;min-height:unset}.stage{min-height:520px;border-radius:15px;padding:37px 22px 35px}.stage:before{right:-230px;top:-230px}.eyebrow{font-size:9px;letter-spacing:.16em}.display{font-size:clamp(2.8rem,10vw,4.4rem)}.display-md{font-size:clamp(2.6rem,9.3vw,3.7rem)}.lede{line-height:1.75;font-size:14px}.module-no{top:20px;right:10%;font-size:6rem}.stats{gap:15px}.stat{min-width:105px}.module-grid,.fields,.tool-list{grid-template-columns:1fr}.copy-body{font-size:13px;padding:16px;max-height:300px}.copy-header{padding:12px 15px}.prompt-actions{gap:9px}.prompt-actions>*{flex:1;white-space:nowrap;padding:10px 12px;font-size:12px}.dock{padding:10px 13px calc(10px + env(safe-area-inset-bottom))}.dock-middle{display:none}.dock .btn-main{min-width:0;flex:1}.dock .btn-secondary{min-width:0}.drawer{padding:19px 21px 100px}.footer{display:none}.model-note{padding:18px}.step-top{align-items:flex-start}}
+
+    /* Compact responsive workspace: keep the active content prominent without oversized empty panels. */
+    .workspace{padding:12px 0 76px!important;min-height:calc(100vh - 128px)!important}
+    .stage{width:min(100%,980px)!important;min-height:0!important;padding:clamp(20px,3vw,34px) clamp(20px,4vw,44px)!important}
+    .display{font-size:clamp(2.2rem,4.8vw,4.1rem)!important;margin:14px 0 15px!important}
+    .display-md{font-size:clamp(2rem,4vw,3.35rem)!important;margin:14px 0 12px!important}
+    .display-sm{font-size:clamp(1.7rem,3.2vw,2.7rem)!important;margin:12px 0 14px!important}
+    .lede{font-size:clamp(13px,1.1vw,15px)!important;line-height:1.65!important;margin-bottom:18px!important}
+    .model-note{padding:17px 19px!important;margin:20px 0!important}
+    .rule{margin:18px 0!important}
+    .dock{padding:6px max(14px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom))!important}
+    .dock-inner{min-height:46px!important;gap:10px!important}
+    .dock .btn-main,.dock .btn-secondary{min-height:36px!important;padding:7px 13px!important;font-size:12px!important}
+    .dock .btn-main{min-width:130px}
+    .dock .btn-secondary{min-width:86px}
+    .footer{padding-bottom:72px!important}
+    @media(max-width:680px){
+      .frame{width:calc(100% - 28px)!important}
+      .workspace{padding:8px 0 66px!important;min-height:unset!important}
+      .stage{min-height:0!important;padding:21px 18px!important}
+      .display{font-size:clamp(2rem,8.4vw,3.1rem)!important}
+      .display-md{font-size:clamp(1.9rem,7.5vw,2.8rem)!important}
+      .display-sm{font-size:clamp(1.65rem,6.5vw,2.35rem)!important}
+      .lede{font-size:13px!important;line-height:1.6!important}
+      .model-note{padding:15px!important;margin:17px 0!important}
+      .stats{gap:14px!important;margin:18px 0 22px!important}
+      .stat{min-width:92px!important}
+      .stat strong{font-size:24px!important}
+      .dock{padding:5px 10px calc(5px + env(safe-area-inset-bottom))!important}
+      .dock-inner{min-height:40px!important;gap:8px!important}
+      .dock .btn-main,.dock .btn-secondary{min-height:34px!important;padding:6px 10px!important;font-size:11px!important}
+      .dock .btn-main{min-width:0!important;flex:1}
+      .dock .btn-secondary{min-width:0!important}
+      .return-home{font-size:10px!important;padding:8px 10px!important}
+      .head-actions{gap:7px!important}
+      .topbar{min-height:58px!important}
+    }
+
     @media(max-width:380px){.brand-logo-image{width:114px}.brand-text small{font-size:7px;letter-spacing:.06em}.brandmark{width:34px;height:34px}.stat{min-width:90px}.stage{padding:32px 18px}.model-pill{font-size:11px;padding:7px 10px}.prompt-actions{flex-direction:column}.prompt-actions>*{width:100%}.dock .btn-main{padding:11px}}
   </style>
 </head>
@@ -53,7 +91,7 @@
       <strong>Your workspace</strong>
       <span>70 guided prompts</span>
     </div>
-    <div class="head-actions"><span class="head-meta" id="headerDone">00 / 70 completed</span><button class="btn-quiet signout" type="button" data-action="signout">Exit workspace</button><button class="btn-quiet" type="button" data-action="toggle-menu" aria-label="Open chapter navigation">☰ <span>Explore</span></button></div>
+    <div class="head-actions"><span class="head-meta" id="headerDone">00 / 70 completed</span><a class="btn-quiet return-home" href="/" aria-label="Return to Digitalivez homepage">← <span>Homepage</span></a><button class="btn-quiet" type="button" data-action="toggle-menu" aria-label="Open chapter navigation">☰ <span>Explore</span></button></div>
   </header>
   <div class="frame" aria-label="Journey progress"><div class="progress-meta"><span id="chapterStatus">YOUR INTERACTIVE JOURNEY</span><b id="stepStatus">WELCOME</b></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div>
   <main class="frame workspace"><article class="stage" id="stage" aria-live="polite"></article></main>

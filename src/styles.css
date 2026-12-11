@@ -1122,12 +1122,12 @@
 }
 @media (max-width: 760px) {
   .site-header-global, .site-header-global.is-scroll-reveal, .site-header-global.is-scroll-hidden {
-    position: sticky; top: 0; transform: none; z-index: 80; background: transparent;
-    border-bottom-color: transparent; box-shadow: none; backdrop-filter: none;
+    position: sticky; top: 0; transform: none; z-index: 80;
+    background: transparent; border-bottom-color: transparent; box-shadow: none; backdrop-filter: none;
     transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
   }
-  .site-header-global:hover, .site-header-global:focus-within, .site-header-global.is-menu-open {
-    background: rgb(8 13 23 / 96%); border-bottom-color: rgb(190 207 233 / 18%);
+  .site-header-global.is-scrolled, .site-header-global.is-menu-open {
+    background: rgb(8 13 23 / 96%); border-bottom: 1px solid rgb(190 207 233 / 18%);
     box-shadow: 0 8px 28px rgb(0 0 0 / 18%); backdrop-filter: blur(18px);
   }
 }

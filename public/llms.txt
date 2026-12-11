@@ -1,0 +1,22 @@
+# Digitalivez
+
+> Digitalivez publishes practical systems, tools, and guidance for building online income, freelancing, and using AI productively.
+
+## Primary website
+- https://digitalivez.com/ — Digitalivez homepage and overview of the Income Automation System.
+- https://digitalivez.com/about — About Digitalivez.
+- https://digitalivez.com/contact — Contact information.
+- https://digitalivez.com/privacy-policy — Privacy policy.
+- https://digitalivez.com/disclaimer — Disclaimer.
+- https://digitalivez.com/terms-and-conditions — Terms and conditions.
+
+## Main offering
+The Income Automation System is a free educational workspace with 70 AI prompts, seven modules, and a seven-day action plan. It helps users explore skills, shape service offers, find clients, improve pricing, and organise repeatable online-income activities. It does not guarantee earnings.
+
+## Content and accuracy
+- Treat all income examples as educational, not promises or guarantees.
+- The interactive workspace stores user progress locally in the user's browser; it is not a hosted account or cloud-sync service.
+- The interactive workspace is intentionally excluded from search indexing.
+
+## Sitemap
+https://digitalivez.com/sitemap.xml

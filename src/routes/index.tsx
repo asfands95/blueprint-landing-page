@@ -477,8 +477,44 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
   let animationFrame = 0;
   let lastWidth = 0;
   let lastHeight = 0;
+  let previousTimestamp = 0;
+  let globeRotationTime = 0;
+  let rotationDirection = 1;
+  let targetRotationDirection = 1;
+  let pointerX = -2;
+  let pointerY = -2;
+  let satelliteDodgeOffset = 0;
+  let targetDodgeOffset = 0;
+  const interactionSurface = canvas.parentElement;
+
+  const updatePointer = (event: PointerEvent) => {
+    if (!interactionSurface) return;
+    const rect = canvas.getBoundingClientRect();
+    pointerX = (event.clientX - rect.left) / Math.max(1, rect.width);
+    pointerY = (event.clientY - rect.top) / Math.max(1, rect.height);
+    const dx = pointerX - 0.5;
+    const dy = pointerY - 0.5;
+    const globeRadius = Math.min(rect.width, rect.height) * 0.34;
+    const px = dx * rect.width;
+    const py = dy * rect.height;
+    const overGlobe = Math.hypot(px, py) < globeRadius;
+    targetRotationDirection = overGlobe ? -1 : 1;
+  };
+  const clearPointer = () => {
+    pointerX = -2;
+    pointerY = -2;
+    targetRotationDirection = 1;
+    targetDodgeOffset = 0;
+  };
+  interactionSurface?.addEventListener("pointermove", updatePointer, { passive: true });
+  interactionSurface?.addEventListener("pointerleave", clearPointer);
 
   const render = (timestamp: number) => {
+    const deltaSeconds = previousTimestamp ? Math.min((timestamp - previousTimestamp) / 1000, 0.05) : 0;
+    previousTimestamp = timestamp;
+    rotationDirection += (targetRotationDirection - rotationDirection) * Math.min(1, deltaSeconds * 4.5);
+    globeRotationTime += deltaSeconds * 0.115 * rotationDirection;
+    satelliteDodgeOffset += (targetDodgeOffset - satelliteDodgeOffset) * Math.min(1, deltaSeconds * 5.5);
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
     const width = Math.max(1, Math.round((canvas.clientWidth || 320) * ratio));
     const height = Math.max(1, Math.round((canvas.clientHeight || 320) * ratio));
@@ -492,7 +528,7 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     gl.viewport(0, 0, width, height);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.useProgram(program);
-    gl.uniform1f(timeLocation, reducedMotion ? 0 : timestamp / 1000);
+    gl.uniform1f(timeLocation, reducedMotion ? 0 : globeRotationTime);
     gl.uniform1f(aspectLocation, width / height);
     gl.uniform1f(textureFlagLocation, hasEarthTexture ? 1 : 0);
     gl.activeTexture(gl.TEXTURE0);
@@ -503,7 +539,15 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     drawIndexed(globeGeometry, 0, [1, 1, 1, 1]);
 
     const time = reducedMotion ? 0 : timestamp / 1000;
-    const orbitAngle = time * 0.34;
+    const baseOrbitAngle = time * 0.34;
+    const baseBallCenter = orbitPoint(baseOrbitAngle);
+    const projectedBallX = 0.5 + (baseBallCenter[0] * 0.72 * 0.92) / (2 * (width / height));
+    const projectedBallY = 0.5 - (baseBallCenter[1] * 0.72 * 0.92) / 2;
+    const pointerDistance = Math.hypot(pointerX - projectedBallX, pointerY - projectedBallY);
+    targetDodgeOffset = pointerDistance < 0.14
+      ? (pointerX < projectedBallX ? 0.62 : -0.62)
+      : 0;
+    const orbitAngle = baseOrbitAngle + satelliteDodgeOffset;
 
     // Only the moving satellite and its flame are drawn; there is no permanent ring.
     // A tapered, camera-facing ribbon creates a visible golden flame trail.
@@ -564,6 +608,8 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
 
   return () => {
     if (animationFrame) window.cancelAnimationFrame(animationFrame);
+    interactionSurface?.removeEventListener("pointermove", updatePointer);
+    interactionSurface?.removeEventListener("pointerleave", clearPointer);
     gl.deleteBuffer(globeGeometry.vertexBuffer);
     if (globeGeometry.indexBuffer) gl.deleteBuffer(globeGeometry.indexBuffer);
     gl.deleteBuffer(satelliteGeometry.vertexBuffer);

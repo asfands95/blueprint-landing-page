@@ -127,7 +127,8 @@ function Index() {
   return (
     <>
       <SiteHeader />
-      <div ref={pageRef} className="digitalivez-home">\n        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(digitalivezStructuredData) }} />
+      <div ref={pageRef} className="digitalivez-home">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(digitalivezStructuredData) }} />
         <style>{homepageStyles}</style>
         <div dangerouslySetInnerHTML={{ __html: homepageMarkup }} />
       </div>
@@ -509,6 +510,7 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
   let pointerY = -2;
   let satelliteDodgeOffset = 0;
   let targetDodgeOffset = 0;
+  let currentBaseOrbitAngle = 0;
   const interactionSurface = canvas.parentElement;
 
   const updatePointer = (event: PointerEvent) => {
@@ -523,6 +525,14 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     const py = dy * rect.height;
     const overGlobe = Math.hypot(px, py) < globeRadius;
     targetRotationDirection = overGlobe ? -1 : 1;
+
+    // A cursor encounter sends the satellite forward along its orbit only.
+    // Keep the offset latched until the pointer moves away or leaves the scene.
+    const baseBallCenter = orbitPoint(currentBaseOrbitAngle);
+    const projectedBallX = 0.5 + (baseBallCenter[0] * 0.72 * 0.92) / (2 * (rect.width / rect.height));
+    const projectedBallY = 0.5 - (baseBallCenter[1] * 0.72 * 0.92) / 2;
+    const nearSatellite = Math.hypot(pointerX - projectedBallX, pointerY - projectedBallY) < 0.14;
+    targetDodgeOffset = nearSatellite ? 0.62 : 0;
   };
   const clearPointer = () => {
     pointerX = -2;
@@ -564,13 +574,7 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
 
     const time = reducedMotion ? 0 : timestamp / 1000;
     const baseOrbitAngle = time * 0.34;
-    const baseBallCenter = orbitPoint(baseOrbitAngle);
-    const projectedBallX = 0.5 + (baseBallCenter[0] * 0.72 * 0.92) / (2 * (width / height));
-    const projectedBallY = 0.5 - (baseBallCenter[1] * 0.72 * 0.92) / 2;
-    const pointerDistance = Math.hypot(pointerX - projectedBallX, pointerY - projectedBallY);
-    targetDodgeOffset = pointerDistance < 0.14
-      ? (pointerX < projectedBallX ? 0.62 : -0.62)
-      : 0;
+    currentBaseOrbitAngle = baseOrbitAngle;
     const orbitAngle = baseOrbitAngle + satelliteDodgeOffset;
 
     // Only the moving satellite and its flame are drawn; there is no permanent ring.

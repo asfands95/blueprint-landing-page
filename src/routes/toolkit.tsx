@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import toolkitHtml from "../assets/income-automation-toolkit.html?raw";
-import { SiteFooter } from "./-site-page";
+import { SiteFooter, SiteHeader } from "./-site-page";
 
 export const Route = createFileRoute("/toolkit")({
   head: () => ({
@@ -14,7 +14,8 @@ export const Route = createFileRoute("/toolkit")({
 
 function ToolkitPage() {
   return (
-    <>
+    <div className="digitalivez-app-shell">
+    <SiteHeader />
     <main className="min-h-screen w-full overflow-hidden bg-[#0b1118]">
       <iframe
         title="Digitalivez Income Automation System"
@@ -24,6 +25,6 @@ function ToolkitPage() {
       />
     </main>
     <SiteFooter />
-    </>
+    </div>
   );
 }

@@ -149,7 +149,9 @@ function initializeGlobe(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     "  } else if (vObjectType > 2.5) {",
     "    float tailFade = 0.12 + 0.88 * vUv.x;",
     "    gl_FragColor = vec4(uColor.rgb, uColor.a * tailFade);",
-    "  } else {
+    "  } else {",
+    "    gl_FragColor = uColor;",
+    "  }",
     "}",
   ].join("\n");
 

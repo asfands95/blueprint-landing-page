@@ -5,6 +5,7 @@ const quickLinks = [
   ["Home", "/"],
   ["About Us", "/about"],
   ["Contact Us", "/contact"],
+  ["Free Access", "/signup"],
 ] as const;
 
 const legalLinks = [
@@ -33,14 +34,14 @@ export function SitePage({
           <Link
             to="/"
             className="site-brand"
-            aria-label="Income Automation Systems by Digitalivez home"
+            aria-label="Digitalivez home"
           >
             <span className="site-brand-mark" aria-hidden="true">
-              IA
+              D
             </span>
             <span className="site-brand-copy">
-              <span>Income Automation Systems</span>
-              <small>By Digitalivez</small>
+              <span>Digitalivez</span>
+              <small>Income Automation System</small>
             </span>
           </Link>
           <button
@@ -275,6 +276,17 @@ export function SitePage({
                       <span>Digitalivez on YouTube</span>
                     </a>
                   </li>
+                  <li>
+                    <a
+                      className="site-footer-link site-footer-social"
+                      href="https://www.pinterest.com/digitalivez/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span className="site-footer-social-mark" aria-hidden="true">P</span>
+                      <span>Digitalivez on Pinterest</span>
+                    </a>
+                  </li>
                 </ul>
               </nav>
             </section>
@@ -287,7 +299,7 @@ export function SitePage({
 }
 
 export const pageMeta = (title: string, description: string, path: string) => {
-  const pageTitle = `${title} | Income Automation Systems by Digitalivez`;
+  const pageTitle = `${title} | Digitalivez`;
 
   return {
     meta: [

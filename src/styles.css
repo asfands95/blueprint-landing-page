@@ -145,13 +145,13 @@
 
 .site-header-inner {
   display: flex;
-  min-height: 72px;
+  min-height: 76px;
   max-width: 1180px;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
   margin-inline: auto;
-  padding-inline: 20px;
+  padding-inline: 24px;
 }
 
 .site-primary-nav {
@@ -220,6 +220,15 @@
   letter-spacing: 0.08em;
   text-decoration: none;
   text-transform: uppercase;
+}
+
+.site-header-logo {
+  display: block;
+  width: 154px;
+  max-height: 44px;
+  height: auto;
+  object-fit: contain;
+  object-position: left center;
 }
 
 .site-brand-mark {
@@ -365,7 +374,7 @@
 }
 
 .site-footer-inner {
-  width: min(1180px, calc(100% - 40px));
+  width: min(1180px, calc(100% - 48px));
   margin-inline: auto;
   padding: 46px 0 22px;
 }
@@ -580,6 +589,11 @@
   .site-brand {
     gap: 12px;
     font-size: 10px;
+  }
+
+  .site-header-logo {
+    width: 128px;
+    max-height: 38px;
   }
 
   .site-brand-mark {
